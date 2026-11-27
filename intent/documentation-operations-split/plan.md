@@ -2,7 +2,8 @@
 
 - Author: architect (design-and-plan org turn)
 - Date: 2026-11-27
-- Status: Draft for independent peer review
+- Status: Approved
+- Independent review: `org/reviews/design-documentation-operations-split-001.md`, source `7d3fe78`
 - Input: accepted sibling `intent.md` and `spec.md`
 - Implementation gate: independent spec/plan approval before public edits or private export
 

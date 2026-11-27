@@ -2,7 +2,8 @@
 
 - Author: architect
 - Date: 2026-11-27
-- Status: Draft for independent peer review
+- Status: Approved
+- Independent review: `org/reviews/design-documentation-operations-split-001.md`, source `7d3fe78`
 - Input: accepted sibling `intent.md`, PM source `8d8a2df`
 - Approval gate: peer approval of this specification and sibling plan before implementation
 

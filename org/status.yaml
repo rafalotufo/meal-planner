@@ -5,7 +5,7 @@ agents:
   architect: { status: busy, assignment: intent/documentation-operations-split/plan.md, last_report: Documentation/operations spec and plan drafted for independent review; no implementation }
   senior-developer: { status: idle, assignment: null, last_report: Previous classified weekly planning completed; new documentation workflow starting }
   security-researcher: { status: idle, assignment: null, last_report: Security approvedce3fc5d; focused6pass; no findings }
-  reviewer: { status: busy, assignment: intent/documentation-operations-split/plan.md, last_report: "review code-classified-weekly-planning-001: approved" }
+  reviewer: { status: idle, assignment: null, last_report: Design documentation operations split approved; fixed tracked snapshot and finite public scope verified }
   memory-keeper: { status: idle, assignment: null, last_report: null }
 review_queue:
   - { id: spec-home-page-001, artifact: spec.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
@@ -143,4 +143,4 @@ review_queue:
   - { id: code-recipe-classification-dropdown-only-001, artifact: recipe-classification-dropdown-only-implementation, writer: senior-developer, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
   - { id: design-classified-weekly-planning-001, artifact: intent/classified-weekly-planning/plan.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
   - { id: code-classified-weekly-planning-001, artifact: classified-weekly-planning-implementation, writer: senior-developer, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
-  - { id: design-documentation-operations-split-001, artifact: intent/documentation-operations-split/plan.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: null, status: assigned }
+  - { id: design-documentation-operations-split-001, artifact: intent/documentation-operations-split/plan.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
