@@ -4,24 +4,24 @@
 
 ## Goal
 
-intent/classified-weekly-planning/intent.md
+intent/documentation-operations-split/intent.md
 
 ## Loop
 
-- status: solved
-- turn: 6
-- phase: done
-- stop_reason: solved
+- status: in_progress
+- turn: 1
+- phase: design
+- stop_reason: None
 
 ## Agents
 
 - architect: idle (unassigned)
 - memory-keeper: idle (unassigned)
-- orchestrator: idle (unassigned)
+- orchestrator: busy (documentation-operations-split)
 - product-manager: idle (unassigned)
 - reviewer: idle (unassigned)
 - security-researcher: idle (unassigned)
-- senior-developer: busy (classified-weekly-planning-implementation)
+- senior-developer: idle (unassigned)
 
 ## Open messages
 
@@ -125,6 +125,7 @@ intent/classified-weekly-planning/intent.md
 - orchestrator-0164 orchestrator -> ceo status: Completed exact197 Production release with staging verification
 - orchestrator-0179 orchestrator -> ceo handoff: Corrected hostname release ready after safe rollback and both-origin validation
 - orchestrator-0187 orchestrator -> ceo handoff: Plan recipe thumbnails ready for human merge review
+- orchestrator-0199 orchestrator -> product-manager handoff: Capture documentation and private operations separation intent
 - product-manager-0002 product-manager -> orchestrator decision: Accepted pnpm migration intent
 - product-manager-0003 product-manager -> orchestrator decision: Accepted authenticated-access intent with Google sign-in
 - product-manager-0004 product-manager -> orchestrator decision: Accepted server-side Gmail allowlist amendment
@@ -138,6 +139,7 @@ intent/classified-weekly-planning/intent.md
 - product-manager-0015 product-manager -> orchestrator decision: Shared layout intent accepted
 - product-manager-0018 product-manager -> orchestrator decision: Searchable swap picker intent accepted
 - product-manager-0023 product-manager -> orchestrator decision: Local Brave scope met with disclosed broad recall limitation
+- product-manager-0025 product-manager -> orchestrator decision: Documentation operations split intent accepted for Design
 - reviewer-0040 reviewer -> senior-developer answer: Re: Approve scroll-aware browser click helper amendment
 - reviewer-0058 reviewer -> orchestrator review: Approve verified login expiration implementation
 - reviewer-0059 reviewer -> orchestrator review: Request one source-parser correction in Brave implementation
@@ -152,11 +154,11 @@ intent/classified-weekly-planning/intent.md
 
 ## Recent decisions
 
-- mem-0195 orchestrator: Dropdown-only followup solved in4turns. Final4a05fbf independently approved546b3a6; lint/typecheck/build and both real Chrome flows pass, actual320/1440 screenshot inspection confirms single visible dropdown with accessible hidden label. Prior acceptance images preserved. Human merge/release gates unchanged. (org/reviews/recipe-classification-dropdown-only-001.md)
 - mem-0196 ceo: Owner Approved reviewed classificationb49dcc4/application4a05fbf for local main merge. Maina0deeb6 clean ancestor; use fast-forward only plus approval/audit metadata. No push/development or hosted migration/grants/deployment/release authority. (intent/recipe-classification/merge-approval.md)
 - mem-0198 orchestrator: Begin classified weekly planning org workflow from owner request; preserve completed recipe classification loop in org/loop/archive/recipe-classification-before-classified-weekly-planning. Target 4 main,2 side,2 veggie recipes and separate display; gates remain PM/peer plus human merge/release. (org/loop/archive/recipe-classification-before-classified-weekly-planning/state.yaml)
 - mem-0200 orchestrator: Classified planning completed in6org turns: sourcefc9b12c/39fdc4a/72f726b, evidence7d66352, securityce3fc5d and code6ba4f84 approved. All required suites and3realChrome flows passed. New plans4main2side2veggie with honest shortages, snapshot groups and category-safe swaps. Human merge pending; no development/hosted migration or release. (org/reviews/code-classified-weekly-planning-001.md)
 - mem-0201 ceo: Owner Approved classified planning6f51d64 for clean local main fast-forward plus approval/audit metadata. Main91c419e is an ancestor and both worktrees clean. No push, development/hosted migration/grant or deployment/release authority. (intent/classified-weekly-planning/merge-approval.md)
+- mem-0203 orchestrator: Start documentation/operations separation; prior classified planning loop archived verbatim. PM accepts docs-only local split; no runtime/hosted/publication/history authority. (intent/documentation-operations-split/intent.md)
 
 ## Constraints
 
@@ -164,20 +166,15 @@ intent/classified-weekly-planning/intent.md
 
 ## Artifacts
 
-- intent/classified-weekly-planning/intent.md (269bcc98d000000316902d34f7ce7da1f6b241857a5e921c7c383d60c784cd17)
-- intent/classified-weekly-planning/plan.md (f1338491fec80076f94c7bdc3a8371f3822076d6548d2f86b273c3fbe5f2381b)
-- org/reviews/design-classified-weekly-planning-001.md (f8daae3b070ee211b4912062b9847bcf9a7d3a87188ba9fd2fa0e173fd675f40)
-- intent/classified-weekly-planning/verification.md (bb2f7bd2cfac3892a388ccb14ee2a5c1c773bf98358b979d8a4be651d264901e)
-- org/reviews/security-classified-weekly-planning-001.md (dd8b2fd51ee59ead437a34bff9582e8d5893f5b80f4e6f775a41622487db4642)
-- org/reviews/code-classified-weekly-planning-001.md (d43bd12a5ac52ed5bdf2073341290098a44fecd4c29d3680e41a66d204b94074)
+- intent/documentation-operations-split/intent.md (1e9f1328e3c9d9c01a84eaeb9dbc89860c1f5faee28b2b22d75f6b65ba4f6585)
 
 ## Next action
 
-reviewer:review
+product-manager:accept_intent
 
 ## Last digest source
 
-- mem-0202 from intent/classified-weekly-planning/merge-approval.md
+- mem-0203 from intent/documentation-operations-split/intent.md
 
 <!-- machine:end -->
 
