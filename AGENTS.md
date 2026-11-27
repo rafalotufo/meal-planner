@@ -23,8 +23,7 @@
 TypeScript, Next.js App Router, and Tailwind CSS v4. Root layout owns metadata
 and global CSS; the home page is a server component composing main’s approved
 recipe-search form and Meal Planner heading. Family/invitation controls live on
-separate pages. PostgreSQL is the sole runtime database locally and on future Vercel
-deployments. Use typed bound native pg queries, reviewed SQL/journal/catalog in
+separate pages. PostgreSQL is the sole runtime database locally and when deployed. Use typed bound native pg queries, reviewed SQL/journal/catalog in
 `drizzle/postgresql/`, and the public Drizzle migration loader. Native Mac setup
 uses Homebrew postgresql@17 and a dedicated on-demand private cluster; no Docker
 or global brew service. Preserve the original SQLite migration evidence.
@@ -80,55 +79,33 @@ chunks up to12sources. Runtime never logs/persists queries, evidence or secrets.
 Old single-call OpenAI adapter/photo-enricher regression evidence is historical;
 no duplicate photo-fetch pass is attached to the new Brave runtime.
 
-Native local PostgreSQL remains the development database. Hosted Neon Preview and
-Production were separately authorized and configured on 2026-11-23; see
-intent/postgresql-persistence/hosted-setup.md and hosted-resources.json for the exact
-scope/targets. Both initial schemas are migrated, with sensitive restricted pooled
-DATABASE_URL variables separately in Vercel. Migration/bootstrap credentials stay
-private outside Vercel. This authority does not authorize a deployment, promotion,
-merge, future migration, paid feature/plan, or local-data import. Never remove/import
-SQLite data automatically. Preserve main’s vercel.json, environment isolation and
-manual deployment gates; old release approvals do not authorize this branch.
-The separately approved saved-menu cutover on2026-11-24 applied0001 and narrow
-menu grants to Preview and Production; see intent/saved-recipe-menu/production-result-2026-11-24.md
-for exact source/deployment and actual observation status. Initial-only old
-artifacts reject this catalog and are not safe rollback targets. Preserve new
-schema/data; use only a reviewed compatible correction or explicitly authorized
-scoped pause. No DROP, ledger rewrite or backup restore is implied by deployment
-authority. This completed scope grants no future release/migration permission.
-The separately approved latest-main cutover on 2026-11-24 applied 0002–0004
-on both recorded hosted targets; see intent/t-rex-refinements/production-release.md
-for fixed source d26ea59, Production AeQV, preservation and observation evidence.
-The 2026-11-24 hosted runtime contract required all five historical migrations. Older two-migration
-Production artifacts are incompatible; preserve the current schema/data. Migration
-0003 uses temporary tables: its approved execution temporarily granted database
-TEMP only to mp_migrator, then restored the original ACL; runtime TEMP stays denied.
-This operational history provides no authority for a future migration or grant.
-The separately approved2026-11-25 agent verification cutover applied native identities
-fe5c2ee0-bf7f-464e-93be-2d654b4001e8 and557e80b6-f30b-452e-b563-12cff07158a5
-and their exact final grants on both recorded hosted targets. The current contract
-requires seven identities. Release source19774c7 is ProductionE8Nn; staging8sa
-retains its separate enabled Preview build. See
-intent/agent-deployment-verification/production-release-result.md for source,
-owner acceptance, actual evidence and preservation. Production verification stays
-disabled and has no synthetic data. Older five-migration artifacts reject the
-new catalog and are unsafe rollback targets. Preserve current schema/data; use
-only a reviewed compatible correction or explicitly authorized scoped pause.
-No DROP, ledger rewrite, backup restore, future migration/grant or standing release/
-issuance authority follows from this completed release.
-Future releases follow intent/staging-first-release/spec.md and the staging/
-Production runbooks: validate and obtain owner scope/gap acceptance for the exact
-release SHA on isolated staging before a separate Production build, manual
-release approval/promotion and minimal canonical anonymous health/recovery.
-Keep later audit HEAD distinct from fixed release source; drift requires fresh
-staging validation. Keyless/protected staging cannot imply provider success or
-fabricated helper passes. Canonical Production routing/auth/callback changes and
-paid staging coverage need concrete separate authority; no new deployment is
-authorized here. See intent/vercel-deployment/deployment-runbook.md.
-Keep private cluster/config files owner-only. Local test databases use the distinct
+## Installation operations boundary
+
+The maintainer installation's current targets, release procedures and operational
+evidence live in a separately supplied local operations Git repository. Follow
+[the two-repository handoff](docs/maintainer-operations.md). Explicitly read both
+roots' `AGENTS.md`, the operations installation map and relevant runbooks before
+hosted access/configuration, migration/grant, synthetic issuance, deployment or
+recovery effects. Sibling placement does not load context. Missing, contradictory
+or drifted context stops effects; never guess targets, fall back to Production or
+reuse historical approval. Ordinary development needs no private operations access.
+
+Preserve environment/credential isolation, `vercel.json`, immutable migration
+history/schema/data, and human merge/release gates. No completed release grants
+standing future authority. Exact-source/profile staging acceptance and separate
+Production build/manual approval/promotion remain installation requirements in the
+private runbooks. Keyless/protected/synthetic checks never prove real OAuth/provider
+success. No DROP, ledger rewrite, backup restore, SQLite import, incompatible old
+artifact rollback, new grant, paid plan/feature or automatic deployment is implied.
+Use only reviewed compatible recovery or explicitly scoped pause authority.
+
+Keep private cluster/config files owner-only. Test databases use the distinct
 restricted CREATEDB role and owned random names, never development/hosted data;
-test servers force empty paid keys. Hosted checks use recorded targets, verified
-TLS and read-only or explicit rollback-only verification, with no persistent fake data.
+test servers force empty paid keys. Hosted checks require recorded targets,
+verified TLS and read-only or explicitly rollback-only approved scope, with no
+persistent fake data. Historical `intent/`, `org/`, gate records and functional
+manifests remain evidence with installation metadata, not current release authority.
+See [the separation inventory](intent/documentation-operations-split/inventory.md).
 
 ## Verification and workflow
 
@@ -160,7 +137,7 @@ Pin exact stable dependency versions and commit pnpm's generated `pnpm-lock.yaml
 
 Use `intent/<feature-slug>/` for every intent and all of its specifications,
 including `intent.md`, `spec.md`, `plan.md`, and any feature-specific design
-notes. Use lowercase kebab-case slugs. Current feature: `intent/postgresql-persistence/`.
+notes. Use lowercase kebab-case slugs. The active feature is selected by `org/loop/state.yaml`.
 Before dispatch, read the active work item from `org/loop/state.yaml` and its
 sibling spec/plan; keep graph artifact paths aligned. See `intent/README.md`.
 
@@ -193,10 +170,10 @@ handoff. No runtime migration or new hosted authority is implied. See
 
 ## Hosted weekly scheduler
 
-The owner-selected schedule is Wednesday09:00 America/Toronto with accepted
-Hobby delivery during09:00–09:59; dual13/14UTC Wednesday entries cover DST, with
-summer's later call an idempotent recovery opportunity. See
-`intent/weekly-plan-scheduler/spec.md`. Exact `/api/plans/generate` is a narrowly
+The current HTTP scheduler is fixed to the maintainer installation and remains
+disabled by default elsewhere. Its exact schedule/targets and approved delivery
+limits belong in the supplied private operations runbooks. See
+`intent/weekly-plan-scheduler/spec.md` for the historical application design. Exact `/api/plans/generate` is a narrowly
 authenticated machine GET effect, excluded from Proxy only because its handler
 owns all-method exact project/env/service-Host, Bearer, method/target and security
 checks. It is not public auth policy; browser cookies never grant this authority.
@@ -205,8 +182,7 @@ generated Host from validated server-side VERCEL_URL; retain canonical
 browser/menu Host and Google admission boundaries unchanged. Missing/malformed
 system metadata fails503 for both service Hosts; never suffix-match incoming
 Hosts, trust forwarding headers, override the system variable or guess a fallback.
-The first release was rolled back because registered cron hosts were generated
-deployment URLs. Corrected staging must exercise both origins, ordinary generated
+Staging must exercise both approved service origins, ordinary generated
 browser/menu421 and exact post-release cron-host attribution before success.
 Enabled hosted
 configuration requires explicitWednesday, separate server-only64hex CRON_SECRET

@@ -14,7 +14,7 @@ Application repository, finite implementation surface:
 - `README.md`
 - `AGENTS.md`
 - `CLAUDE.md`
-- `.env.example` (comments only; assignment names/values unchanged)
+- `.env.example`
 - `docs/development.md`
 - `docs/configuration.md`
 - `docs/features.md`
@@ -24,6 +24,11 @@ Application repository, finite implementation surface:
 - `intent/documentation-operations-split/inventory.md`
 - `intent/documentation-operations-split/preservation-receipt.json`
 - `intent/documentation-operations-split/verification.md`
+
+`.env.example` changes comments only; assignment names/values remain unchanged.
+The original approved manifest carried that qualifier on its bullet; it is now
+separate prose so the existing plan-sync parser recognizes the literal path.
+This is a formatting correction with no scope change.
 
 Process artifacts: this feature's intent/spec/plan and independent reviews;
 `org/status.yaml`, new `org/messages/*.md`, append-only `org/memory/events.jsonl`,

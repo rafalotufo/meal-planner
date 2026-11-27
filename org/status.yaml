@@ -3,7 +3,7 @@ agents:
   orchestrator: { status: busy, assignment: documentation-operations-split, last_report: Classified planning approved and merged to local main; no migration/deployment }
   product-manager: { status: idle, assignment: null, last_report: Accepted documentation-operations-split intent for Design; preservation and public retention boundaries explicit }
   architect: { status: busy, assignment: intent/documentation-operations-split/plan.md, last_report: Documentation/operations spec and plan drafted for independent review; no implementation }
-  senior-developer: { status: idle, assignment: null, last_report: Previous classified weekly planning completed; new documentation workflow starting }
+  senior-developer: { status: idle, assignment: null, last_report: Documentation split implemented; private snapshot36e6095 results9cd55f6; lint/typecheck/build/Python7pass; final review pending }
   security-researcher: { status: idle, assignment: null, last_report: Security approvedce3fc5d; focused6pass; no findings }
   reviewer: { status: idle, assignment: null, last_report: Design documentation operations split approved; fixed tracked snapshot and finite public scope verified }
   memory-keeper: { status: idle, assignment: null, last_report: null }

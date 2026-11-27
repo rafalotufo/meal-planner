@@ -1,0 +1,14 @@
+{
+  "application_source": "9c16d5220fa2b297b3bf970182a89d339880801a",
+  "application_tree": "ac2d3984fa8ca9992ed08377810e594cf616f6c5",
+  "operations_baseline_commit": "36e6095db3a2404e32da89017003bcdf7a5188a3",
+  "manifest_sha256": "d5e560ce668065055842b002ac1f2a8565ed2cc331af8f5198807909f2b17590",
+  "snapshot_path": "snapshots/9c16d5220fa2b297b3bf970182a89d339880801a",
+  "file_count": 7110,
+  "total_bytes": 95653133,
+  "committed_snapshot_verified": true,
+  "local_only": true,
+  "remote_count": 0,
+  "scope": "Complete fixed-source tracked-file preservation; no Git history/ignored credentials copied. Current public entry docs reorganized; historical installation metadata remains.",
+  "operations_verification_commit": "9cd55f61d2f5fee92205527bfa871b8751b45acd"
+}
