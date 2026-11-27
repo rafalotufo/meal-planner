@@ -1,29 +1,30 @@
 # Bounded agent loop
 
-One turn is one dispatch to one role. `next` is deterministic; `advance` is the
-only state mutator. Defaults: `max_turns: 6`, `max_no_progress: 2`,
-`max_review_rounds: 2`.
+One turn dispatches one role. `next` is deterministic; `advance` is the state
+mutator. Defaults are six turns, two consecutive no-progress turns and two review
+rounds. The loop never extends its own budget or crosses a human gate.
+
+Select a feature only after creating its intent. Replace the quoted example path
+below with that feature's path; its spec and plan are siblings in the same folder.
 
 ```bash
-python3 scripts/org_loop.py init --work-item intent/home-page/intent.md
+python3 scripts/org_loop.py init --work-item 'intent/<feature-slug>/intent.md'
 python3 scripts/org_loop.py next --json
-python3 scripts/org_loop.py advance --role senior-developer --action implement \
-  --result progress --artifact src/app.py --evidence .loop/tests.log
+python3 scripts/org_loop.py advance --role senior-developer --action implement_and_verify \
+  --result progress --artifact '<changed-artifact>' --evidence '<verification-record>'
 python3 scripts/org_loop.py check
 ```
 
-Stop reasons: `solved`, `gate_required`, `failed`, `stalled`, `exhausted`.
-`solved` requires passing acceptance commands, reviewer approval, and no
-blocking security finding. Every completed turn requires evidence. The loop
-never records an approval or crosses a human gate.
+Use the configured role/action returned by `next`; do not invent completed turns
+or approvals. `solved` requires passing acceptance commands, independent review
+and no blocking security finding. Stop reasons include `solved`, `gate_required`,
+`failed`, `stalled` and `exhausted`. State/history refer only to the active work item.
 
-The optional local driver runs one bounded iteration at a time:
+The optional driver runs bounded iterations with your configured agent command:
 
 ```bash
-python3 scripts/org_loop.py run --agent-cmd "<agent command>" --max-turns 6
+python3 scripts/org_loop.py run --agent-cmd '<agent command>' --max-turns 6
 ```
 
-The supplied cap cannot exceed the configured `max_turns` budget.
-
-For each new feature, use `intent/<feature-slug>/intent.md` as the work item;
-its spec and plan are siblings in that folder. See `intent/README.md`.
+The supplied cap cannot exceed the configured budget. See the
+[feature convention](../../intent/README.md) and [org protocol](../protocol.md).

@@ -38,7 +38,7 @@ asks confirmation naming the recipe; Cancel/Escape/backdrop leaves it saved.
 Each failed removal retry asks again. Snapshot save/list/remove does not perform
 another recipe search or a duplicate server photo fetch.
 
-Saved URL curation provides the separately reviewed path for adding a recipe link.
+Saved URL curation provides a guarded path for adding a recipe link.
 Pending/failed curation remains distinguishable; only ready eligible recipes enter
 plan generation and suggestion flows. Saved recipes have one classification: **Main**,
 **Side** or **Veggie** (a vegetarian main can still be Main). Classification edits
@@ -51,7 +51,7 @@ Generation chooses up to **four Main dishes, two Sides and two Veggies**, distin
 by source and shown separately. A shortage yields an honestly partial plan; it
 does not borrow another category to fill a quota. No eligible classified recipes
 means no new draft. These are weekly choices, not daily assignments. Scheduled
-HTTP generation currently has installation-specific requirements; see
+HTTP generation has fixed-target requirements; see
 [configuration](configuration.md#optional-scheduler-and-staging-verification).
 
 Family members can approve plans and suggest replacements. Categorized slots accept

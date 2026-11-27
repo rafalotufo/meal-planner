@@ -21,12 +21,12 @@
 ## Architecture and scope
 
 TypeScript, Next.js App Router, and Tailwind CSS v4. Root layout owns metadata
-and global CSS; the home page is a server component composing main’s approved
-recipe-search form and Meal Planner heading. Family/invitation controls live on
+and global CSS; the home page is a server component composing the recipe-search
+form and Meal Planner heading. Family/invitation controls live on
 separate pages. PostgreSQL is the sole runtime database locally and when deployed. Use typed bound native pg queries, reviewed SQL/journal/catalog in
 `drizzle/postgresql/`, and the public Drizzle migration loader. Native Mac setup
 uses Homebrew postgresql@17 and a dedicated on-demand private cluster; no Docker
-or global brew service. Preserve the original SQLite migration evidence.
+or global brew service. Preserve the checked-in original SQLite migration evidence.
 No runtime ORM/schema-builder imports: see the reviewed storage compatibility
 amendment. Never relax strict checking or patch vendor declarations.
 
@@ -59,10 +59,9 @@ handler guard because pinned Next Proxy buffers unfinished request bodies before
 dispatch. Keep canonical Host, mandatory current JWE/session-token identity
 binding, family/admission checks and private/security headers on every method,
 including protected405. These are not public auth-policy exceptions; retain
-Proxy for all other shapes and `/menu`. See the feature request-timeout note.
+Proxy for all other shapes and `/menu`. See [request guards](docs/architecture.md#request-and-family-boundaries).
 
-Recipe search uses the reviewed Brave parallel-search amendment in
-`intent/brave-parallel-recipe-search/`: one Brave Web Search call/20hits,
+Recipe search follows the [application architecture](docs/architecture.md#recipe-search-and-curation): one Brave Web Search call/20hits,
 24safe source fetch attempts including bounded collection expansion, at most
 12tool-free per-source curation calls/1200output tokens each and12cards. Keep
 Node24,90second Vercel route duration,60second request deadline/cancellation,
@@ -76,36 +75,27 @@ instances, with bounded queues and body-spanning leases; never swallow parent
 abort or release a lease before its underlying work settles. No automatic
 provider fallback/retries. Keep menu lookup's six-source server bound; notebook
 chunks up to12sources. Runtime never logs/persists queries, evidence or secrets.
-Old single-call OpenAI adapter/photo-enricher regression evidence is historical;
-no duplicate photo-fetch pass is attached to the new Brave runtime.
+Do not attach a duplicate photo-fetch pass to the Brave runtime.
 
-## Installation operations boundary
+## Deployment safety
 
-The maintainer installation's current targets, release procedures and operational
-evidence live in a separately supplied local operations Git repository. Follow
-[the two-repository handoff](docs/maintainer-operations.md). Explicitly read both
-roots' `AGENTS.md`, the operations installation map and relevant runbooks before
-hosted access/configuration, migration/grant, synthetic issuance, deployment or
-recovery effects. Sibling placement does not load context. Missing, contradictory
-or drifted context stops effects; never guess targets, fall back to Production or
-reuse historical approval. Ordinary development needs no private operations access.
+Use the generic [self-hosting](docs/deployment/self-hosting.md) or
+[Vercel](docs/deployment/vercel.md) requirements. Before hosted effects, verify
+explicitly approved targets, source/configuration and migration compatibility.
+Development and a successful build do not authorize resource changes, migrations,
+grants, paid features, release or recovery. Human merge/release gates remain.
 
-Preserve environment/credential isolation, `vercel.json`, immutable migration
-history/schema/data, and human merge/release gates. No completed release grants
-standing future authority. Exact-source/profile staging acceptance and separate
-Production build/manual approval/promotion remain installation requirements in the
-private runbooks. Keyless/protected/synthetic checks never prove real OAuth/provider
-success. No DROP, ledger rewrite, backup restore, SQLite import, incompatible old
-artifact rollback, new grant, paid plan/feature or automatic deployment is implied.
-Use only reviewed compatible recovery or explicitly scoped pause authority.
+Preserve environment/credential isolation, immutable migration history and existing
+schema/data. No DROP, ledger rewrite, backup restore, SQLite import, incompatible
+artifact rollback, new grant or automatic deployment is implied. Use reviewed
+compatible recovery with explicit scope. Do not invent provider/browser coverage
+from keyless, protected or synthetic checks.
 
 Keep private cluster/config files owner-only. Test databases use the distinct
 restricted CREATEDB role and owned random names, never development/hosted data;
-test servers force empty paid keys. Hosted checks require recorded targets,
-verified TLS and read-only or explicitly rollback-only approved scope, with no
-persistent fake data. Historical `intent/`, `org/`, gate records and functional
-manifests remain evidence with installation metadata, not current release authority.
-See [the separation inventory](intent/documentation-operations-split/inventory.md).
+test servers force empty paid keys. Hosted checks require approved exact targets,
+verified TLS and read-only or explicitly rollback-only scope, with no persistent
+fake data. Missing or contradictory target/approval information stops effects.
 
 ## Verification and workflow
 
@@ -150,7 +140,7 @@ the existing Python workflow regression tests; do not migrate or weaken them.
 
 ## Staging verification identities
 
-The approved agent-deployment-verification feature adds a distinct synthetic
+Synthetic verification uses a distinct synthetic
 principal and revocable opaque cookie for explicitly enabled Preview builds only.
 Google identities retain verified Google subjects and exact Better Auth JWE/token
 binding; exact menu handlers independently bind verification cookies to current
@@ -166,14 +156,13 @@ flows, never provisioning/invitations/URL curation or unrelated background jobs.
 Operator CLI issuance/revocation/cleanup changes only the exact approved staging
 database over verified TLS; browser agents receive only a private short-lived
 handoff. No runtime migration or new hosted authority is implied. See
-`intent/agent-deployment-verification/spec.md`, `plan.md` and `implementation.md`.
+[verification architecture](docs/architecture.md#synthetic-verification).
 
 ## Hosted weekly scheduler
 
-The current HTTP scheduler is fixed to the maintainer installation and remains
-disabled by default elsewhere. Its exact schedule/targets and approved delivery
-limits belong in the supplied private operations runbooks. See
-`intent/weekly-plan-scheduler/spec.md` for the historical application design. Exact `/api/plans/generate` is a narrowly
+The HTTP scheduler is disabled by default and enforces fixed target guards.
+See [scheduler architecture](docs/architecture.md#plan-generation-and-scheduling).
+Exact `/api/plans/generate` is a narrowly
 authenticated machine GET effect, excluded from Proxy only because its handler
 owns all-method exact project/env/service-Host, Bearer, method/target and security
 checks. It is not public auth policy; browser cookies never grant this authority.

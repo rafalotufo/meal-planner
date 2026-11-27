@@ -62,7 +62,7 @@ Migrations are explicit, reviewed operator effects. Builds/requests/imports neve
 create schema. Keep reviewed SQL, immutable migration identities/checksums and
 runtime compatibility metadata together. Missing, unexpected or incompatible
 catalog/history fails closed. See [configuration](configuration.md#database) and
-[dependency-aware migration design](../intent/dependency-aware-migrations/spec.md).
+[storage architecture](architecture.md#postgresql-and-migrations).
 Never suppress validation, alter historical migrations or repair grants blindly.
 
 ## Worktrees
@@ -107,7 +107,7 @@ node --import tsx tests/plans/browser.ts
 
 They own isolated profiles/servers/databases. Verify changed visible UI at mobile
 and desktop widths, keyboard/focus, loading/error states and overflow; report
-actual evidence. Existing screenshots are historical, not new test results.
+actual evidence. Reusing a screenshot does not establish a new test result.
 
 After stopping an owned fixture dev server, duplicate generated LayoutProps may
 remain in `.next/dev/types` and `.next/types`. Move only inactive generated dev
@@ -116,5 +116,5 @@ Do not exclude app/tests or relax compiler checks to resolve generated cache sta
 
 Preview the compiled application with `pnpm run start` at the configured origin.
 The preview needs valid runtime configuration; a successful secret-free build is
-not a working login/database/provider check. Follow [maintainer operations](maintainer-operations.md)
-for installation effects; local development does not imply hosted authority.
+not a working login/database/provider check. See [self-hosting](deployment/self-hosting.md)
+for deployment requirements; local development does not authorize hosted effects.

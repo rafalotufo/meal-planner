@@ -2,8 +2,8 @@
 
 This application needs a full Node.js server and PostgreSQL. Static export or
 GitHub Pages cannot supply its server authentication, database and API effects.
-The included `build`/`start` scripts are the Node server contract; a complete
-non-Vercel production installation has **not** been certified by this documentation change.
+The included `build`/`start` scripts provide a Node server entry point. Review the
+[portability limits](#current-portability-limits) before choosing a runtime.
 
 ## Prepare your installation
 
@@ -52,22 +52,22 @@ rollback is implied by a deployment command.
 
 ## Current portability limits
 
-The core app already has a Node server entry point, configurable auth origin and
-PostgreSQL connection. However, this is a documentation-only first stage:
+The core app has a Node server entry point, configurable auth origin and
+PostgreSQL connection. Additional requirements apply to optional features:
 
-- `lib/plans/scheduler.ts` validates a fixed installation's project/origins and
-  Vercel system metadata. Keep it disabled for other installations; provider cron
+- `lib/plans/scheduler.ts` validates exact project/origin values and
+  Vercel system metadata. Keep it disabled unless its target checks are satisfied; cron
   configuration is not a portable scheduler implementation. Review any alternate
   scheduling integration separately; the plan-generation CLI writes real data.
 - `lib/verification/target.ts` binds synthetic verification to a specific enabled
   Preview deployment and must stay denied elsewhere. It is not a generic login path.
 - Database pool lifecycle and the scheduler's request settlement use Vercel function
   integrations. Their behavior must be checked on another runtime; no compatibility
-  or cleanup guarantee is established by removing Vercel from documentation.
+  or cleanup guarantee should be inferred without runtime verification.
 - The migration validator accepts only reviewed catalog/security profiles. Another
   PostgreSQL provider or privilege baseline may require a reviewed compatibility
   amendment, never suppressed checking or relaxed target/authentication guards.
 
-No Docker image, new adapter, alternate-host deployment or runtime portability
-refactor is included. See the [Vercel option](vercel.md) and
-[maintainer handoff](../maintainer-operations.md) for the two-repository boundary.
+No Docker image or alternate scheduler adapter is supplied. See the
+[Vercel option](vercel.md) and [architecture](../architecture.md) for the
+application contracts that a deployment must retain.

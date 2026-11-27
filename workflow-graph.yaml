@@ -1,40 +1,39 @@
-# Documentation/operations separation under org peer-review and human merge/release gates.
-# Prior classified planning state preserved in org/loop/archive/classified-weekly-planning-before-documentation-operations-split/.
+# Current application documentation task; no carried release authority.
 version: 1
 nodes:
   intent:
     stage: plan
-    artifact: intent/documentation-operations-split/intent.md
+    artifact: intent/application-documentation/intent.md
     gate: product_manager_review
-    status: accepted
+    status: draft
     done_status: accepted
   spec:
     stage: design
-    artifact: intent/documentation-operations-split/spec.md
+    artifact: intent/application-documentation/spec.md
     gate: peer_review
-    status: approved
+    status: not_started
     done_status: approved
   plan:
     stage: build
-    artifact: intent/documentation-operations-split/plan.md
+    artifact: intent/application-documentation/plan.md
     gate: peer_review
-    status: approved
+    status: not_started
     done_status: approved
   implementation:
     stage: build
-    artifact: documentation-operations-split-implementation
+    artifact: application-documentation-implementation
     gate: code_owner_approve
-    status: in_review
+    status: not_started
     done_status: merged
   staging_acceptance:
     stage: deploy
-    artifact: intent/documentation-operations-split/staging-validation.md
+    artifact: intent/application-documentation/staging-validation.md
     gate: staging_acceptance
     status: not_started
     done_status: accepted
   release:
     stage: deploy
-    artifact: intent/documentation-operations-split/release.md
+    artifact: intent/application-documentation/release.md
     gate: release_authorization
     status: not_started
     done_status: done

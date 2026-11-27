@@ -1,15 +1,14 @@
 # Vercel deployment option
 
-These are reusable requirements for an independently owned installation. Use your
-own project, domains, databases and credentials. For the maintainer's existing
-installation, the [private operations handoff](../maintainer-operations.md) is
-mandatory; these generic instructions do not grant release authority.
+Use your own project, domains, databases and credentials. These instructions
+describe application requirements; validate your target and obtain approval for
+any resource, migration or release effects before executing them.
 
 ## Build and configuration
 
 Use the Next.js preset and project root `.`, Node.js 24.x, the checked-in
 [vercel.json](../../vercel.json) and frozen pnpm install policy. Configure the
-current `ENABLE_EXPERIMENTAL_COREPACK=1` policy and inspect the effective exact
+`ENABLE_EXPERIMENTAL_COREPACK=1` build setting and inspect the effective exact
 pnpm 10.33.0 build executable. Vercel controls Node patch updates; do not infer one
 from the major pin. Build with `pnpm run build`. No runtime/startup migration is allowed.
 
@@ -30,12 +29,12 @@ use 90-second route declarations and 60-second application deadlines.
 
 ## Optional features and release checks
 
-The checked-in cron entries and optional synthetic verification are tied to the
-existing installation's guarded runtime contracts. A new project must keep those
-features disabled until separately reviewed portability/configuration work exists.
+The checked-in cron entries and optional synthetic verification depend on
+fixed-target runtime checks. Keep these features disabled on a new project unless
+a reviewed implementation supports its target configuration.
 Merely adding a secret or choosing a domain does not pass fixed project/origin/
 system-metadata checks. Never override provider-owned `VERCEL_URL` or weaken Host
-validation to reuse another installation's scheduler.
+validation to bypass a target check.
 
 Select an explicit Git integration/manual-release policy; this repository does not
 authorize automatic Production rollout. Validate the exact release source and
@@ -44,9 +43,3 @@ reviewed Production build/approval/promotion/recovery process. Verify actual
 anonymous health, auth/provider flows within scope, canonical Host handling,
 database compatibility and any enabled scheduled work. Do not claim release success
 from a local build, protected helper or synthetic/fixture proof alone.
-
-The maintainer installation retains a stricter exact-source staging-first,
-separate Production build/manual promotion process in its private operations repo.
-Historical application `intent/` runbooks are preserved evidence, not the maintained
-release entry point. No Vercel project/account change or deployment is performed by
-this documentation reorganization.

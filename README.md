@@ -37,18 +37,17 @@ explicit operator actions; application startup and builds never migrate storage.
 - [Features and usage](docs/features.md)
 - [Self-hosting requirements and current limits](docs/deployment/self-hosting.md)
 - [Vercel deployment option](docs/deployment/vercel.md)
-- [Maintainer operations and the two-repository workflow](docs/maintainer-operations.md)
+- [Architecture and security contracts](docs/architecture.md)
 
 The application uses a server runtime; static-only hosting is insufficient.
-Some scheduler/verification behavior remains bound to the maintainer installation.
-The guides describe those limits rather than claiming every feature is portable.
+Optional scheduler and synthetic-verification features have fixed target guards;
+see the deployment guides before enabling them on a new host.
 
 ## Contributing and license
 
 Read [AGENTS.md](AGENTS.md), [the org protocol](org/protocol.md), and the
 [feature artifact convention](intent/README.md) before changes. Keep independent
-review and human merge/release gates. Historical `intent/` and `org/` evidence
-remains in this repo; it is not current installation authority.
+review and human merge/release gates.
 
 The project is licensed under [GNU AGPL v3](LICENSE). Preserve the
 [T-Rex third-party notices](public/games/t-rex/THIRD-PARTY-NOTICES.txt) and existing

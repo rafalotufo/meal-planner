@@ -13,6 +13,16 @@ out/
 *.tsbuildinfo
 .vercel/
 
+# Private credentials, key material, database exports and operator handoffs.
+# These rules do not protect files that are already tracked.
+*.credentials.json
+*.bootstrap.json
+*.pem
+*.key
+*.dump
+handoffs/
+local/
+
 # The example contains placeholders only.
 !.env.example
 
