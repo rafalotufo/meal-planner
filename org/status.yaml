@@ -1,11 +1,11 @@
 version: 1
 agents:
-  orchestrator: { status: busy, assignment: documentation-operations-split, last_report: Classified planning approved and merged to local main; no migration/deployment }
+  orchestrator: { status: idle, assignment: null, last_report: Documentation/operations split verified and reviewed; awaiting human merge; no publication or deployment }
   product-manager: { status: idle, assignment: null, last_report: Accepted documentation-operations-split intent for Design; preservation and public retention boundaries explicit }
   architect: { status: busy, assignment: intent/documentation-operations-split/plan.md, last_report: Documentation/operations spec and plan drafted for independent review; no implementation }
   senior-developer: { status: busy, assignment: documentation-operations-split-implementation, last_report: Documentation split implemented; private snapshot36e6095 results9cd55f6; lint/typecheck/build/Python7pass; final review pending }
   security-researcher: { status: idle, assignment: null, last_report: "Documentation operations implementation security approved;7110preserved blobs/modes/hashes, no blocking findings" }
-  reviewer: { status: busy, assignment: documentation-operations-split-implementation, last_report: Design documentation operations split approved; fixed tracked snapshot and finite public scope verified }
+  reviewer: { status: idle, assignment: null, last_report: Final documentation operations split approved for human merge review; no required findings }
   memory-keeper: { status: idle, assignment: null, last_report: null }
 review_queue:
   - { id: spec-home-page-001, artifact: spec.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
@@ -144,4 +144,4 @@ review_queue:
   - { id: design-classified-weekly-planning-001, artifact: intent/classified-weekly-planning/plan.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
   - { id: code-classified-weekly-planning-001, artifact: classified-weekly-planning-implementation, writer: senior-developer, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
   - { id: design-documentation-operations-split-001, artifact: intent/documentation-operations-split/plan.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
-  - { id: code-documentation-operations-split-001, artifact: documentation-operations-split-implementation, writer: senior-developer, reviewer: reviewer, rounds: 0, verdict: null, status: assigned }
+  - { id: code-documentation-operations-split-001, artifact: documentation-operations-split-implementation, writer: senior-developer, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }

@@ -8,18 +8,18 @@ intent/documentation-operations-split/intent.md
 
 ## Loop
 
-- status: in_progress
-- turn: 5
-- phase: review
-- stop_reason: None
+- status: solved
+- turn: 6
+- phase: done
+- stop_reason: solved
 
 ## Agents
 
 - architect: busy (intent/documentation-operations-split/plan.md)
 - memory-keeper: idle (unassigned)
-- orchestrator: busy (documentation-operations-split)
+- orchestrator: idle (unassigned)
 - product-manager: idle (unassigned)
-- reviewer: busy (documentation-operations-split-implementation)
+- reviewer: idle (unassigned)
 - security-researcher: idle (unassigned)
 - senior-developer: busy (documentation-operations-split-implementation)
 
@@ -146,6 +146,7 @@ intent/documentation-operations-split/intent.md
 - reviewer-0059 reviewer -> orchestrator review: Request one source-parser correction in Brave implementation
 - reviewer-0061 reviewer -> orchestrator review: Final Brave source e14feec approved after both corrections
 - reviewer-0068 reviewer -> orchestrator review: Documentation operations design approved
+- reviewer-0069 reviewer -> orchestrator review: Documentation operations split final review approved
 - security-researcher-0031 security-researcher -> orchestrator review: Login session expiration local security approval
 - security-researcher-0033 security-researcher -> orchestrator status: Provider error-body cleanup checkpoint resolved
 - security-researcher-0034 security-researcher -> orchestrator status: Brave core implementation consultation complete
@@ -158,11 +159,11 @@ intent/documentation-operations-split/intent.md
 
 ## Recent decisions
 
-- mem-0196 ceo: Owner Approved reviewed classificationb49dcc4/application4a05fbf for local main merge. Maina0deeb6 clean ancestor; use fast-forward only plus approval/audit metadata. No push/development or hosted migration/grants/deployment/release authority. (intent/recipe-classification/merge-approval.md)
 - mem-0198 orchestrator: Begin classified weekly planning org workflow from owner request; preserve completed recipe classification loop in org/loop/archive/recipe-classification-before-classified-weekly-planning. Target 4 main,2 side,2 veggie recipes and separate display; gates remain PM/peer plus human merge/release. (org/loop/archive/recipe-classification-before-classified-weekly-planning/state.yaml)
 - mem-0200 orchestrator: Classified planning completed in6org turns: sourcefc9b12c/39fdc4a/72f726b, evidence7d66352, securityce3fc5d and code6ba4f84 approved. All required suites and3realChrome flows passed. New plans4main2side2veggie with honest shortages, snapshot groups and category-safe swaps. Human merge pending; no development/hosted migration or release. (org/reviews/code-classified-weekly-planning-001.md)
 - mem-0201 ceo: Owner Approved classified planning6f51d64 for clean local main fast-forward plus approval/audit metadata. Main91c419e is an ancestor and both worktrees clean. No push, development/hosted migration/grant or deployment/release authority. (intent/classified-weekly-planning/merge-approval.md)
 - mem-0203 orchestrator: Start documentation/operations separation; prior classified planning loop archived verbatim. PM accepts docs-only local split; no runtime/hosted/publication/history authority. (intent/documentation-operations-split/intent.md)
+- mem-0204 orchestrator: Documentation split locally implemented and independently design/security/final reviewed. Operations snapshot preserved at baseline36e6095 and results9cd55f61 with7110files; runtime unchanged. Local loop complete; human main merge, publication/history cleanup and deployments remain unapproved. (org/reviews/code-documentation-operations-split-001.md)
 
 ## Constraints
 
@@ -174,14 +175,15 @@ intent/documentation-operations-split/intent.md
 - intent/documentation-operations-split/plan.md (430e9e40067a8c6d2d28fa87052d1b362a2e73efbc7e2cdd272afa7e61c6e5bb)
 - intent/documentation-operations-split/verification.md (c2034809f31772c93e19cef07031cecdc3077d01f511ebbe76d8d591ba3141b8)
 - org/reviews/security-documentation-operations-split-001.md (2e4fd39c847d70d4e18e7495c9c404435fc2b6c8f308776e85ab91f39d832a1e)
+- org/reviews/code-documentation-operations-split-001.md (120373b6f6ae89c85f8023a408c618579cf6d82438d8dada5bfd6fa396a55ab6)
 
 ## Next action
 
-security-researcher:security_review
+reviewer:review
 
 ## Last digest source
 
-- mem-0203 from intent/documentation-operations-split/intent.md
+- mem-0204 from org/reviews/code-documentation-operations-split-001.md
 
 <!-- machine:end -->
 
