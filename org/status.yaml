@@ -2,8 +2,8 @@ version: 1
 agents:
   orchestrator: { status: idle, assignment: null, last_report: Documentation/operations split verified and reviewed; awaiting human merge; no publication or deployment }
   product-manager: { status: idle, assignment: null, last_report: Accepted documentation-operations-split intent for Design; preservation and public retention boundaries explicit }
-  architect: { status: busy, assignment: intent/documentation-operations-split/plan.md, last_report: Documentation/operations spec and plan drafted for independent review; no implementation }
-  senior-developer: { status: busy, assignment: documentation-operations-split-implementation, last_report: Documentation split implemented; private snapshot36e6095 results9cd55f6; lint/typecheck/build/Python7pass; final review pending }
+  architect: { status: idle, assignment: null, last_report: Documentation split design independently approved and implementation complete }
+  senior-developer: { status: idle, assignment: null, last_report: Documentation split implementation independently approved; human merge pending }
   security-researcher: { status: idle, assignment: null, last_report: "Documentation operations implementation security approved;7110preserved blobs/modes/hashes, no blocking findings" }
   reviewer: { status: idle, assignment: null, last_report: Final documentation operations split approved for human merge review; no required findings }
   memory-keeper: { status: idle, assignment: null, last_report: null }
