@@ -19,7 +19,9 @@ Semantic equivalence is a bounded model judgment, not a guaranteed objective fac
 Planner remains one tool-free strict Responses call using current model/low
 reasoning/store:false, same seed projection and byte/output/deadline guards.
 Its exact output becomes `{interests:[{seedId,directions:[string,string]}]}`:
-one entry per seed exactly once, two different normalized directions per seed.
+one entry per seed exactly once, two different directions per seed after NFKC,
+ASCII-space collapse/trim and lowercase comparison (comparison only; outgoing
+terms still obey the original validated bounds).
 Each direction is1–3 plain words,≤32 UTF-16 units. Every word must match
 `^[\p{L}\p{N}]+(?:['-][\p{L}\p{N}]+)*$` in Unicode mode, separated by ASCII
 spaces only: hyphens/apostrophes are internal between letter/number runs, never

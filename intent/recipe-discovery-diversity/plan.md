@@ -39,7 +39,8 @@ pre-existing next-env.d.ts. No running development server or real paid request.
    duplicate-only short list, mixed seeds and distinct curries. Model fixtures
    inspect supplied actual observed titles/ingredients/method, not only URLs.
 2. **Broaden one bounded query.** Change planner strict schema/parser/prompt to
-   exactly2 different1–3word/32char directions per seed and compose unquoted
+   exactly2 different1–3word/32char directions per seed (NFKC/space/case comparison,
+   reject Crispy chicken vs crispy chicken) and compose unquoted
    `<direction> recipe OR ...` branches. Update affected test-only transports;
    preserve every seed and assert six maximal Unicode/escaped invalid inputs,
    query≤560chars/70words/1536serialized bytes, no truncation, URL/operator deny.
