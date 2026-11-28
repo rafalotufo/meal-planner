@@ -15,9 +15,9 @@ intent/recipe-discovery-diversity/intent.md
 
 ## Agents
 
-- architect: idle (unassigned)
+- architect: busy (intent/recipe-discovery-diversity/main-integration.md)
 - memory-keeper: idle (unassigned)
-- orchestrator: idle (unassigned)
+- orchestrator: busy (recipe-discovery-main-integration)
 - product-manager: idle (unassigned)
 - reviewer: idle (unassigned)
 - security-researcher: idle (unassigned)
@@ -125,6 +125,7 @@ intent/recipe-discovery-diversity/intent.md
 - orchestrator-0164 orchestrator -> ceo status: Completed exact197 Production release with staging verification
 - orchestrator-0179 orchestrator -> ceo handoff: Corrected hostname release ready after safe rollback and both-origin validation
 - orchestrator-0187 orchestrator -> ceo handoff: Plan recipe thumbnails ready for human merge review
+- orchestrator-0219 orchestrator -> reviewer handoff: Review owner-approved main integration plan
 - product-manager-0002 product-manager -> orchestrator decision: Accepted pnpm migration intent
 - product-manager-0003 product-manager -> orchestrator decision: Accepted authenticated-access intent with Google sign-in
 - product-manager-0004 product-manager -> orchestrator decision: Accepted server-side Gmail allowlist amendment
@@ -144,6 +145,7 @@ intent/recipe-discovery-diversity/intent.md
 - reviewer-0059 reviewer -> orchestrator review: Request one source-parser correction in Brave implementation
 - reviewer-0061 reviewer -> orchestrator review: Final Brave source e14feec approved after both corrections
 - reviewer-0068 reviewer -> orchestrator review: Recipe discovery design approved after byte reservation correction
+- reviewer-0073 reviewer -> orchestrator review: Operational main integration plan approved
 - security-researcher-0031 security-researcher -> orchestrator review: Login session expiration local security approval
 - security-researcher-0033 security-researcher -> orchestrator status: Provider error-body cleanup checkpoint resolved
 - security-researcher-0034 security-researcher -> orchestrator status: Brave core implementation consultation complete
@@ -154,11 +156,11 @@ intent/recipe-discovery-diversity/intent.md
 
 ## Recent decisions
 
-- mem-0221 reviewer: Corrective diversity design aa80665 peer-approved: broadunquoted2directionsperseed, observe24safe sources before semanticgroups and10curators under12calls. Leadingminus queryoperatorgap resolved; actual duplicate-heavyprovider RED/GREEN required before claiming variety. No app/merge/release or paidQA authority. (org/reviews/design-recipe-discovery-diversity-001.md)
 - mem-0222 senior-developer: Corrected discovery duplicate starvation: actual RED f29cf6a, source e8c4a20,350Node/7Python/Chrome pass. Private corrected build and matched tests retained for independent review; original next-env dirt preserved, no live paid or hosted effects. (intent/recipe-discovery-diversity/verification.md)
 - mem-0223 security-researcher: Variety security4bb9e96 clear;40 tests, detected/restored partition mutation. Corrected private artifact verified; final code review next. (org/reviews/security-recipe-discovery-diversity-001.md)
 - mem-0224 reviewer: Variety correction a8b1146 approved after 40 independent focused tests, four screenshot inspections and old-eleven-cap mutation with six expected failures/restored sixteen passes. Correct private build identity verified; root next-env unchanged. No live paid quality or human merge/release authority. (org/reviews/code-recipe-discovery-diversity-001.md)
 - mem-0225 orchestrator: Discovery variety correction complete: app e8c4a20, security 4bb9e96, code b33b166; 350 Node, 7 Python and Chrome pass. Human merge pending; user generated-file change preserved. (intent/recipe-discovery-diversity/completion.md)
+- mem-0226 reviewer: Operational main-integration plan1d1c406 peer-approved. Preserve main exact audit prefixes, fixed and operational feature exports, current aliases and private dirt; prove combined ingredient-save gate plus discovery in a new isolated build before independent final review and expected-tip main fast-forward. No new org turn or release authority. (org/reviews/design-recipe-discovery-main-integration-001.md)
 
 ## Constraints
 
@@ -178,7 +180,7 @@ reviewer:review
 
 ## Last digest source
 
-- mem-0225 from intent/recipe-discovery-diversity/completion.md
+- mem-0226 from org/reviews/design-recipe-discovery-main-integration-001.md
 
 <!-- machine:end -->
 

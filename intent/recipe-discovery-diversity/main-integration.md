@@ -1,7 +1,8 @@
 # Recipe discovery / current main — local integration plan
 
 - Author: architect; date: 2026-11-28.
-- Status: Operational plan for independent review before integration.
+- Status: Approved
+- Independent operational plan review: `org/reviews/design-recipe-discovery-main-integration-001.md` (source `1d1c406`).
 - Owner instruction: **“approved. merge to main”**; local integration/merge only.
 - Reviewed feature: `55a8f0021d1d04df03c3d4eb470b7111971e9288` (application
   `e8c4a20`, final review `b33b166`,350 checks; predecessor completion/verification).
