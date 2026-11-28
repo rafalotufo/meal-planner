@@ -39,6 +39,7 @@
 - `tests/verification/integration.test.ts`
 - `tests/deployment/postgres-metadata.test.ts`
 - `README.md`
+- `tsconfig.recipes-test.json`
 - `intent/recipe-discovery/spec.md`
 - `intent/recipe-discovery/plan.md`
 - `intent/recipe-discovery/verification.md`
@@ -57,7 +58,12 @@ No new dependencies/schema or hosted operation is needed.
 Write failing strict TS tests for unique1–6 UUID selection, wrong/extra keys,
 Unicode/plain text and response256KiB/unique-source/seed-attribution validation.
 Implement small pure discovery-contract types/parsers with exact Recipe validation,
-without widening saved Recipe. Add readMenuBody discover mode and abort support;
+without widening saved Recipe. Align compiled recipe-test library declarations
+with actual pinned Node24 support by adding only `ES2024.String` to that test
+config's `lib`; shared existing menu validation uses `String.isWellFormed`, which
+otherwise produces TS2550 under its current ES2022 library. Keep target ES2022,
+strict, noEmitOnError, all includes/excludes and all checks unchanged; no custom
+ambient/vendor patch or suppression. Add readMenuBody discover mode and abort support;
 prove entire-body5s,4096 bytes, misleading content length, malformed UTF-8,
 origin/cross-site checks, never-resolving cancel and unchanged existing modes.
 
@@ -243,3 +249,17 @@ miss texture/method relationships; a bounded planner adds semantic direction.
 A new result grid drifts from owner-requested search styling; reuse actual shared
 presentation. No schema/release/config change is necessary. Real paid QA, hosted
 migration/grants, push, merge and release remain separately authorized gates.
+
+
+## Implementation clarification — native string declarations
+
+Discovery contracts reuse the existing exact menu recipe validator, which calls
+String.isWellFormed. This exposed a pre-existing mismatch between the recipe-test
+config's ES2022 library declarations and pinned Node24.15.0's supported native
+string APIs (the main config already uses esnext). Architect independently
+reproduced TS2550 from compiled recipe tests on2026-11-28 and checked the actual
+runtime functions and installed TypeScript6.0.3 ES2024.String declarations. Allow
+only addition of ES2024.String to the recipe-test lib list; retain strict target,
+error/check settings and test inclusions. Developer owns implementation and rerun
+evidence. This declares the actual runtime API; it does not weaken a quality bar,
+change app semantics or authorize any vendor patch/new dependency.
