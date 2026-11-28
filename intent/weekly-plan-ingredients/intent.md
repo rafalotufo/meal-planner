@@ -5,6 +5,7 @@
 - Status: Accepted for Design under the org PM intent gate
 - Source request: “I want to have an ingredients list one the weekly plan is confirmed. How should we do this? should we save the ingredients list for each recipe on curation, our should we process all recipes in plan?”
 - Owner scope answer: “Ingredients grouped by recipe, keeping published quantities (recommended first version)”; supplied through the chat question on 2026-11-27 and recorded in `org/messages/orchestrator-0199.md`.
+- Owner additional requirement: “For existing databases, we will need to reprocess saved recipes so we can save the ingredients” (chat, 2026-11-27).
 - PM review: `org/reviews/intent-weekly-plan-ingredients-001.md`
 
 ## Problem and desired outcome
@@ -54,12 +55,23 @@ unknown rather than being inferred from family size.
    unavailable. Missing ingredients do not silently omit a planned recipe or
    block the existing confirmation flow. This compatibility rule is a bounded
    PM scope decision; the owner selected grouped published quantities.
-4. Existing saved recipes and old snapshots must stay readable. Do not rewrite
-   historical confirmed weeks or automatically crawl the old menu. The architect
-   must specify a bounded recovery option for pre-feature saves and drafts,
-   including whether existing explicit recuration can be reused. A current-menu
-   lookup must not be presented as historical ingredient truth.
-5. Keep source links and recipe attribution clear. Verify mobile and desktop UI,
+4. Provide an explicit bounded reprocessing/backfill capability for existing
+   saved recipes, as requested by the owner. It must support resumption, retry
+   and honest per-recipe available/unavailable/failed outcomes using existing
+   safe transport limits and current authorization/family boundaries. Preserve
+   saved titles, categories (including overrides), source identities and other
+   recipe metadata; enrichment targets ingredients and reliable published yield.
+   Do not introduce an automatic database-wide crawl during runtime, reads,
+   startup, migration or confirmation. Running against a development or hosted
+   database requires separately reviewed concrete target/execution scope.
+5. Existing saved recipes and old snapshots must stay readable. Historical
+   confirmed weeks stay unchanged; no historical ingredient truth is inferred
+   from the current source. The architect must define how older drafts obtain
+   backfilled ingredients without altering selected recipe identities, revision
+   or approvals unexpectedly. Ingredient-only enrichment from stored data during
+   explicit finalization is a possible design, but confirmation must perform no
+   network effects. No historical finalized-plan backfill is implicitly selected.
+6. Keep source links and recipe attribution clear. Verify mobile and desktop UI,
    strict TypeScript validation, family isolation, malformed/oversized input,
    missing metadata, snapshot stability and replacement behavior.
 
@@ -72,9 +84,14 @@ unknown rather than being inferred from family size.
 - Confirmed weeks show recipe headings, published ingredient lines, source links,
   optional published yield, and explicit unavailable notices for missing data.
 - Later menu changes/deletion and source changes do not alter confirmed lists.
-- Older records remain readable without invented ingredients, automatic historical
-  rewriting or confirmation failure. Oversized/truncated input is not labeled a
-  complete list. Family/admission, revision and synthetic boundaries are preserved.
+- Explicit existing-menu reprocessing is bounded, resumable and retryable, with
+  per-recipe outcomes and preservation of existing recipe/category metadata.
+  Repeated runs, failures, source changes, authorization loss and family isolation
+  receive meaningful tests; no unattended runtime crawl is introduced.
+- Older records remain readable without invented ingredients, historical rewriting
+  or confirmation failure. Older draft enrichment has an explicit reviewed
+  snapshot/approval policy. Oversized/truncated input is not labeled a complete
+  list. Family/admission, revision and synthetic boundaries are preserved.
 - Strict TypeScript, relevant regression suites and real mobile/desktop browser
   evidence pass before independent security/code review and human merge gate.
 
@@ -103,7 +120,9 @@ The owner resolved list format and PM accepts this intent. Architect
 specification/plan and independent peer approval precede implementation under
 `org/protocol.md`. Keep all feature artifacts in this folder. Persistence changes
 must preserve reviewed migrations, catalog compatibility, grants and old data.
-Only owned disposable local test databases are within implementation scope;
+Backfill capability and owned disposable local fixture execution are within
+implementation scope. Execution against existing development or hosted data needs
+a separate exact target, limits and authorization review;
 no development/hosted migration, grant, deployment, push, merge or release is
 implied. Human merge/release gates remain intact.
 

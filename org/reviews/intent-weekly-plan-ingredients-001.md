@@ -26,11 +26,21 @@ PM escalation is resolved by that explicit answer. Accept grouped ingredient
 lines with original quantities/units and reliable published yield when available;
 no totals, merging, conversions, portion assumptions or scaling in V1.
 
-Accepted compatibility policy is explicit missing-data messaging, no historical
-snapshot rewrite and no automatic menu-wide crawl. Preserve confirmation when a
-recipe lacks ingredient data. Architect must address bounded recovery for older
-saves/drafts and ensure truncated extraction is never labeled complete. Unknown
-yield stays unknown. Confirmation uses saved snapshots without network effects.
+The owner added: “For existing databases, we will need to reprocess saved recipes
+so we can save the ingredients” (chat, 2026-11-27). This expands accepted scope to
+an explicit bounded, resumable/retryable backfill capability for existing saved
+recipes, with honest per-recipe outcomes, safe transport and current family/auth
+checks. Existing titles/categories/overrides and other metadata must be preserved;
+this is ingredient/yield enrichment. No automatic runtime database crawl follows.
+Execution against actual development/hosted data still needs concrete reviewed
+target/limits and separate scoped authority.
+
+Preserve historical confirmed snapshots and confirmation when ingredients are
+missing. Architect must define old-draft enrichment from persisted data without
+unexpected recipe identity/revision/approval changes; explicit finalize may enrich
+ingredients locally but cannot fetch sources. Historical finalized-list backfill
+is not implicitly authorized. Truncated extraction must never be labeled complete;
+unknown yield stays unknown.
 
 Next: architect specification and plan, independent peer approval, implementation
 and local verification, then independent security/code reviews. No code before
