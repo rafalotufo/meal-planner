@@ -62,7 +62,10 @@ prove entire-body5s,4096 bytes, misleading content length, malformed UTF-8,
 origin/cross-site checks, never-resolving cancel and unchanged existing modes.
 
 Implement lib/menu/discovery.ts resolution using existing schema projection and
-one bounded same-family query after current member/Google checks. Test ready/
+one bounded same-family query after current member/Google checks. Keep strict
+UUID input validation but bind id=ANY($2::text[]) to match the existing reviewed
+text ID column; the initial uuid[] proposal failed real PostgreSQL with42883.
+No schema/migration is required. Test ready/
 legacy-ready, pending/failed/interrupted, absent/foreign/removed IDs, request order,
 changed admission, malformed allowlist and no writes/provider effects on denial.
 Fixtures are owned random native Postgres databases. Verify with focused contract,

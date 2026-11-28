@@ -42,8 +42,10 @@ Existing parser modes and save16384-byte/lookup6-source contracts stay unchanged
 
 Validate1–6 unique UUIDs; duplicates are rejected, not silently deduplicated.
 Browser never supplies family ID, source URL, titles or recipe snapshots. Resolve
-all IDs in one typed bound `family_id=$1 AND id=ANY($2::uuid[])` query, LIMIT6,
-after `requireMember`/current Google admission. Read existing reviewed columns and
+all IDs in one typed bound `family_id=$1 AND id=ANY($2::text[])` query, LIMIT6,
+after `requireMember`/current Google admission. IDs retain strict UUID validation
+at the application boundary; the bound SQL array is text[] because the reviewed
+menu_recipes.id column stores UUID strings as text. Read existing reviewed columns and
 curation state; all requested rows must exist, parse and be ready, otherwise
 fail400 with generic unavailable-selection text. Never reveal which ID belongs
 to another family. Preserve request order after the read. No selected source
@@ -344,3 +346,15 @@ candidate evidence. Prove all IDs/full titles survive, prefixes remain well
 formed and observed, lines remain whole, each object/global/joint budget holds,
 and an actual quoted discovery candidate remains curatable. Also test insufficient
 cropped evidence rejects, and ordinary search input/output behavior is unchanged.
+
+
+## Implementation clarification — stored ID type
+
+The first real PostgreSQL selection regression exposed SQLSTATE42883 when the
+original design bound uuid[] against the existing text `menu_recipes.id` column
+(`drizzle/postgresql/0001_saved_recipe_menu.sql`). Use the validated UUID strings
+as a bound text[] array instead. This preserves strict1–6 unique UUID input,
+family scoping, ready-only resolution, LIMIT6, request ordering and no writes;
+it changes no schema or authorization/resource contract. The developer reports
+14 initial contract/body/budget/real-DB checks pass after the narrow correction;
+final verification remains the developer's recorded evidence, not this note.
