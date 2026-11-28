@@ -17,7 +17,7 @@ intent/recipe-discovery/intent.md
 
 - architect: idle (unassigned)
 - memory-keeper: idle (unassigned)
-- orchestrator: busy (recipe-discovery)
+- orchestrator: idle (unassigned)
 - product-manager: idle (unassigned)
 - reviewer: idle (unassigned)
 - security-researcher: idle (unassigned)
@@ -156,11 +156,11 @@ intent/recipe-discovery/intent.md
 
 ## Recent decisions
 
-- mem-0213 architect: Recipe discovery design uses exact protected menu query mode, page-local1–6 authoritative ready seeds, planner1+curators<=11 within12total model calls, one bounded OR Brave query and source-quoted transient rationale; actual SearchNotebook reuse, no schema or hosted effects. Draft spec/plan require independent peer approval before code. (intent/recipe-discovery/spec.md)
 - mem-0214 reviewer: Recipe discovery design cae568f approved after serialized seed/source reservation and Unicode query correction. Planner1 plus curators11 stays within total12; exact menu guard, Google-only admission, transient rationales and shared SearchNotebook retained. Implementation/local fixture QA next; human merge/release unchanged. (org/reviews/design-recipe-discovery-001.md)
 - mem-0215 senior-developer: Recipe discovery implemented with current-family seeds, shared search presentation and bounded planner/source pipeline. Final477Node/7Python and realChrome evidence complete; independent security/code and human merge remain pending. Optional old-browser screenshot-copy wrapper failure is reported separately from browser exit0. (intent/recipe-discovery/verification.md)
 - mem-0216 security-researcher: Discovery security122d586 clear;32 focused tests pass; seed-ID mutation detected/restored. Final code review next; human gates intact. (org/reviews/security-recipe-discovery-001.md)
 - mem-0217 reviewer: Recipe discovery candidate0aafc26 independently approved after21focused tests, four inspected320/1440images and exclusion mutation4expectedfailures/restored6pass. Security122d586 clear; author477Node/7Python/2Chrome evidence read. Human merge and release remain unapproved. (org/reviews/code-recipe-discovery-001.md)
+- mem-0218 orchestrator: Recipe discovery local implementation and six-turn org loop complete;security122d586/code76df07d approved;477Node7Python2Chrome pass;human merge pending. Application source unchanged after review. (intent/recipe-discovery/completion.md)
 
 ## Constraints
 
@@ -180,7 +180,7 @@ reviewer:review
 
 ## Last digest source
 
-- mem-0217 from org/reviews/code-recipe-discovery-001.md
+- mem-0218 from intent/recipe-discovery/completion.md
 
 <!-- machine:end -->
 
