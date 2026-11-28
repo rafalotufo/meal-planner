@@ -9,8 +9,8 @@ intent/recipe-discovery-diversity/intent.md
 ## Loop
 
 - status: in_progress
-- turn: 2
-- phase: design_review
+- turn: 3
+- phase: implement
 - stop_reason: None
 
 ## Agents
@@ -26,7 +26,6 @@ intent/recipe-discovery-diversity/intent.md
 ## Open messages
 
 - architect-0020 architect -> orchestrator handoff: Recipe discovery spec and plan ready for independent review
-- architect-0021 architect -> orchestrator handoff: Recipe discovery variety correction design ready
 - ceo-0001 ceo -> product-manager answer: Re: Feature scope needed for intake
 - ceo-0007 ceo -> orchestrator decision: Approve Vercel merge and free project configuration
 - ceo-0008 ceo -> orchestrator decision: Authorize Vercel production release and bounded verification
@@ -127,7 +126,6 @@ intent/recipe-discovery-diversity/intent.md
 - orchestrator-0164 orchestrator -> ceo status: Completed exact197 Production release with staging verification
 - orchestrator-0179 orchestrator -> ceo handoff: Corrected hostname release ready after safe rollback and both-origin validation
 - orchestrator-0187 orchestrator -> ceo handoff: Plan recipe thumbnails ready for human merge review
-- orchestrator-0214 orchestrator -> architect handoff: Design correction for duplicate-meal discovery results
 - product-manager-0002 product-manager -> orchestrator decision: Accepted pnpm migration intent
 - product-manager-0003 product-manager -> orchestrator decision: Accepted authenticated-access intent with Google sign-in
 - product-manager-0004 product-manager -> orchestrator decision: Accepted server-side Gmail allowlist amendment
@@ -142,7 +140,6 @@ intent/recipe-discovery-diversity/intent.md
 - product-manager-0018 product-manager -> orchestrator decision: Searchable swap picker intent accepted
 - product-manager-0023 product-manager -> orchestrator decision: Local Brave scope met with disclosed broad recall limitation
 - product-manager-0026 product-manager -> orchestrator decision: Recipe discovery intent accepted for Design
-- product-manager-0027 product-manager -> orchestrator decision: Accept recipe discovery variety correction for Design
 - reviewer-0040 reviewer -> senior-developer answer: Re: Approve scroll-aware browser click helper amendment
 - reviewer-0058 reviewer -> orchestrator review: Approve verified login expiration implementation
 - reviewer-0059 reviewer -> orchestrator review: Request one source-parser correction in Brave implementation
@@ -159,11 +156,11 @@ intent/recipe-discovery-diversity/intent.md
 
 ## Recent decisions
 
-- mem-0216 security-researcher: Discovery security122d586 clear;32 focused tests pass; seed-ID mutation detected/restored. Final code review next; human gates intact. (org/reviews/security-recipe-discovery-001.md)
 - mem-0217 reviewer: Recipe discovery candidate0aafc26 independently approved after21focused tests, four inspected320/1440images and exclusion mutation4expectedfailures/restored6pass. Security122d586 clear; author477Node/7Python/2Chrome evidence read. Human merge and release remain unapproved. (org/reviews/code-recipe-discovery-001.md)
 - mem-0218 orchestrator: Recipe discovery local implementation and six-turn org loop complete;security122d586/code76df07d approved;477Node7Python2Chrome pass;human merge pending. Application source unchanged after review. (intent/recipe-discovery/completion.md)
 - mem-0219 product-manager: Accepted recipe discovery diversity defect f6bb32f: varied bounded retrieval, one representative per equivalent meal across sources, distinct dishes/tastes preserved, fewer honest results. Customer duplicate-heavy actual-provider fixtures required. Preserve total12model/1Brave20hits/24fetch budgets, UI/auth/privacy and stopped dev server; no livepaid/hosted/merge/release authority. (org/reviews/intent-recipe-discovery-diversity-001.md)
 - mem-0220 architect: Recipe-discovery diversity corrective design uses two broad unquoted directions per seed, observes up to24 safe candidates under unchanged attempt/time limits, then one source-semantic index-partition grouping call and <=10 final curators. Planner1+grouping1+curators10 preserve12 model calls and source2/model12 pools. Existing UI/auth/source quotes and no-paid/hosted/dev-preview boundaries inherited; drafts need independent review. (intent/recipe-discovery-diversity/spec.md)
+- mem-0221 reviewer: Corrective diversity design aa80665 peer-approved: broadunquoted2directionsperseed, observe24safe sources before semanticgroups and10curators under12calls. Leadingminus queryoperatorgap resolved; actual duplicate-heavyprovider RED/GREEN required before claiming variety. No app/merge/release or paidQA authority. (org/reviews/design-recipe-discovery-diversity-001.md)
 
 ## Constraints
 
@@ -172,15 +169,15 @@ intent/recipe-discovery-diversity/intent.md
 ## Artifacts
 
 - intent/recipe-discovery-diversity/intent.md (2235dbafefc4542d7bbbb60af873044b6f1052ef1f74ad2597d798f961d15c2d)
-- intent/recipe-discovery-diversity/plan.md (1bf037368929fd22d9467d9a2a67cf518ca18e36f061ecee295713eb7938c45c)
+- intent/recipe-discovery-diversity/plan.md (cd1e76a45796724c9671e8b9916cd6badfd75cefe821a5bfdcc10a56b0d33dc1)
 
 ## Next action
 
-architect:design_and_plan
+reviewer:review_design
 
 ## Last digest source
 
-- mem-0220 from intent/recipe-discovery-diversity/spec.md
+- mem-0221 from org/reviews/design-recipe-discovery-diversity-001.md
 
 <!-- machine:end -->
 

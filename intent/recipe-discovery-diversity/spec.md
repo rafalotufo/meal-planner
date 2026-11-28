@@ -1,7 +1,8 @@
 # Recipe discovery variety — corrective specification V1
 
 - Author: architect; date: 2026-11-28
-- Status: Draft for independent peer review
+- Status: Approved
+- Independent review: `org/reviews/design-recipe-discovery-diversity-001.md` (source `aa80665`).
 - Input: PM-accepted sibling intent `f6bb32f`, gate `product_manager_review-009`.
 - Inherits predecessor `intent/recipe-discovery/spec.md` except the deltas below.
 

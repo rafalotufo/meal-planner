@@ -1,7 +1,8 @@
 # Recipe discovery variety — corrective implementation plan
 
 - Author: architect; date: 2026-11-28
-- Status: Draft for independent review
+- Status: Approved
+- Independent review: `org/reviews/design-recipe-discovery-diversity-001.md` (source `aa80665`).
 - Input: accepted sibling intent f6bb32f and sibling corrective specification V1.
 
 ## Files that change
