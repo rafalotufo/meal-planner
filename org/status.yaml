@@ -1,9 +1,9 @@
 version: 1
 agents:
-  orchestrator: { status: busy, assignment: retained-plan-week-dropdown, last_report: Owner-approved ingredient gate local main fast-forward complete; unrelated main edits preserved; no remote/database/release operation }
+  orchestrator: { status: idle, assignment: null, last_report: "Retained-week dropdown implemented474ed61; independently security/code approved,356application+7workflow tests and real320/1440Chrome passed; ready human merge, no release." }
   product-manager: { status: idle, assignment: null, last_report: "Accepted retained plan week dropdown intent; all family stored weeks, separate available-week data, no owner clarification" }
-  architect: { status: busy, assignment: intent/retained-plan-week-dropdown/plan.md, last_report: Retained week dropdown spec/plan drafted; independent peer approval required }
-  senior-developer: { status: busy, assignment: retained-plan-week-dropdown-implementation, last_report: Retained week dropdown implemented; lint/type/build and356regressions plus Python7 and real Chrome320/1440 pass; ready independent security/code review }
+  architect: { status: idle, assignment: null, last_report: Design0949173 independently approved1491c52; completed. }
+  senior-developer: { status: idle, assignment: null, last_report: Implementation474ed61 verified and independently approved38b862b; completed. }
   security-researcher: { status: idle, assignment: null, last_report: Approved retained week dropdown474ed61; isolated family-list and current admission regressions passed; no findings }
   reviewer: { status: idle, assignment: null, last_report: "Approved implementation474ed61; independent mutation test caught wrong ordering, restored test passed; all four screenshots inspected" }
   memory-keeper: { status: idle, assignment: null, last_report: null }

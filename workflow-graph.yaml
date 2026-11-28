@@ -24,7 +24,7 @@ nodes:
     stage: build
     artifact: retained-plan-week-dropdown-implementation
     gate: code_owner_approve
-    status: not_started
+    status: in_review
     done_status: merged
   staging_acceptance:
     stage: deploy
