@@ -9,8 +9,8 @@ intent/recipe-search-ingredient-gate/intent.md
 ## Loop
 
 - status: in_progress
-- turn: 4
-- phase: security
+- turn: 5
+- phase: review
 - stop_reason: None
 
 ## Agents
@@ -19,9 +19,9 @@ intent/recipe-search-ingredient-gate/intent.md
 - memory-keeper: idle (unassigned)
 - orchestrator: busy (recipe-search-ingredient-gate)
 - product-manager: idle (unassigned)
-- reviewer: idle (unassigned)
-- security-researcher: busy (recipe-search-ingredient-gate-implementation)
-- senior-developer: idle (unassigned)
+- reviewer: busy (recipe-search-ingredient-gate-implementation)
+- security-researcher: idle (unassigned)
+- senior-developer: busy (recipe-search-ingredient-gate-implementation)
 
 ## Open messages
 
@@ -129,6 +129,7 @@ intent/recipe-search-ingredient-gate/intent.md
 - orchestrator-0207 orchestrator -> architect handoff: Design recipe search ingredient save gate
 - orchestrator-0208 orchestrator -> senior-developer handoff: Approved ingredient save gate implementation
 - orchestrator-0209 orchestrator -> security-researcher handoff: Verified ingredient gate security review
+- orchestrator-0210 orchestrator -> reviewer handoff: Final ingredient gate code review
 - product-manager-0002 product-manager -> orchestrator decision: Accepted pnpm migration intent
 - product-manager-0003 product-manager -> orchestrator decision: Accepted authenticated-access intent with Google sign-in
 - product-manager-0004 product-manager -> orchestrator decision: Accepted server-side Gmail allowlist amendment
@@ -153,6 +154,7 @@ intent/recipe-search-ingredient-gate/intent.md
 - security-researcher-0034 security-researcher -> orchestrator status: Brave core implementation consultation complete
 - security-researcher-0035 security-researcher -> orchestrator review: Brave parallel source security approved locally
 - security-researcher-0036 security-researcher -> orchestrator review: Final Brave timeout/parser source security approved
+- security-researcher-0040 security-researcher -> orchestrator review: Approve recipe search ingredient gate security review
 - senior-developer-0008 senior-developer -> security-researcher handoff: Inspect stable single-call provider implementation
 - senior-developer-0009 senior-developer -> reviewer handoff: Inspect stable single-call implementation before final evidence handoff
 
@@ -174,10 +176,11 @@ intent/recipe-search-ingredient-gate/intent.md
 - intent/recipe-search-ingredient-gate/plan.md (9baad6f7e95a853bdf808d2875cfb38dcf03b5d343bd9f04de71540f2cee4fe2)
 - org/reviews/design-recipe-search-ingredient-gate-001.md (242052a7f97ffb70f5365504a2e289e57aa1b211edd9fdc39464ff1dc68e9cd2)
 - intent/recipe-search-ingredient-gate/verification.md (66d1f8b87051e96f7fefe2ed3ce856bce4c068b7e6f1b623ecf80b103bd18c8f)
+- org/reviews/security-recipe-search-ingredient-gate-001.md (2dddb313272b9a45ef2f2a96ac8be7f5293445f07d3e025e43cd2f5409cd9dbf)
 
 ## Next action
 
-senior-developer:implement_and_verify
+security-researcher:security_review
 
 ## Last digest source
 

@@ -1,13 +1,13 @@
 version: 1
 work_item: intent/recipe-search-ingredient-gate/intent.md
 base_commit: fa07fb263b852cdd1aa6da29d170ac33af4814a6
-turn: 4
+turn: 5
 no_progress: 0
-phase: security
+phase: review
 status: in_progress
-last_input_hash: 8a8708674c72a60880cf7f811165fc43bbf28a7983763f9a27ae7cf9f4b698c4
+last_input_hash: 7875583b9db0a53ca197b002793302cf3ace2cd218e3a90f75eec5033d2b31d9
 stop_reason: null
-last_action: "senior-developer:implement_and_verify"
-artifacts: [{"path": "intent/recipe-search-ingredient-gate/intent.md", "sha256": "6a96e21eefc21a20fc36415722afcd31268ed277c99e4435e076f38424d8ca86"}, {"path": "intent/recipe-search-ingredient-gate/plan.md", "sha256": "9baad6f7e95a853bdf808d2875cfb38dcf03b5d343bd9f04de71540f2cee4fe2"}, {"path": "org/reviews/design-recipe-search-ingredient-gate-001.md", "sha256": "242052a7f97ffb70f5365504a2e289e57aa1b211edd9fdc39464ff1dc68e9cd2"}, {"path": "intent/recipe-search-ingredient-gate/verification.md", "sha256": "66d1f8b87051e96f7fefe2ed3ce856bce4c068b7e6f1b623ecf80b103bd18c8f"}]
+last_action: "security-researcher:security_review"
+artifacts: [{"path": "intent/recipe-search-ingredient-gate/intent.md", "sha256": "6a96e21eefc21a20fc36415722afcd31268ed277c99e4435e076f38424d8ca86"}, {"path": "intent/recipe-search-ingredient-gate/plan.md", "sha256": "9baad6f7e95a853bdf808d2875cfb38dcf03b5d343bd9f04de71540f2cee4fe2"}, {"path": "org/reviews/design-recipe-search-ingredient-gate-001.md", "sha256": "242052a7f97ffb70f5365504a2e289e57aa1b211edd9fdc39464ff1dc68e9cd2"}, {"path": "intent/recipe-search-ingredient-gate/verification.md", "sha256": "66d1f8b87051e96f7fefe2ed3ce856bce4c068b7e6f1b623ecf80b103bd18c8f"}, {"path": "org/reviews/security-recipe-search-ingredient-gate-001.md", "sha256": "2dddb313272b9a45ef2f2a96ac8be7f5293445f07d3e025e43cd2f5409cd9dbf"}]
 acceptance: [{"command": "git diff --check", "exit": 0, "pass": true}]
-updated_at: "2026-11-28T18:57:21Z"
+updated_at: "2026-11-28T18:59:25Z"
