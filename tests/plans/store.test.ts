@@ -10,7 +10,7 @@ const identity = { googleSubject: 'weekly-store', email: 'weekly.store@gmail.com
 const other = { googleSubject: 'weekly-foreign', email: 'weekly.foreign@gmail.com', emailVerified: true as const };
 const allowed = [identity.email, other.email];
 const now = new Date('2026-11-26T14:00:00Z');
-const recipe = (n: number) => ({ category: 'main' as const, title: `Dinner ${n}`, summary: 'Cook it.', sourceUrl: `https://example.test/${n}`, imageUrl: null, time: null });
+const recipe = (n: number) => ({ ingredientList:{lines:[`${n+1} cups rice`],yield:'4 servings'}, category: 'main' as const, title: `Dinner ${n}`, summary: 'Cook it.', sourceUrl: `https://example.test/${n}`, imageUrl: null, time: null });
 test('family-bound approval/suggestion resolution invalidates approvals, rejects stale concurrent edits and freezes final history', async () => {
  const fixture = await testDatabase(); const db = await fixture.open();
  try {
@@ -30,7 +30,7 @@ test('family-bound approval/suggestion resolution invalidates approvals, rejects
   const suggestionId=view.suggestions[0].id;
   const outcomes=await Promise.allSettled([1,2].map(() => actOnPlan(db, identity, allowed, id, {action:'accept',revision:1,suggestionId},now)));
   assert.equal(outcomes.filter(value=>value.status==='fulfilled').length,1);
-  view=await readPlans(db,identity,allowed,{},now); assert.equal(view.plan?.revision,2); assert.equal(view.approvals,0); assert.equal(view.plan?.meals[0].sourceUrl,replacement.recipe.sourceUrl);
+  view=await readPlans(db,identity,allowed,{},now); assert.equal(view.plan?.revision,2); assert.equal(view.approvals,0); assert.equal(view.plan?.meals[0].sourceUrl,replacement.recipe.sourceUrl);assert.deepEqual(view.plan?.meals[0].ingredientList,replacement.recipe.ingredientList);
   await assert.rejects(actOnPlan(db,identity,allowed,id,{action:'approve',revision:1},now),{status:409});
   await actOnPlan(db,identity,allowed,id,{action:'approve',revision:2},now);
   await actOnPlan(db,identity,allowed,id,{action:'finalize',revision:2},now);

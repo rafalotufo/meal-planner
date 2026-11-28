@@ -67,7 +67,7 @@ try {
     await chrome.viewport(width);
     await chrome.evaluate(`document.querySelector('[data-menu-entry="${saved.id}"]').scrollIntoView({block:'center'})`);
     assert.equal(await chrome.evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
-    await chrome.screenshot(`org/reviews/classified-weekly-planning-curation-menu-ready-${width}.png`);
+    await chrome.screenshot(`org/reviews/weekly-plan-ingredients-curation-menu-ready-${width}.png`);
   }
 
   await updateMenuRecipeCategory(db, identity, allowed, saved.id, 'main');
@@ -82,7 +82,7 @@ try {
   for (const width of [320, 390, 1440]) {
     await chrome.viewport(width);
     assert.equal(await chrome.evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
-    await chrome.screenshot(`org/reviews/classified-weekly-planning-curation-picker-ready-${width}.png`);
+    await chrome.screenshot(`org/reviews/weekly-plan-ingredients-curation-picker-ready-${width}.png`);
   }
   await chrome.click('[data-swap-confirm]');
   await chrome.waitFor("!document.querySelector('dialog[open]') && Boolean(document.querySelector('[data-plan-accept]'))", 'actual suggestion saved');
@@ -96,7 +96,7 @@ try {
   for (const width of [320, 390, 1440]) {
     await chrome.viewport(width);
     assert.equal(await chrome.evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
-    await chrome.screenshot(`org/reviews/classified-weekly-planning-curation-plan-ready-${width}.png`);
+    await chrome.screenshot(`org/reviews/weekly-plan-ingredients-curation-plan-ready-${width}.png`);
   }
   assert.deepEqual(chrome.errors, []);
   console.log('Combined Chrome320/390/1440: immediate URL save, pending excluded from generation/picker, same-entry curation, unchanged draft, protected q search, actual suggest/accept and unique plan passed; no overflow/console errors.');

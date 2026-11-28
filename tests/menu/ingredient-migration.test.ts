@@ -36,3 +36,16 @@ test('nine-to-ten upgrade adds only nullable ingredients and preserves existing 
   await assert.rejects(db.execute('UPDATE menu_recipes SET ingredient_list=$1',[JSON.stringify({lines:['x'.repeat(13000)],yield:null})]),{code:'23514'});
  }finally{await db.close();await fixture.cleanup();}
 });
+
+test('restricted runtime ingredient UPDATE is column-only while source editing, DDL and TEMP stay denied',async()=>{
+ const {restrictedMenuDatabase}=await import('./database.ts');const fixture=await restrictedMenuDatabase();const owner=await fixture.open();const runtime=await openDatabase(fixture.runtimeUrl);
+ try{
+  const family=randomUUID(),menu=randomUUID();await owner.execute('INSERT INTO families VALUES ($1,1)',[family]);
+  await owner.execute("INSERT INTO menu_recipes(id,family_id,source_url,title,summary,saved_at) VALUES($1,$2,'https://example.test/ingredients','Dinner','Cook.',1)",[menu,family]);
+  const permissions=await runtime.one("SELECT has_table_privilege(current_user,'menu_recipes','UPDATE') AS broad,has_column_privilege(current_user,'menu_recipes','ingredient_list','UPDATE') AS ingredients,has_column_privilege(current_user,'menu_recipes','source_url','UPDATE') AS source");
+  assert.deepEqual(permissions,{broad:false,ingredients:true,source:false});
+  await runtime.execute('UPDATE menu_recipes SET ingredient_list=$2 WHERE id=$1',[menu,JSON.stringify({lines:['1 cup rice'],yield:null})]);
+  await assert.rejects(runtime.execute("UPDATE menu_recipes SET source_url='https://example.test/changed' WHERE id=$1",[menu]),{code:'42501'});
+  for(const sql of ['UPDATE menu_recipes SET id=id','UPDATE menu_recipes SET family_id=family_id','UPDATE menu_recipes SET saved_at=saved_at','CREATE TABLE public.forbidden_ingredients(id text)','CREATE TEMP TABLE forbidden_ingredients(id text)'])await assert.rejects(runtime.execute(sql),{code:'42501'});
+ }finally{await runtime.close();await owner.close();await fixture.cleanup();}
+});

@@ -59,19 +59,21 @@ export async function actOnPlan(db: FamilyDatabase, identity: Principal, allowed
       await tx.execute('INSERT INTO meal_plan_suggestions (id,plan_id,user_id,base_revision,day_index,menu_recipe_id,recipe,created_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)', [randomUUID(), id, user.id, plan.revision, action.day, action.menuRecipeId, JSON.stringify(recipe), now.getTime()]);
     } else if (action.action === 'finalize') {
       await tx.execute("UPDATE meal_plan_suggestions SET status='rejected' WHERE plan_id=$1 AND base_revision=$2 AND status='pending'", [id, plan.revision]);
+      // Validate through planFromRow above, but retain raw historical JSON fields.
+      const finalizedMeals = (row.meals as Record<string, unknown>[]).map(meal => ({ ...meal }));
       const missing = plan.meals.filter(meal => !meal.ingredientList).map(meal => meal.sourceUrl);
       if (missing.length) {
         const rows = await tx.all<{ sourceUrl: string; ingredientList: unknown }>(`SELECT m.source_url AS "sourceUrl",m.ingredient_list AS "ingredientList" FROM menu_recipes m WHERE m.family_id=$1 AND m.source_url=ANY($2::text[]) AND m.ingredient_list IS NOT NULL AND NOT EXISTS (SELECT 1 FROM menu_recipe_curations c WHERE c.entry_id=m.id AND c.state<>'ready') LIMIT 8`, [user.familyId, missing]);
-        for (const meal of plan.meals) {
+        for (const [index, meal] of plan.meals.entries()) {
           if (meal.ingredientList) continue;
           const stored = rows.find(row => row.sourceUrl === meal.sourceUrl);
           if (!stored) continue;
           const list = parseIngredientList(stored.ingredientList);
           if (!list) throw new Error('Storage unavailable');
-          meal.ingredientList = list;
+          finalizedMeals[index].ingredientList = list;
         }
       }
-      await tx.execute("UPDATE meal_plan_weeks SET status='final',finalized_at=$2,meals=$3 WHERE id=$1", [id, now.getTime(), JSON.stringify(plan.meals)]);
+      await tx.execute("UPDATE meal_plan_weeks SET status='final',finalized_at=$2,meals=$3 WHERE id=$1", [id, now.getTime(), JSON.stringify(finalizedMeals)]);
     } else {
       const suggestion = await tx.one<MealPlanSuggestionRow>(`SELECT id,day_index AS day,recipe,menu_recipe_id AS "menuRecipeId" FROM meal_plan_suggestions WHERE id=$1 AND plan_id=$2 AND base_revision=$3 AND status='pending'`, [action.suggestionId, id, plan.revision]);
       if (!suggestion) throw conflict();

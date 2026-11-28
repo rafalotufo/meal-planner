@@ -11489,6 +11489,9 @@
         ],
         "menu_recipes.category_overridden": [
           "UPDATE"
+        ],
+        "menu_recipes.ingredient_list": [
+          "UPDATE"
         ]
       }
     }

@@ -9,7 +9,7 @@ import { post } from '../family/http.ts';
 import { parseSavedMenuEntry } from '../../lib/menu/validation.ts';
 import { restrictedMenuDatabase } from './database.ts';
 
-const recipe = { title: 'Lemony chickpeas', sourceUrl: 'https://example.test/recipe#method', imageUrl: 'https://images.example.test/photo.jpg', summary: 'Warm chickpeas and add lemon.', time: { kind: 'total', text: '20 minutes' } };
+const recipe = { ingredientList:{lines:['2 cups chickpeas','1 lemon'],yield:'4 servings'}, title: 'Lemony chickpeas', sourceUrl: 'https://example.test/recipe#method', imageUrl: 'https://images.example.test/photo.jpg', summary: 'Warm chickpeas and add lemon.', time: { kind: 'total', text: '20 minutes' } };
 async function setup() {
   const fixture = await restrictedMenuDatabase();
   let server: Awaited<ReturnType<typeof startServer>> | undefined;
@@ -61,7 +61,7 @@ test('real protected menu HTTP saves and lists persistent snapshots, deduplicate
     const created = await post(s.server.origin, s.jar, '/api/menu', recipe);
     assert.equal(created.status, 200); assert.match(created.headers.get('cache-control') ?? '', /private.*no-store/);
     const result = await created.json(); assert.equal(result.created, true); assert.ok(parseSavedMenuEntry(result.entry));
-    assert.equal(result.entry.recipe.sourceUrl, 'https://example.test/recipe'); assert.equal(result.entry.recipe.imageUrl, recipe.imageUrl);
+    assert.deepEqual(result.entry.recipe.ingredientList,recipe.ingredientList);assert.equal(result.entry.recipe.sourceUrl, 'https://example.test/recipe'); assert.equal(result.entry.recipe.imageUrl, recipe.imageUrl);
     const duplicate = await (await post(s.server.origin, s.jar, '/api/menu', { ...recipe, title: 'Replacement title', imageUrl: null })).json();
     assert.deepEqual(duplicate, { created: false, entry: result.entry });
     const page = await s.jar.request(s.server.origin, '/api/menu'); assert.equal(page.status, 200);

@@ -19,3 +19,10 @@ test('wire validation is exact, bounded by canonical UTF-8 bytes and preserves o
   assert.deepEqual(parseIngredientList(value), value);
   for (const invalid of [null, { lines: ['salt'] }, { ...value, extra: true }, { ...value, yield: 4 }, { lines: [' '], yield: null }, { lines: ['\ud800'], yield: null }, { lines: Array(20).fill('米'.repeat(150)), yield: null }]) assert.equal(parseIngredientList(invalid), null);
 });
+
+test('canonical ingredient payload accepts exactly8192 UTF-8 bytes and rejects8193 without clipping',()=>{
+ const list={lines:Array(16).fill('x'.repeat(500)) as string[],yield:'x'};
+ list.yield+='x'.repeat(8192-Buffer.byteLength(JSON.stringify(list)));
+ assert.equal(Buffer.byteLength(JSON.stringify(list)),8192);assert.ok(parseIngredientList(list));
+ assert.equal(parseIngredientList({...list,yield:list.yield+'x'}),null);
+});

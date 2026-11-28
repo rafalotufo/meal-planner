@@ -139,3 +139,16 @@ test('confirmation enriches only missing ingredients from stored family menu whi
   assert.deepEqual((await readPlans(db,identity,allowed,{},now)).plan!.meals,final.meals);
  }finally{await db.close();await fixture.cleanup();}
 });
+
+test('legacy draft finalization copies only ingredientList without normalizing unrelated stored JSON fields',async()=>{
+ const fixture=await testDatabase();const db=await fixture.open();const allowed=[identity.email];const now=new Date('2026-11-26T14:00:00Z');
+ try{
+  const member=await provisionFamily(db,identity,allowed,false);
+  const ingredientList={lines:['1 cup beans'],yield:null};const saved=await saveMenuRecipe(db,identity,allowed,{...recipe(1),ingredientList});
+  const raw={title:' Legacy title ',sourceUrl:saved.entry.recipe.sourceUrl,imageUrl:null,summary:' Retained summary. ',time:null};
+  const {randomUUID}=await import('node:crypto');const id=randomUUID();
+  await db.execute('INSERT INTO meal_plan_weeks(id,family_id,week_start,meals,created_at) VALUES($1,$2,$3,$4,1)',[id,member.familyId,'2026-11-29',JSON.stringify([raw])]);
+  await actOnPlan(db,identity,allowed,id,{action:'finalize',revision:1},now);
+  assert.deepEqual((await db.one<{meals:unknown}>('SELECT meals FROM meal_plan_weeks WHERE id=$1',[id]))?.meals,[{...raw,ingredientList}]);
+ }finally{await db.close();await fixture.cleanup();}
+});
