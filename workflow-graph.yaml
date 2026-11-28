@@ -12,13 +12,13 @@ nodes:
     stage: design
     artifact: intent/recipe-discovery-diversity/spec.md
     gate: peer_review
-    status: not_started
+    status: draft
     done_status: approved
   plan:
     stage: build
     artifact: intent/recipe-discovery-diversity/plan.md
     gate: peer_review
-    status: not_started
+    status: draft
     done_status: approved
   implementation:
     stage: build
