@@ -1,9 +1,10 @@
-# Confirmed weekly plan ingredients — draft intent
+# Confirmed weekly plan ingredients — intent
 
 - Author: product-manager, from Rafael's request in this chat
 - Date: 2026-11-27
-- Status: Draft; awaiting owner decision on list format before acceptance
+- Status: Accepted for Design under the org PM intent gate
 - Source request: “I want to have an ingredients list one the weekly plan is confirmed. How should we do this? should we save the ingredients list for each recipe on curation, our should we process all recipes in plan?”
+- Owner scope answer: “Ingredients grouped by recipe, keeping published quantities (recommended first version)”; supplied through the chat question on 2026-11-27 and recorded in `org/messages/orchestrator-0199.md`.
 - PM review: `org/reviews/intent-weekly-plan-ingredients-001.md`
 
 ## Problem and desired outcome
@@ -13,7 +14,7 @@ ingredients required for that confirmed selection inside the plan. They must
 open each source separately. A confirmed week should expose a trustworthy
 ingredients list tied to the recipes that were confirmed.
 
-## Recommended approach
+## Accepted approach
 
 Capture bounded, source-associated ingredient data during recipe curation and
 persist it with a saved recipe. Carry that data into the plan's recipe snapshots
@@ -30,19 +31,17 @@ Ingredients are user-visible recipe content, distinct from private provider
 queries/evidence or logs. The design must explicitly reconcile the current
 no-evidence-persistence boundary with this narrowly requested recipe data.
 
-For a first version, recommend a list grouped by recipe, preserving the source's
+For the first version, show a list grouped by recipe, preserving the source's
 quantities and units. Include source yield/servings when reliably available and
 label quantities as published. Do not infer family portions, scale recipes,
 convert units, or add incompatible quantities. This uses the existing curation
 work and keeps confirmation fast and independent of source availability.
 
-A combined shopping list is a larger option: it needs ingredient identity,
-compatible-unit arithmetic, handling of optional/to-taste ingredients, provenance
-and a serving policy. Persisting recipe ingredients first supports that later
-option without repeating source extraction. The owner has not selected either
-format yet.
+A combined shopping list is outside V1. No ingredient merging, cross-recipe
+totals, scaling or conversion is included. Unknown published yield must remain
+unknown rather than being inferred from family size.
 
-## Candidate V1 scope, subject to owner decision
+## Accepted V1 scope
 
 1. Save validated, bounded ingredient lines from the same associated recipe
    used for curation, using existing safe transport and cancellation limits.
@@ -53,8 +52,8 @@ format yet.
    approval, revision, replacement, finalization and synthetic-identity rules.
 3. Show available ingredients and explicitly name recipes whose ingredients are
    unavailable. Missing ingredients do not silently omit a planned recipe or
-   block the existing confirmation flow. This is a PM recommendation pending
-   acceptance, not an owner answer.
+   block the existing confirmation flow. This compatibility rule is a bounded
+   PM scope decision; the owner selected grouped published quantities.
 4. Existing saved recipes and old snapshots must stay readable. Do not rewrite
    historical confirmed weeks or automatically crawl the old menu. The architect
    must specify a bounded recovery option for pre-feature saves and drafts,
@@ -64,13 +63,20 @@ format yet.
    strict TypeScript validation, family isolation, malformed/oversized input,
    missing metadata, snapshot stability and replacement behavior.
 
-## Open owner decision
+## Acceptance criteria
 
-Should V1 show **ingredients grouped by recipe, keeping published quantities**
-(the recommendation), or **one combined shopping list with totals across
-recipes**? The latter requires serving and aggregation rules before design.
-The orchestrator has asked this question in chat. PM acceptance remains pending;
-no answer is inferred from elapsed time.
+- Search-result saves and URL-curated saves retain complete available published
+  ingredient lines and optional reliable source yield through validated storage.
+- Draft generation and accepted replacements preserve their ingredient data;
+  confirmed-plan display reads frozen snapshots without source/model calls.
+- Confirmed weeks show recipe headings, published ingredient lines, source links,
+  optional published yield, and explicit unavailable notices for missing data.
+- Later menu changes/deletion and source changes do not alter confirmed lists.
+- Older records remain readable without invented ingredients, automatic historical
+  rewriting or confirmation failure. Oversized/truncated input is not labeled a
+  complete list. Family/admission, revision and synthetic boundaries are preserved.
+- Strict TypeScript, relevant regression suites and real mobile/desktop browser
+  evidence pass before independent security/code review and human merge gate.
 
 ## Current implementation evidence
 
@@ -93,7 +99,7 @@ no answer is inferred from elapsed time.
 
 ## Boundaries and next stage
 
-After the owner resolves list format, PM can accept a precise intent; architect
+The owner resolved list format and PM accepts this intent. Architect
 specification/plan and independent peer approval precede implementation under
 `org/protocol.md`. Keep all feature artifacts in this folder. Persistence changes
 must preserve reviewed migrations, catalog compatibility, grants and old data.
@@ -103,4 +109,4 @@ implied. Human merge/release gates remain intact.
 
 Pantry subtraction, shopping checkboxes, export, aisle grouping, nutrition,
 dietary claims, serving controls, unit conversion, automatic ingredient inference,
-scheduler changes and unrelated recipe editing are outside this draft scope.
+scheduler changes and unrelated recipe editing are outside this scope.

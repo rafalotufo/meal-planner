@@ -3,7 +3,7 @@
 - Reviewer: product-manager
 - Date: 2026-11-27
 - Artifact: `intent/weekly-plan-ingredients/intent.md`
-- Verdict: Awaiting owner scope decision; escalate intent ambiguity
+- Verdict: Accepted for Design after owner scope answer
 
 The outcome is useful and aligned with weekly planning. Recommend capturing
 source ingredients during curation, persisting them with saved recipes, and
@@ -19,21 +19,22 @@ curation selects an associated Recipe but returns no ingredient/yield fields
 storage all need reviewed design changes. The existing evidence excerpt is not
 an adequate ingredient list.
 
-The material unresolved product choice is grouped per-recipe ingredients versus
-combined shopping totals. Recommend grouped original quantities for V1. A combined
-list additionally needs identity matching, compatible-unit arithmetic, serving
-policy and honest handling of ambiguous quantities. PM must not fabricate an
-owner answer while the orchestrator's chat question is pending.
+The owner answered the scope question on 2026-11-27: “Ingredients grouped by
+recipe, keeping published quantities (recommended first version)”. The source is
+the chat answer, also recorded in `org/messages/orchestrator-0199.md`. The earlier
+PM escalation is resolved by that explicit answer. Accept grouped ingredient
+lines with original quantities/units and reliable published yield when available;
+no totals, merging, conversions, portion assumptions or scaling in V1.
 
-Candidate compatibility policy is explicit missing-data messaging, no historical
+Accepted compatibility policy is explicit missing-data messaging, no historical
 snapshot rewrite and no automatic menu-wide crawl. Preserve confirmation when a
 recipe lacks ingredient data. Architect must address bounded recovery for older
-saves/drafts and ensure truncated extraction is never labeled complete. These
-are recommendations, not accepted implementation requirements yet.
+saves/drafts and ensure truncated extraction is never labeled complete. Unknown
+yield stays unknown. Confirmation uses saved snapshots without network effects.
 
-No specification, plan or application change is authorized by this draft. Next:
-resolve list format through the orchestrator/CEO, revise and accept the intent,
-then follow independent design/plan review and local implementation gates.
+Next: architect specification and plan, independent peer approval, implementation
+and local verification, then independent security/code reviews. No code before
+design/plan approval. Hosted operations and human merge/release remain gated.
 
 Validation: documentation-only intake; `git diff --check` and staged secret scan
 recorded by this PM dispatch. No application tests or browser checks claimed.
