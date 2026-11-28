@@ -4,20 +4,20 @@
 
 ## Goal
 
-intent/weekly-plan-ingredients/intent.md
+intent/recipe-discovery/intent.md
 
 ## Loop
 
-- status: solved
-- turn: 6
-- phase: done
-- stop_reason: solved
+- status: in_progress
+- turn: 0
+- phase: intent
+- stop_reason: None
 
 ## Agents
 
 - architect: idle (unassigned)
 - memory-keeper: idle (unassigned)
-- orchestrator: idle (unassigned)
+- orchestrator: busy (recipe-discovery)
 - product-manager: idle (unassigned)
 - reviewer: idle (unassigned)
 - security-researcher: idle (unassigned)
@@ -125,6 +125,7 @@ intent/weekly-plan-ingredients/intent.md
 - orchestrator-0164 orchestrator -> ceo status: Completed exact197 Production release with staging verification
 - orchestrator-0179 orchestrator -> ceo handoff: Corrected hostname release ready after safe rollback and both-origin validation
 - orchestrator-0187 orchestrator -> ceo handoff: Plan recipe thumbnails ready for human merge review
+- orchestrator-0207 orchestrator -> product-manager handoff: Capture and review recipe discovery intent
 - product-manager-0002 product-manager -> orchestrator decision: Accepted pnpm migration intent
 - product-manager-0003 product-manager -> orchestrator decision: Accepted authenticated-access intent with Google sign-in
 - product-manager-0004 product-manager -> orchestrator decision: Accepted server-side Gmail allowlist amendment
@@ -164,16 +165,11 @@ intent/weekly-plan-ingredients/intent.md
 
 ## Artifacts
 
-- intent/weekly-plan-ingredients/intent.md (d47e1dc6cb454d1cc09c8b61703a48f9d0360af5c7b3e060f2d7962b46bbaab5)
-- intent/weekly-plan-ingredients/plan.md (6249d67f957c6a650668b702bc04f430ebda8ee3ae72b3f5615df14ff7ba5a67)
-- org/reviews/design-weekly-plan-ingredients-001.md (096537358cd61a975266c76a37b29ac3c1b3a5b16da7858d622a86de97c83ab4)
-- intent/weekly-plan-ingredients/verification.md (3002e699a53d70e96471cc9104e53e557b3616076eaaaa3c59b429e737fe4b21)
-- org/reviews/security-weekly-plan-ingredients-001.md (01f0fcf165381f896e6a4cabf265832b95bfe230519f98e89412cc5fe141e935)
-- org/reviews/code-weekly-plan-ingredients-001.md (0586fb210115fa0fd5dc4b08edf85f8bfdda29c72d2abe1752c09c1f55beb727)
+(none)
 
 ## Next action
 
-reviewer:review
+(run org_loop.py next)
 
 ## Last digest source
 

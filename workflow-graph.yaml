@@ -1,40 +1,40 @@
-# Weekly plan ingredients under org peer-review and human merge/release gates.
-# Prior completed loop preserved in org/loop/archive/classified-weekly-planning-before-weekly-plan-ingredients/.
+# Recipe discovery under org peer-review and human merge/release gates.
+# Prior completed loop preserved in org/loop/archive/recipe-discovery-before-recipe-discovery/.
 version: 1
 nodes:
   intent:
     stage: plan
-    artifact: intent/weekly-plan-ingredients/intent.md
+    artifact: intent/recipe-discovery/intent.md
     gate: product_manager_review
-    status: accepted
+    status: draft
     done_status: accepted
   spec:
     stage: design
-    artifact: intent/weekly-plan-ingredients/spec.md
+    artifact: intent/recipe-discovery/spec.md
     gate: peer_review
-    status: approved
+    status: not_started
     done_status: approved
   plan:
     stage: build
-    artifact: intent/weekly-plan-ingredients/plan.md
+    artifact: intent/recipe-discovery/plan.md
     gate: peer_review
-    status: approved
+    status: not_started
     done_status: approved
   implementation:
     stage: build
-    artifact: weekly-plan-ingredients-implementation
+    artifact: recipe-discovery-implementation
     gate: code_owner_approve
-    status: merged
-    done_status: merged
+    status: not_started
+    done_status: approved
   staging_acceptance:
     stage: deploy
-    artifact: intent/weekly-plan-ingredients/staging-validation.md
+    artifact: intent/recipe-discovery/staging-validation.md
     gate: staging_acceptance
     status: not_started
     done_status: accepted
   release:
     stage: deploy
-    artifact: intent/weekly-plan-ingredients/release.md
+    artifact: intent/recipe-discovery/release.md
     gate: release_authorization
     status: not_started
     done_status: done
