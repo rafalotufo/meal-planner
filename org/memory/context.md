@@ -17,7 +17,7 @@ intent/recipe-discovery-diversity/intent.md
 
 - architect: idle (unassigned)
 - memory-keeper: idle (unassigned)
-- orchestrator: busy (recipe-discovery-diversity)
+- orchestrator: idle (unassigned)
 - product-manager: idle (unassigned)
 - reviewer: idle (unassigned)
 - security-researcher: idle (unassigned)
@@ -154,11 +154,11 @@ intent/recipe-discovery-diversity/intent.md
 
 ## Recent decisions
 
-- mem-0220 architect: Recipe-discovery diversity corrective design uses two broad unquoted directions per seed, observes up to24 safe candidates under unchanged attempt/time limits, then one source-semantic index-partition grouping call and <=10 final curators. Planner1+grouping1+curators10 preserve12 model calls and source2/model12 pools. Existing UI/auth/source quotes and no-paid/hosted/dev-preview boundaries inherited; drafts need independent review. (intent/recipe-discovery-diversity/spec.md)
 - mem-0221 reviewer: Corrective diversity design aa80665 peer-approved: broadunquoted2directionsperseed, observe24safe sources before semanticgroups and10curators under12calls. Leadingminus queryoperatorgap resolved; actual duplicate-heavyprovider RED/GREEN required before claiming variety. No app/merge/release or paidQA authority. (org/reviews/design-recipe-discovery-diversity-001.md)
 - mem-0222 senior-developer: Corrected discovery duplicate starvation: actual RED f29cf6a, source e8c4a20,350Node/7Python/Chrome pass. Private corrected build and matched tests retained for independent review; original next-env dirt preserved, no live paid or hosted effects. (intent/recipe-discovery-diversity/verification.md)
 - mem-0223 security-researcher: Variety security4bb9e96 clear;40 tests, detected/restored partition mutation. Corrected private artifact verified; final code review next. (org/reviews/security-recipe-discovery-diversity-001.md)
 - mem-0224 reviewer: Variety correction a8b1146 approved after 40 independent focused tests, four screenshot inspections and old-eleven-cap mutation with six expected failures/restored sixteen passes. Correct private build identity verified; root next-env unchanged. No live paid quality or human merge/release authority. (org/reviews/code-recipe-discovery-diversity-001.md)
+- mem-0225 orchestrator: Discovery variety correction complete: app e8c4a20, security 4bb9e96, code b33b166; 350 Node, 7 Python and Chrome pass. Human merge pending; user generated-file change preserved. (intent/recipe-discovery-diversity/completion.md)
 
 ## Constraints
 
@@ -178,7 +178,7 @@ reviewer:review
 
 ## Last digest source
 
-- mem-0224 from org/reviews/code-recipe-discovery-diversity-001.md
+- mem-0225 from intent/recipe-discovery-diversity/completion.md
 
 <!-- machine:end -->
 
