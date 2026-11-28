@@ -1,6 +1,6 @@
 version: 1
 agents:
-  orchestrator: { status: idle, assignment: null, last_report: "Retained-week dropdown implemented474ed61; independently security/code approved,356application+7workflow tests and real320/1440Chrome passed; ready human merge, no release." }
+  orchestrator: { status: idle, assignment: null, last_report: Owner-approved retained-week dropdown local main fast-forward complete; unrelated edits preserved; no push/database/deployment. }
   product-manager: { status: idle, assignment: null, last_report: "Accepted retained plan week dropdown intent; all family stored weeks, separate available-week data, no owner clarification" }
   architect: { status: idle, assignment: null, last_report: Design0949173 independently approved1491c52; completed. }
   senior-developer: { status: idle, assignment: null, last_report: Implementation474ed61 verified and independently approved38b862b; completed. }

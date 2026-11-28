@@ -20,3 +20,12 @@ worktree has a generated `next-env.d.ts` dev-path edit; leave it uncommitted.
 
 Scope is local merge only. No push, database operation, deployment or release.
 Actual merge outcome will be recorded after execution.
+
+## Actual local merge outcome
+
+Local main fast-forwarded from `0ac01fa` to `988992e` without conflicts.
+Private before/after SHA-256 comparisons confirm main's staged diff, unstaged
+diff and porcelain status are exactly unchanged. The reviewed application and
+test implementation remains `474ed61`. The owner merge ledger advances the
+implementation node to merged; this completion audit is carried into main by
+a second fast-forward. No push, database operation, deployment or release.

@@ -152,11 +152,11 @@ intent/retained-plan-week-dropdown/intent.md
 
 ## Recent decisions
 
-- mem-0216 orchestrator: Start retained-plan-week-dropdown under requested org workflow; prior solved ingredient-gate state archived; local implementation only, human merge/release gates preserved. (intent/retained-plan-week-dropdown/intent.md)
 - mem-0217 orchestrator: PM accepted retained-week dropdown; independent review approved spec/plan for all own-family stored weeks, native GET selection and truthful placeholders. Local implementation dispatched; merge/release remain human gates. (org/reviews/design-retained-plan-week-dropdown-001.md)
 - mem-0218 orchestrator: Retained-week dropdown implementation474ed61 verified with tests-first regression,356application tests,7workflow tests and inspected320/1440Chrome screenshots. Security review dispatched; human merge/release not authorized. (intent/retained-plan-week-dropdown/verification.md)
 - mem-0219 orchestrator: Retained-plan-week-dropdown local implementation474ed61 independently approved by securityc67046c and code reviewer38b862b. All verification passed, including mutation proof of ordering regression. Org six-turn loop solved locally; human merge and release remain pending. (org/reviews/code-retained-plan-week-dropdown-001.md)
 - mem-0220 orchestrator: Owner approved retained-plan-week-dropdown local main merge; main0ac01fa is ancestor, unrelated main staged/unstaged edits and feature generated next-env edit will be preserved. No push or release authority. (intent/retained-plan-week-dropdown/merge-approval.md)
+- mem-0221 orchestrator: Owner-approved retained-week dropdown fast-forwarded local main0ac01fa to988992e without conflict; staged/unstaged/status fingerprints unchanged. Reviewed application474ed61 preserved; completing merge audit only. (intent/retained-plan-week-dropdown/merge-approval.md)
 
 ## Constraints
 
@@ -177,7 +177,7 @@ reviewer:review
 
 ## Last digest source
 
-- mem-0220 from intent/retained-plan-week-dropdown/merge-approval.md
+- mem-0221 from intent/retained-plan-week-dropdown/merge-approval.md
 
 <!-- machine:end -->
 
