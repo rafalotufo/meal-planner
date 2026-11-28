@@ -11,12 +11,20 @@ test('protected weekly HTTP rechecks identity/family, exact unions, stale edits,
  const fixture=await restrictedMenuDatabase();const db=await fixture.open();let server:Awaited<ReturnType<typeof startServer>>|undefined;
  try{
   server=await startServer({DATABASE_URL:fixture.runtimeUrl},true);const jar=new CookieJar();await signInWithGoogle(server.origin,jar);await provision(server.origin,jar);
+  const emptyHtml=await (await jar.request(server.origin,'/plans')).text();
+  assert.match(emptyHtml,/<select[^>]*id="history-week"[^>]*disabled=""/);assert.match(emptyHtml,/<button[^>]*type="submit"[^>]*disabled=""[^>]*>Open week<\/button>/);assert.match(emptyHtml,/No retained plans are available yet/);assert.doesNotMatch(emptyHtml,/<input[^>]*type="date"/);
   const saved=await post(server.origin,jar,'/api/menu',{ingredientList: { lines: ['2 cups rice', 'salt to taste'], yield: null }, category:'main',title:'Weekly dinner',sourceUrl:'https://example.test/weekly',imageUrl:null,summary:'Cook dinner.',time:null});assert.equal(saved.status,200);
   const local=torontoClock(new Date());const due=new Date(local.date+'T23:00:00Z');
   await generateDuePlans(db,['fixture.owner@gmail.com'],weekdays[weekdays.indexOf(local.day)],due);
   // Fixture email is intentionally resolved from the persisted verified callback.
   if(!(await db.one('SELECT id FROM meal_plan_weeks'))){const user=await db.one<{email:string}>('SELECT verified_email AS email FROM app_users LIMIT 1');assert.ok(user);await generateDuePlans(db,[user.email],local.day,due);}
   const plan=await db.one<{id:string}>('SELECT id FROM meal_plan_weeks');assert.ok(plan);const path='/api/plans/'+plan.id;
+  const storedWeek=await db.one<{week:string}>('SELECT week_start::text AS week FROM meal_plan_weeks WHERE id=$1',[plan.id]);assert.ok(storedWeek);
+  const populatedHtml=await (await jar.request(server.origin,'/plans')).text();
+  assert.match(populatedHtml,/<form[^>]*action="\/plans"[^>]*method="get"|<form[^>]*method="get"[^>]*action="\/plans"/);assert.match(populatedHtml,/<label[^>]*for="history-week"[^>]*>Open a retained week \(Sunday\)<\/label>/);
+  assert.match(populatedHtml,new RegExp(`<option value="${storedWeek.week}" selected="">Week of (?:<!-- -->)?${storedWeek.week}</option>`));assert.doesNotMatch(populatedHtml,/<input[^>]*type="date"/);
+  const missingHtml=await (await jar.request(server.origin,'/plans?week=2027-02-07')).text();
+  assert.match(missingHtml,/<option value="" disabled="" selected="">Choose a retained week<\/option>/);assert.doesNotMatch(missingHtml,/<option[^>]*value="2027-02-07"/);assert.match(missingHtml,/No draft exists for this week/);
   const ok=await post(server.origin,jar,path,{action:'approve',revision:1});assert.equal(ok.status,200);assert.deepEqual(await ok.json(),{ok:true});
   assert.match(ok.headers.get('cache-control')??'',/private.*no-store/);assert.equal(ok.headers.get('x-frame-options'),'DENY');
   for(const body of [{action:'approve'},{action:'approve',revision:1,extra:true},{action:'suggest',revision:1,day:8,menuRecipeId:plan.id}])assert.equal((await post(server.origin,jar,path,body)).status,400);

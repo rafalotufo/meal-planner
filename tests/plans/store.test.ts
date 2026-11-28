@@ -213,3 +213,22 @@ test('classified swaps reject wrong category and recheck corrections without par
   assert.equal((await readPlans(db,identity,allowed,{},now)).plan!.meals[0].category,'veggie');
  } finally {await db.close();await fixture.cleanup();}
 });
+
+test('retained week choices include all own-family plans independently of recent final history', async () => {
+ const fixture=await testDatabase();const db=await fixture.open();
+ try {
+  await provisionFamily(db,identity,allowed,false);await provisionFamily(db,other,allowed,false);
+  const family=await db.one<{id:string}>('SELECT family_id AS id FROM app_users WHERE google_subject=$1',[identity.googleSubject]);
+  const foreign=await db.one<{id:string}>('SELECT family_id AS id FROM app_users WHERE google_subject=$1',[other.googleSubject]);assert.ok(family);assert.ok(foreign);
+  const weeks=Array.from({length:16},(_,n)=>new Date(Date.UTC(2026,7,2+n*7)).toISOString().slice(0,10));
+  weeks.push('2026-11-22','2026-11-29','2026-12-06');
+  for(const [index,week] of weeks.entries())await db.execute('INSERT INTO meal_plan_weeks (id,family_id,week_start,revision,status,meals,created_at,finalized_at) VALUES ($1,$2,$3,1,$4,$5,1,$6)',[randomUUID(),family.id,week,index===0||index>=16?'draft':'final',JSON.stringify([recipe(index)]),index===0||index>=16?null:2]);
+  const foreignWeek='2027-01-03';await db.execute('INSERT INTO meal_plan_weeks (id,family_id,week_start,revision,status,meals,created_at) VALUES ($1,$2,$3,1,\'draft\',$4,1)',[randomUUID(),foreign.id,foreignWeek,JSON.stringify([recipe(30)])]);
+  const view=await readPlans(db,identity,allowed,{},now);
+  assert.deepEqual(view.availableWeeks,[...weeks].sort().reverse());assert.equal(view.availableWeeks.includes(foreignWeek),false);
+  assert.deepEqual(view.history,weeks.slice(1,16).reverse().slice(0,12));
+  const missing=await readPlans(db,identity,allowed,{week:'2027-02-07'},now);assert.equal(missing.plan,null);assert.deepEqual(missing.availableWeeks,view.availableWeeks);
+  await db.execute('DELETE FROM meal_plan_weeks WHERE family_id=$1',[family.id]);
+  const empty=await readPlans(db,identity,allowed,{},now);assert.deepEqual(empty.availableWeeks,[]);assert.equal(empty.plan,null);
+ }finally{await db.close();await fixture.cleanup();}
+});
