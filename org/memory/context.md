@@ -9,8 +9,8 @@ intent/recipe-discovery-diversity/intent.md
 ## Loop
 
 - status: in_progress
-- turn: 0
-- phase: intent
+- turn: 1
+- phase: design
 - stop_reason: None
 
 ## Agents
@@ -141,6 +141,7 @@ intent/recipe-discovery-diversity/intent.md
 - product-manager-0018 product-manager -> orchestrator decision: Searchable swap picker intent accepted
 - product-manager-0023 product-manager -> orchestrator decision: Local Brave scope met with disclosed broad recall limitation
 - product-manager-0026 product-manager -> orchestrator decision: Recipe discovery intent accepted for Design
+- product-manager-0027 product-manager -> orchestrator decision: Accept recipe discovery variety correction for Design
 - reviewer-0040 reviewer -> senior-developer answer: Re: Approve scroll-aware browser click helper amendment
 - reviewer-0058 reviewer -> orchestrator review: Approve verified login expiration implementation
 - reviewer-0059 reviewer -> orchestrator review: Request one source-parser correction in Brave implementation
@@ -157,11 +158,11 @@ intent/recipe-discovery-diversity/intent.md
 
 ## Recent decisions
 
-- mem-0214 reviewer: Recipe discovery design cae568f approved after serialized seed/source reservation and Unicode query correction. Planner1 plus curators11 stays within total12; exact menu guard, Google-only admission, transient rationales and shared SearchNotebook retained. Implementation/local fixture QA next; human merge/release unchanged. (org/reviews/design-recipe-discovery-001.md)
 - mem-0215 senior-developer: Recipe discovery implemented with current-family seeds, shared search presentation and bounded planner/source pipeline. Final477Node/7Python and realChrome evidence complete; independent security/code and human merge remain pending. Optional old-browser screenshot-copy wrapper failure is reported separately from browser exit0. (intent/recipe-discovery/verification.md)
 - mem-0216 security-researcher: Discovery security122d586 clear;32 focused tests pass; seed-ID mutation detected/restored. Final code review next; human gates intact. (org/reviews/security-recipe-discovery-001.md)
 - mem-0217 reviewer: Recipe discovery candidate0aafc26 independently approved after21focused tests, four inspected320/1440images and exclusion mutation4expectedfailures/restored6pass. Security122d586 clear; author477Node/7Python/2Chrome evidence read. Human merge and release remain unapproved. (org/reviews/code-recipe-discovery-001.md)
 - mem-0218 orchestrator: Recipe discovery local implementation and six-turn org loop complete;security122d586/code76df07d approved;477Node7Python2Chrome pass;human merge pending. Application source unchanged after review. (intent/recipe-discovery/completion.md)
+- mem-0219 product-manager: Accepted recipe discovery diversity defect f6bb32f: varied bounded retrieval, one representative per equivalent meal across sources, distinct dishes/tastes preserved, fewer honest results. Customer duplicate-heavy actual-provider fixtures required. Preserve total12model/1Brave20hits/24fetch budgets, UI/auth/privacy and stopped dev server; no livepaid/hosted/merge/release authority. (org/reviews/intent-recipe-discovery-diversity-001.md)
 
 ## Constraints
 
@@ -169,15 +170,15 @@ intent/recipe-discovery-diversity/intent.md
 
 ## Artifacts
 
-(none)
+- intent/recipe-discovery-diversity/intent.md (2235dbafefc4542d7bbbb60af873044b6f1052ef1f74ad2597d798f961d15c2d)
 
 ## Next action
 
-(run org_loop.py next)
+product-manager:accept_intent
 
 ## Last digest source
 
-- mem-0218 from intent/recipe-discovery/completion.md
+- mem-0219 from org/reviews/intent-recipe-discovery-diversity-001.md
 
 <!-- machine:end -->
 

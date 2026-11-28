@@ -1,13 +1,13 @@
 version: 1
 work_item: intent/recipe-discovery-diversity/intent.md
 base_commit: 5faee3070b41eec01e424b0fc06128b5e9c2744c
-turn: 0
+turn: 1
 no_progress: 0
-phase: intent
+phase: design
 status: in_progress
-last_input_hash: null
+last_input_hash: dc0e50823cb42c570401448fd5f7f1149eab6daf5cd952637d2fc6daa8c1909b
 stop_reason: null
-last_action: null
-artifacts: []
-acceptance: []
-updated_at: "2026-11-28T22:05:59Z"
+last_action: "product-manager:accept_intent"
+artifacts: [{"path": "intent/recipe-discovery-diversity/intent.md", "sha256": "2235dbafefc4542d7bbbb60af873044b6f1052ef1f74ad2597d798f961d15c2d"}]
+acceptance: [{"command": "git diff --check", "exit": 0, "pass": true}]
+updated_at: "2026-11-28T22:08:04Z"
