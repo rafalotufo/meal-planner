@@ -24,3 +24,19 @@ This approval covers local main merge only. Remote push, existing-database
 migration, grants or ingredient backfill, staging deployment and Production release
 remain separate operations. The ten-identity schema and scoped backfill have not
 been applied to development or hosted databases by this work.
+
+## Actual local merge outcome
+
+Local main fast-forwarded from `9c16d52` to `831fb9d` (reviewed `871f60e`
+plus owner approval metadata), with no conflicts or application edits. The exact
+pre-existing staged diff, unstaged diff and porcelain status were compared by
+private SHA-256 hashes after the merge and are unchanged. Main's unrelated edits
+remain local and are excluded from all approval/audit commits.
+
+Owner gate `code_owner_approve-026` advances the implementation graph to merged.
+This audit-only completion accompanies main through a second fast-forward; the
+verified application source remains `ba65da4`, with test correction `de8b92b`.
+Workflow regressions passed7/7, governance checks passed, and staged secret scan
+found zero findings. Existing full application and real-browser verification
+continues to apply to the unchanged committed source. No remote push,
+existing-database operation or deployment was performed.

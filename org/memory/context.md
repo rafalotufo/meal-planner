@@ -177,7 +177,7 @@ reviewer:review
 
 ## Last digest source
 
-- mem-0210 from intent/weekly-plan-ingredients/merge-approval.md
+- mem-0211 from intent/weekly-plan-ingredients/merge-approval.md
 
 <!-- machine:end -->
 
