@@ -57,6 +57,16 @@ its separate retry. The app does not poll for another device's changes.
 There is no maximum collection size; **Older recipes** replaces each 50-entry page and **Newest
 recipes** returns to the beginning. Reload to see another device's changes.
 
+Google members can choose **Find recipes I’ll enjoy** on Menu, then select one
+to six ready recipes from the current page. Checkboxes appear only in this mode.
+The favourites can express different tastes; recommendations infer possible
+connections from recipe knowledge, without claiming that other users liked them.
+Results use the same filters, sorting, recipe cards and **Add to menu** action as
+ordinary search, with a short **Inspired by** explanation. **Change selection**
+keeps the checked choices; **Back to menu** refreshes saved recipes. Selections,
+results and explanations last only on this page until refresh; only an explicit
+save persists the normal recipe snapshot. Unprepared links cannot be selected.
+
 **Remove from menu** first asks for confirmation and names the recipe. Cancel,
 Escape or clicking the backdrop keeps it saved. Failed actions can be retried;
 each removal retry asks again. Images remain direct browser-loaded publisher

@@ -9,9 +9,10 @@ import AddRecipeUrlForm from './add-recipe-url-form';
 import RetryRecipeDetailsButton from './retry-recipe-details-button';
 import { parseMenuPage } from '../../lib/menu/validation';
 import RecipeCategoryControl from './recipe-category-control';
+import RecipeDiscovery from './recipe-discovery';
 
 type ActionState = 'pending' | 'error' | 'signin' | 'family';
-export default function MenuControls({ page, after, canEditCategory }: { page: MenuPage; after?: string; canEditCategory: boolean }) {
+export default function MenuControls({ page, after, canEditCategory, canDiscover }: { page: MenuPage; after?: string; canEditCategory: boolean; canDiscover: boolean }) {
   const router = useRouter();
   const [, startTransition] = useTransition();
   const [selected, setSelected] = useState<SavedMenuEntry | null>(null);
@@ -112,11 +113,12 @@ export default function MenuControls({ page, after, canEditCategory }: { page: M
       if (requests.current.get(entry.id) === controller) { setStates(previous => ({ ...previous, [entry.id]: 'error' })); setMessage('Could not remove this recipe. Please try again.'); }
     } finally { clearTimeout(timeout); if (requests.current.get(entry.id) === controller) requests.current.delete(entry.id); }
   }
-  return <>
+  return <RecipeDiscovery page={page} canDiscover={canDiscover} normalHeader={<>
     <AddRecipeUrlForm onSaved={savedOrRetried} after={after} />
     {hasPending && pollingCapped ? <p role="status" className="mt-4 text-sm text-stone-600">Your links remain saved. <button data-refresh-menu type="button" onClick={() => startTransition(() => router.refresh())} className="min-h-11 font-semibold text-emerald-900 underline focus-visible:outline-2 focus-visible:outline-offset-4">Refresh menu</button> to check their details.</p> : null}
-    <p className="mt-6 text-sm text-stone-600">{page.entries.length} {page.entries.length === 1 ? 'recipe' : 'recipes'} on this page</p>
-    <p role="status" aria-live="polite" aria-atomic="true" className="my-3 min-h-5 text-sm text-stone-600">{message}</p>
+  </>}>{({ selecting, selectedIds, toggle }) => <>
+    {!selecting ? <><p className="mt-6 text-sm text-stone-600">{page.entries.length} {page.entries.length === 1 ? 'recipe' : 'recipes'} on this page</p>
+    <p role="status" aria-live="polite" aria-atomic="true" className="my-3 min-h-5 text-sm text-stone-600">{message}</p></> : null}
     {page.entries.length ? <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">{page.entries.map(entry => {
       const ready = entry.curation.state === 'ready';
       const title = ready ? entry.recipe.title : entry.recipe.sourceUrl;
@@ -128,21 +130,22 @@ export default function MenuControls({ page, after, canEditCategory }: { page: M
       </button>
       {states[entry.id] === 'error' ? <p role="alert" className="mt-2 text-sm text-red-800">Could not remove this recipe. Please try again.</p> : states[entry.id] === 'signin' ? <p role="alert" className="mt-2 text-sm text-stone-600">Your session ended. <a href="/sign-in" className="underline">Sign in again</a>.</p> : states[entry.id] === 'family' ? <p role="alert" className="mt-2 text-sm text-stone-600">Family access changed. <a href="/onboarding" className="underline">Check family access</a>.</p> : null}
     </>;
-      return <div key={entry.id} data-menu-entry={entry.id} data-curation-state={entry.curation.state} className="min-w-0">
+      return <div key={entry.id} data-menu-entry={entry.id} data-curation-state={entry.curation.state} className={`min-w-0 ${selecting && selectedIds.includes(entry.id) ? 'rounded-xl outline-2 outline-offset-2 outline-emerald-800' : ''}`}>
+        {selecting ? ready ? <label className="mb-2 flex min-h-11 items-center gap-3 rounded-lg px-2 text-sm font-semibold text-emerald-900"><input data-discovery-checkbox type="checkbox" value={entry.id} aria-label={`Select ${entry.recipe.title}`} checked={selectedIds.includes(entry.id)} disabled={!selectedIds.includes(entry.id) && selectedIds.length >= 6} onChange={() => toggle(entry.id)} className="size-5 accent-emerald-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-800" /><span>{selectedIds.includes(entry.id) ? 'Selected' : 'Select recipe'}</span></label> : <p className="mb-2 min-h-11 px-2 py-2 text-sm text-stone-600">Recipe details must be ready before selection.</p> : null}
         <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">{ready ? `Recipe details ready for ${entry.recipe.title}.` : entry.curation.state === 'failed' ? 'Recipe details unavailable. Your link remains saved; you can retry.' : entry.curation.state === 'interrupted' ? 'Recipe preparation interrupted. Your link remains saved; you can retry.' : 'Preparing details for your saved recipe link.'}</p>
-        {ready ? <RecipeCard recipe={entry.recipe}>{actions}</RecipeCard> : <article className="flex h-full min-w-0 flex-col rounded-xl border border-stone-200 bg-white p-5">
+        {ready ? <RecipeCard recipe={entry.recipe}>{!selecting ? actions : null}</RecipeCard> : <article className="flex h-full min-w-0 flex-col rounded-xl border border-stone-200 bg-white p-5">
           <p className="text-xs font-medium tracking-wide break-all text-stone-500">{new URL(entry.recipe.sourceUrl).hostname}</p>
           <h2 className="mt-2 text-lg font-semibold text-stone-900">Saved recipe link</h2>
           <p className="mt-3 text-sm leading-relaxed text-stone-600">{entry.curation.state === 'pending' || entry.curation.state === 'processing' ? 'Preparing recipe details…' : entry.curation.state === 'interrupted' ? 'Recipe preparation was interrupted. Your link is still saved.' : 'Recipe details are unavailable. Your link is still saved; some sites do not provide supported recipe details.'}</p>
           <a href={entry.recipe.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-4 block min-h-11 text-sm font-semibold break-all text-emerald-900 underline focus-visible:outline-2 focus-visible:outline-offset-4">Open saved recipe link<span className="mt-1 block text-xs font-normal">{entry.recipe.sourceUrl}</span><span className="sr-only"> (opens in a new tab)</span></a>
-          <div className="mt-auto pt-3">{entry.curation.retryable ? <RetryRecipeDetailsButton id={entry.id} onRetried={savedOrRetried} /> : null}{actions}</div>
+          {!selecting ? <div className="mt-auto pt-3">{entry.curation.retryable ? <RetryRecipeDetailsButton id={entry.id} onRetried={savedOrRetried} /> : null}{actions}</div> : null}
         </article>}
       </div>;
     })}</div> : <div className="rounded-xl border border-dashed border-stone-300 bg-white px-6 py-12 text-center"><h3 className="text-xl font-semibold text-stone-900">{after ? 'No recipes on this page' : 'Your menu is waiting'}</h3><p className="mt-3 text-sm text-stone-600">{after ? 'Return to the newest recipes to keep browsing.' : 'Paste a recipe URL above, or find something delicious and add it from search.'}</p><a id="menu-empty-link" href={after ? '/menu#menu-heading' : '/'} className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-emerald-900 px-5 py-2 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-800">{after ? 'Newest recipes' : 'Find recipes'}</a></div>}
-    <nav aria-label="Menu pages" className="mt-8 flex flex-wrap justify-between gap-4 text-sm font-semibold text-emerald-900">
+    {!selecting ? <nav aria-label="Menu pages" className="mt-8 flex flex-wrap justify-between gap-4 text-sm font-semibold text-emerald-900">
       {after ? <a href="/menu#menu-heading" className="inline-flex min-h-11 items-center underline focus-visible:outline-2 focus-visible:outline-offset-4">Newest recipes</a> : <span />}
       {page.nextCursor ? <a href={`/menu?after=${encodeURIComponent(page.nextCursor)}#menu-heading`} className="inline-flex min-h-11 items-center underline focus-visible:outline-2 focus-visible:outline-offset-4">Older recipes</a> : null}
-    </nav>
+    </nav> : null}
     {selected ? <RemoveRecipeDialog title={selected.curation.state === 'ready' ? selected.recipe.title : selected.recipe.sourceUrl} onCancel={cancel} onConfirm={() => { void remove(selected); }} /> : null}
-  </>;
+  </>}</RecipeDiscovery>;
 }
