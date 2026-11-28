@@ -42,7 +42,10 @@ pre-existing next-env.d.ts. No running development server or real paid request.
    exactly2 different1–3word/32char directions per seed and compose unquoted
    `<direction> recipe OR ...` branches. Update affected test-only transports;
    preserve every seed and assert six maximal Unicode/escaped invalid inputs,
-   query≤560chars/70words/1536serialized bytes, no truncation, URL/operator deny,
+   query≤560chars/70words/1536serialized bytes, no truncation, URL/operator deny.
+   Enforce letter/number word starts and only internal apostrophe/hyphen separators;
+   exact regressions reject chicken -spicy and standalone/doubled/trailing
+   punctuation, while preserving stir-fry, chef's and Unicode words. Retain
    schema/refusal/deadline/no-fallback behavior. Run focused planner tests.
 3. **Group the observed pool before final curation.** New small diversity module
    builds≤24 exact indexed previews≤1000bytes each/24576total using full principal

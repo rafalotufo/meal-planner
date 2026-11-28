@@ -20,8 +20,12 @@ Planner remains one tool-free strict Responses call using current model/low
 reasoning/store:false, same seed projection and byte/output/deadline guards.
 Its exact output becomes `{interests:[{seedId,directions:[string,string]}]}`:
 one entry per seed exactly once, two different normalized directions per seed.
-Each direction is1–3 plain words,≤32 UTF-16 units, with the existing Unicode
-letter/number/space/apostrophe/hyphen grammar and no operators/URLs/controls.
+Each direction is1–3 plain words,≤32 UTF-16 units. Every word must match
+`^[\p{L}\p{N}]+(?:['-][\p{L}\p{N}]+)*$` in Unicode mode, separated by ASCII
+spaces only: hyphens/apostrophes are internal between letter/number runs, never
+leading, trailing, doubled or standalone punctuation. Keep existing OR/AND/NOT
+operator rejection and deny URLs/controls. Thus stir-fry and chef's are allowed,
+but `chicken -spicy` cannot turn model data into a Brave exclusion operator.
 Reject malformed/extra/duplicate/missing IDs or directions; no fallback.
 Prompt for two broad flavour/texture/technique/food-family directions supporting
 several dishes, rather than two complete named dish titles or seed copies. Do
@@ -139,3 +143,14 @@ up. Preserve pre-existing generated next-env.d.ts dirt and historical artifacts.
 Independent design approval precedes code; security/code reviews precede human
 merge/release. Installed Next guides need rereading only if implementation touches
 Next APIs; this delta changes recipe provider internals, not route conventions.
+
+
+## Independent-review grammar clarification
+
+Removing exact-phrase quotes makes leading minus words operational: Brave's
+[official guide](https://api-dashboard.search.brave.com/documentation/resources/search-operators)
+defines -term as exclusion. The internal-word punctuation rule above supersedes
+the predecessor's looser character grammar. Require explicit rejection tests for
+`chicken -spicy`, `-spicy`, standalone/doubled/trailing hyphens or apostrophes,
+operators and URL-like output; preserve valid stir-fry, chef's and Unicode words.
+This closes a model-supplied-operator gap without changing calls/bytes/deadlines.
