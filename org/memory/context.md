@@ -9,17 +9,17 @@ intent/weekly-plan-ingredients/intent.md
 ## Loop
 
 - status: in_progress
-- turn: 1
-- phase: design
+- turn: 2
+- phase: design_review
 - stop_reason: None
 
 ## Agents
 
-- architect: busy (intent/weekly-plan-ingredients/spec.md)
+- architect: busy (intent/weekly-plan-ingredients/plan.md)
 - memory-keeper: idle (unassigned)
 - orchestrator: busy (weekly-plan-ingredients)
 - product-manager: idle (unassigned)
-- reviewer: idle (unassigned)
+- reviewer: busy (intent/weekly-plan-ingredients/plan.md)
 - security-researcher: idle (unassigned)
 - senior-developer: idle (unassigned)
 
@@ -127,6 +127,7 @@ intent/weekly-plan-ingredients/intent.md
 - orchestrator-0187 orchestrator -> ceo handoff: Plan recipe thumbnails ready for human merge review
 - orchestrator-0199 orchestrator -> product-manager answer: Re: Owner scope needed for confirmed plan ingredient list
 - orchestrator-0200 orchestrator -> architect handoff: Design confirmed ingredients with existing-menu backfill
+- orchestrator-0201 orchestrator -> reviewer handoff: Independently review ingredient storage and backfill design
 - product-manager-0002 product-manager -> orchestrator decision: Accepted pnpm migration intent
 - product-manager-0003 product-manager -> orchestrator decision: Accepted authenticated-access intent with Google sign-in
 - product-manager-0004 product-manager -> orchestrator decision: Accepted server-side Gmail allowlist amendment
@@ -167,10 +168,11 @@ intent/weekly-plan-ingredients/intent.md
 ## Artifacts
 
 - intent/weekly-plan-ingredients/intent.md (d47e1dc6cb454d1cc09c8b61703a48f9d0360af5c7b3e060f2d7962b46bbaab5)
+- intent/weekly-plan-ingredients/plan.md (6249d67f957c6a650668b702bc04f430ebda8ee3ae72b3f5615df14ff7ba5a67)
 
 ## Next action
 
-product-manager:accept_intent
+architect:design_and_plan
 
 ## Last digest source
 
