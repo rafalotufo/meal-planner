@@ -177,7 +177,7 @@ reviewer:review
 
 ## Last digest source
 
-- mem-0214 from intent/recipe-search-ingredient-gate/merge-approval.md
+- mem-0215 from intent/recipe-search-ingredient-gate/merge-approval.md
 
 <!-- machine:end -->
 

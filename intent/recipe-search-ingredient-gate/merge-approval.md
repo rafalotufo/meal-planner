@@ -23,3 +23,17 @@ Do not stash, restore, stage or commit those unrelated changes.
 This authorization covers local main merge only. No remote push, database
 migration/backfill/grant, hosted operation, deployment or release is included.
 Record and verify the actual local merge outcome below after execution.
+
+## Actual local merge outcome
+
+Local main fast-forwarded from `a39fea1` to `f9bcb15` (reviewed `946f6da`
+plus owner approval metadata), with no conflicts or application edits. Private
+SHA-256 comparisons confirm main's staged diff, unstaged diff and porcelain
+status are exactly unchanged. Main equals the feature's committed source.
+
+The owner gate `recipe-search-ingredient-gate-local-merge-2026-11-28` advances
+the implementation graph to merged. Workflow regressions passed seven tests;
+loop/message/memory/graph checks passed, and the staged secret scan found zero
+findings. This audit-only completion is carried into main by a second
+fast-forward; the verified application/test implementation remains `1d291d7`.
+No remote push, database operation, deployment or release was performed.
