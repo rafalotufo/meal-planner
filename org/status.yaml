@@ -3,8 +3,8 @@ agents:
   orchestrator: { status: busy, assignment: weekly-plan-ingredients, last_report: Classified planning approved and merged to local main; no migration/deployment }
   product-manager: { status: idle, assignment: null, last_report: Accepted481700f; owner selected grouped published quantities }
   architect: { status: idle, assignment: null, last_report: Grant amendment40db2a7 approved315cdcb; new-profile ingredient UPDATE only }
-  senior-developer: { status: busy, assignment: weekly-plan-ingredients-implementation, last_report: Prior classified planning complete and merged; stale busy status cleared for ingredients intake }
-  security-researcher: { status: idle, assignment: null, last_report: Security approvedce3fc5d; focused6pass; no findings }
+  senior-developer: { status: idle, assignment: null, last_report: Implementedba65da4/testde8b92b evidence27c012d;454Node7Python3Chrome pass }
+  security-researcher: { status: busy, assignment: weekly-plan-ingredients-implementation, last_report: Security approvedce3fc5d; focused6pass; no findings }
   reviewer: { status: idle, assignment: null, last_report: "review design-weekly-plan-ingredients-grants-001: approved" }
   memory-keeper: { status: idle, assignment: null, last_report: null }
 review_queue:

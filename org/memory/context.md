@@ -9,8 +9,8 @@ intent/weekly-plan-ingredients/intent.md
 ## Loop
 
 - status: in_progress
-- turn: 3
-- phase: implement
+- turn: 4
+- phase: security
 - stop_reason: None
 
 ## Agents
@@ -20,8 +20,8 @@ intent/weekly-plan-ingredients/intent.md
 - orchestrator: busy (weekly-plan-ingredients)
 - product-manager: idle (unassigned)
 - reviewer: idle (unassigned)
-- security-researcher: idle (unassigned)
-- senior-developer: busy (weekly-plan-ingredients-implementation)
+- security-researcher: busy (weekly-plan-ingredients-implementation)
+- senior-developer: idle (unassigned)
 
 ## Open messages
 
@@ -131,6 +131,7 @@ intent/weekly-plan-ingredients/intent.md
 - orchestrator-0202 orchestrator -> senior-developer handoff: Implement and verify approved grouped plan ingredients
 - orchestrator-0203 orchestrator -> architect handoff: Amend new-profile ingredient UPDATE grant after real curating42501
 - orchestrator-0204 orchestrator -> senior-developer decision: Implement independently approved ingredient-column grant correction
+- orchestrator-0205 orchestrator -> security-researcher handoff: Independently assess verified ingredient implementation
 - product-manager-0002 product-manager -> orchestrator decision: Accepted pnpm migration intent
 - product-manager-0003 product-manager -> orchestrator decision: Accepted authenticated-access intent with Google sign-in
 - product-manager-0004 product-manager -> orchestrator decision: Accepted server-side Gmail allowlist amendment
@@ -173,14 +174,15 @@ intent/weekly-plan-ingredients/intent.md
 - intent/weekly-plan-ingredients/intent.md (d47e1dc6cb454d1cc09c8b61703a48f9d0360af5c7b3e060f2d7962b46bbaab5)
 - intent/weekly-plan-ingredients/plan.md (6249d67f957c6a650668b702bc04f430ebda8ee3ae72b3f5615df14ff7ba5a67)
 - org/reviews/design-weekly-plan-ingredients-001.md (096537358cd61a975266c76a37b29ac3c1b3a5b16da7858d622a86de97c83ab4)
+- intent/weekly-plan-ingredients/verification.md (3002e699a53d70e96471cc9104e53e557b3616076eaaaa3c59b429e737fe4b21)
 
 ## Next action
 
-reviewer:review_design
+senior-developer:implement_and_verify
 
 ## Last digest source
 
-- mem-0206 from org/reviews/design-weekly-plan-ingredients-grants-001.md
+- mem-0207 from intent/weekly-plan-ingredients/verification.md
 
 <!-- machine:end -->
 
