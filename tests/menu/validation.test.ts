@@ -54,7 +54,7 @@ test('menu IDs and cursors are canonical, bounded positions without an ownership
 });
 
 test('persisted and public entries fail closed rather than normalizing corrupt rows or leaking owners', () => {
-  const row = { category: null, id, familyId: 'private-family', savedAt: 1795450000001, title: recipe.title, sourceUrl: recipe.sourceUrl, imageUrl: recipe.imageUrl, summary: recipe.summary, timeKind: 'total', timeText: '20 minutes' };
+  const row = { ingredientList:null, category: null, id, familyId: 'private-family', savedAt: 1795450000001, title: recipe.title, sourceUrl: recipe.sourceUrl, imageUrl: recipe.imageUrl, summary: recipe.summary, timeKind: 'total', timeText: '20 minutes' };
   const entry = { id, savedAt: row.savedAt, recipe: { ...recipe, category: null }, curation: { state: 'ready', retryable: false } };
   assert.deepEqual(menuEntryFromRow(row), entry);
   assert.deepEqual(parseSavedMenuEntry(entry), entry);
@@ -72,7 +72,7 @@ test('curation state is explicit and exact, with no private task authority in pu
 
 test('curation enum boundaries reject non-string states instead of coercing JSON values', () => {
   const entry = { id, savedAt: 1, recipe: { ...recipe, category: null }, curation: { state: 'ready', retryable: false } };
-  const row = { category: null, id, savedAt: 1, title: recipe.title, sourceUrl: recipe.sourceUrl, imageUrl: recipe.imageUrl, summary: recipe.summary, timeKind: 'total', timeText: '20 minutes', curationState: 'ready', curationExpiresAt: Date.now() + 30000 };
+  const row = { ingredientList:null, category: null, id, savedAt: 1, title: recipe.title, sourceUrl: recipe.sourceUrl, imageUrl: recipe.imageUrl, summary: recipe.summary, timeKind: 'total', timeText: '20 minutes', curationState: 'ready', curationExpiresAt: Date.now() + 30000 };
   for (const state of [['ready'], ['pending'], [], 0, 1, true, false, {}, { state: 'ready' }]) {
     assert.equal(parseSavedMenuEntry({ ...entry, curation: { state, retryable: false } }), null);
     assert.throws(() => menuEntryFromRow({ ...row, curationState: state }), /Storage unavailable/);
@@ -109,7 +109,7 @@ test('classification accepts only exact new or legacy card shapes and normalizes
 
 
 test('stored rows require an explicitly projected valid category while legacy JSON remains readable', () => {
-  const row = { id, savedAt: 1, title: recipe.title, sourceUrl: recipe.sourceUrl, imageUrl: recipe.imageUrl, summary: recipe.summary, timeKind: 'total', timeText: '20 minutes' };
+  const row = { ingredientList:null, id, savedAt: 1, title: recipe.title, sourceUrl: recipe.sourceUrl, imageUrl: recipe.imageUrl, summary: recipe.summary, timeKind: 'total', timeText: '20 minutes' };
   assert.throws(() => menuEntryFromRow(row), /Storage unavailable/);
   for (const category of [undefined, 'unknown', ['main']]) assert.throws(() => menuEntryFromRow({ ...row, category }), /Storage unavailable/);
   assert.equal(menuEntryFromRow({ ...row, category: null }).recipe.category, null);

@@ -1,3 +1,4 @@
+import { parseIngredientList } from '../recipes/ingredients';
 import { canReplaceMeal } from './composition';
 import { randomUUID } from 'node:crypto';
 import type { FamilyDatabase } from '../db/connection';
@@ -46,7 +47,7 @@ export async function actOnPlan(db: FamilyDatabase, identity: Principal, allowed
       await tx.execute('INSERT INTO meal_plan_approvals (plan_id,user_id,revision,created_at) VALUES ($1,$2,$3,$4) ON CONFLICT (plan_id,user_id) DO UPDATE SET revision=EXCLUDED.revision,created_at=EXCLUDED.created_at', [id, user.id, plan.revision, now.getTime()]);
     } else if (action.action === 'suggest') {
       if (action.day >= plan.meals.length) throw invalid();
-      const row = await tx.one<MenuRecipeRow>('SELECT id,family_id AS "familyId",source_url AS "sourceUrl",image_url AS "imageUrl",title,summary,category,time_kind AS "timeKind",time_text AS "timeText",saved_at AS "savedAt" FROM menu_recipes WHERE id=$1 AND family_id=$2 AND NOT EXISTS (SELECT 1 FROM menu_recipe_curations c WHERE c.entry_id=menu_recipes.id AND c.state<>\'ready\')', [action.menuRecipeId, user.familyId]);
+      const row = await tx.one<MenuRecipeRow>('SELECT id,family_id AS "familyId",source_url AS "sourceUrl",image_url AS "imageUrl",title,summary,category,ingredient_list AS "ingredientList",time_kind AS "timeKind",time_text AS "timeText",saved_at AS "savedAt" FROM menu_recipes WHERE id=$1 AND family_id=$2 AND NOT EXISTS (SELECT 1 FROM menu_recipe_curations c WHERE c.entry_id=menu_recipes.id AND c.state<>\'ready\')', [action.menuRecipeId, user.familyId]);
       if (!row) throw new FamilyError(409, 'That recipe is not ready or is no longer saved. Refresh your menu.');
       const recipe = menuEntryFromRow(row).recipe;
       if (!canReplaceMeal(plan.meals[action.day], recipe)) throw new FamilyError(409, 'Choose a saved recipe in the same category.');
@@ -58,7 +59,19 @@ export async function actOnPlan(db: FamilyDatabase, identity: Principal, allowed
       await tx.execute('INSERT INTO meal_plan_suggestions (id,plan_id,user_id,base_revision,day_index,menu_recipe_id,recipe,created_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)', [randomUUID(), id, user.id, plan.revision, action.day, action.menuRecipeId, JSON.stringify(recipe), now.getTime()]);
     } else if (action.action === 'finalize') {
       await tx.execute("UPDATE meal_plan_suggestions SET status='rejected' WHERE plan_id=$1 AND base_revision=$2 AND status='pending'", [id, plan.revision]);
-      await tx.execute("UPDATE meal_plan_weeks SET status='final',finalized_at=$2 WHERE id=$1", [id, now.getTime()]);
+      const missing = plan.meals.filter(meal => !meal.ingredientList).map(meal => meal.sourceUrl);
+      if (missing.length) {
+        const rows = await tx.all<{ sourceUrl: string; ingredientList: unknown }>(`SELECT m.source_url AS "sourceUrl",m.ingredient_list AS "ingredientList" FROM menu_recipes m WHERE m.family_id=$1 AND m.source_url=ANY($2::text[]) AND m.ingredient_list IS NOT NULL AND NOT EXISTS (SELECT 1 FROM menu_recipe_curations c WHERE c.entry_id=m.id AND c.state<>'ready') LIMIT 8`, [user.familyId, missing]);
+        for (const meal of plan.meals) {
+          if (meal.ingredientList) continue;
+          const stored = rows.find(row => row.sourceUrl === meal.sourceUrl);
+          if (!stored) continue;
+          const list = parseIngredientList(stored.ingredientList);
+          if (!list) throw new Error('Storage unavailable');
+          meal.ingredientList = list;
+        }
+      }
+      await tx.execute("UPDATE meal_plan_weeks SET status='final',finalized_at=$2,meals=$3 WHERE id=$1", [id, now.getTime(), JSON.stringify(plan.meals)]);
     } else {
       const suggestion = await tx.one<MealPlanSuggestionRow>(`SELECT id,day_index AS day,recipe,menu_recipe_id AS "menuRecipeId" FROM meal_plan_suggestions WHERE id=$1 AND plan_id=$2 AND base_revision=$3 AND status='pending'`, [action.suggestionId, id, plan.revision]);
       if (!suggestion) throw conflict();
@@ -67,7 +80,7 @@ export async function actOnPlan(db: FamilyDatabase, identity: Principal, allowed
       if (action.action === 'reject') await tx.execute("UPDATE meal_plan_suggestions SET status='rejected' WHERE id=$1", [suggestion.id]);
       else {
         if (plan.revision === maxRevision) throw conflict();
-        const menu = await tx.one<MenuRecipeRow>('SELECT id,family_id AS "familyId",source_url AS "sourceUrl",image_url AS "imageUrl",title,summary,category,time_kind AS "timeKind",time_text AS "timeText",saved_at AS "savedAt" FROM menu_recipes WHERE id=$1 AND family_id=$2 AND NOT EXISTS (SELECT 1 FROM menu_recipe_curations c WHERE c.entry_id=menu_recipes.id AND c.state<>\'ready\')', [suggestion.menuRecipeId, user.familyId]);
+        const menu = await tx.one<MenuRecipeRow>('SELECT id,family_id AS "familyId",source_url AS "sourceUrl",image_url AS "imageUrl",title,summary,category,ingredient_list AS "ingredientList",time_kind AS "timeKind",time_text AS "timeText",saved_at AS "savedAt" FROM menu_recipes WHERE id=$1 AND family_id=$2 AND NOT EXISTS (SELECT 1 FROM menu_recipe_curations c WHERE c.entry_id=menu_recipes.id AND c.state<>\'ready\')', [suggestion.menuRecipeId, user.familyId]);
         if (!menu) throw new FamilyError(409, 'That recipe is not ready or is no longer saved. Reject this suggestion and choose another.');
         const replacement = menuEntryFromRow(menu).recipe;
         if (!canReplaceMeal(plan.meals[suggestion.day], replacement)) throw new FamilyError(409, 'That recipe no longer matches this category. Reject this suggestion and choose another.');

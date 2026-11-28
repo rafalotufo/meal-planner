@@ -115,3 +115,27 @@ test('category quotas leave honest shortages and ignore unclassified saves', asy
   assert.equal(plan.meals.length,5);
  } finally {await db.close();await fixture.cleanup();}
 });
+
+test('confirmation enriches only missing ingredients from stored family menu while final snapshots stay frozen',async()=>{
+ const fixture=await testDatabase();const db=await fixture.open();const allowed=[identity.email];const now=new Date('2026-11-26T14:00:00Z');
+ try{
+  await provisionFamily(db,identity,allowed,false);
+  const first=await saveMenuRecipe(db,identity,allowed,recipe(1));
+  const known={lines:['1 cup beans'],yield:'2 servings'};
+  const second=await saveMenuRecipe(db,identity,allowed,{...recipe(2),ingredientList:known});
+  await generateDuePlans(db,allowed,'Thursday',now);
+  const draft=(await readPlans(db,identity,allowed,{},now)).plan!;
+  assert.deepEqual(draft.meals.find(meal=>meal.sourceUrl===second.entry.recipe.sourceUrl)?.ingredientList,known);
+  const added={lines:['2 cups rice','salt to taste'],yield:'4 servings'};
+  await db.execute('UPDATE menu_recipes SET ingredient_list=$2,title=$3 WHERE id=$1',[first.entry.id,JSON.stringify(added),'Changed menu title']);
+  await db.execute('UPDATE menu_recipes SET ingredient_list=$2 WHERE id=$1',[second.entry.id,JSON.stringify(added)]);
+  assert.equal((await readPlans(db,identity,allowed,{},now)).plan!.meals.find(meal=>meal.sourceUrl===first.entry.recipe.sourceUrl)?.ingredientList,undefined,'GET never enriches');
+  await actOnPlan(db,identity,allowed,draft.id,{action:'finalize',revision:draft.revision},now);
+  const final=(await readPlans(db,identity,allowed,{},now)).plan!;
+  const enriched=final.meals.find(meal=>meal.sourceUrl===first.entry.recipe.sourceUrl)!;
+  assert.deepEqual(enriched.ingredientList,added);assert.equal(enriched.title,first.entry.recipe.title);assert.equal(final.revision,draft.revision);
+  assert.deepEqual(final.meals.find(meal=>meal.sourceUrl===second.entry.recipe.sourceUrl)?.ingredientList,known,'existing snapshot list never refreshed');
+  await removeMenuRecipe(db,identity,allowed,first.entry.id);await removeMenuRecipe(db,identity,allowed,second.entry.id);
+  assert.deepEqual((await readPlans(db,identity,allowed,{},now)).plan!.meals,final.meals);
+ }finally{await db.close();await fixture.cleanup();}
+});

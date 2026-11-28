@@ -132,3 +132,19 @@ test('category filtering precedes keyset pagination and composes with title sear
   for(const invalid of ['',null,'other',[],true])await assert.rejects(listMenuRecipes(db,identity,allowed,undefined,undefined,invalid),{status:400});
  }finally{await db.close();await fixture.cleanup();}
 });
+
+test('published ingredient lists persist, duplicate saves retain first lists and malformed values fail closed', async()=>{
+ const fixture=await restrictedMenuDatabase();const db=await fixture.open();
+ try{
+  await provisionFamily(db,identity,allowed,false);
+  const ingredientList={lines:['2 cups rice','salt to taste'],yield:'4 servings'};
+  const saved=await saveMenuRecipe(db,identity,allowed,{...recipe,ingredientList});
+  assert.deepEqual(saved.entry.recipe.ingredientList,ingredientList);
+  const duplicate=await saveMenuRecipe(db,identity,allowed,{...recipe,ingredientList:{lines:['Changed'],yield:null}});
+  assert.deepEqual(duplicate.entry.recipe.ingredientList,ingredientList);
+  await updateMenuRecipeCategory(db,identity,allowed,saved.entry.id,'main');
+  assert.deepEqual((await listMenuRecipes(db,identity,allowed)).entries[0].recipe.ingredientList,ingredientList);
+  await db.execute("UPDATE menu_recipes SET ingredient_list='{}' WHERE id=$1",[saved.entry.id]);
+  await assert.rejects(listMenuRecipes(db,identity,allowed),/Storage unavailable/);
+ }finally{await db.close();await fixture.cleanup();}
+});

@@ -73,14 +73,14 @@ export function parseSavedMenuEntry(value: unknown): SavedMenuEntry | null {
   return { id: value.id as string, savedAt: value.savedAt, recipe, curation: { state: curation.state as SavedMenuEntry['curation']['state'], retryable: curation.retryable } };
 }
 export function menuEntryFromRow(value: unknown): SavedMenuEntry {
-  if (!isRecord(value) || !Object.hasOwn(value, 'category') || value.category !== null && !isRecipeCategory(value.category)) throw new Error('Storage unavailable');
+  if (!isRecord(value) || !Object.hasOwn(value, 'ingredientList') || value.ingredientList !== null && !parseIngredientList(value.ingredientList) || !Object.hasOwn(value, 'category') || value.category !== null && !isRecipeCategory(value.category)) throw new Error('Storage unavailable');
   const time = value.timeKind === null && value.timeText === null ? null : { kind: value.timeKind, text: value.timeText };
   let state: unknown = value.curationState ?? 'ready';
   if (value.curationState != null) {
     if (typeof state !== 'string' || !['pending', 'processing', 'ready', 'failed'].includes(state) || !timestamp(value.curationExpiresAt)) throw new Error('Storage unavailable');
     if ((state === 'pending' || state === 'processing') && value.curationExpiresAt <= Date.now()) state = 'interrupted';
   }
-  const entry = parseSavedMenuEntry({ id: value.id, savedAt: value.savedAt, curation: { state, retryable: state === 'failed' || state === 'interrupted' }, recipe: { title: value.title, sourceUrl: value.sourceUrl, imageUrl: value.imageUrl, summary: value.summary, time, category: value.category } });
+  const entry = parseSavedMenuEntry({ id: value.id, savedAt: value.savedAt, curation: { state, retryable: state === 'failed' || state === 'interrupted' }, recipe: { ...(value.ingredientList === null ? {} : { ingredientList: value.ingredientList }), title: value.title, sourceUrl: value.sourceUrl, imageUrl: value.imageUrl, summary: value.summary, time, category: value.category } });
   if (!entry) throw new Error('Storage unavailable');
   return entry;
 }

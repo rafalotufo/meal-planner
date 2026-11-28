@@ -57,7 +57,7 @@ test('unknown history and checksum changes fail closed without applying pending 
 
 test('seven-identity upgrades preserve rows, raw historical snapshots and ledgers, then require category identity', async () => {
   const id='6e36359b-9b16-4642-a487-e4e5411ce477';
-  const excluded=new Set([id,'80fd3d65-d202-462b-883d-6adc2eb565be']);
+  const excluded=new Set([id,'80fd3d65-d202-462b-883d-6adc2eb565be','53171c2f-ee6d-4622-83d8-f0c8165367d7']);
   const previous=structuredClone(compatibility); previous.required=previous.required.filter(value=>!excluded.has(value));previous.migrations=previous.migrations.filter(value=>!excluded.has(value.id));previous.profiles=previous.profiles.filter(value=>value.applied.every(applied=>!excluded.has(applied)));
   const fixture=await testDatabase(false), db=connectDatabase(fixture.url);
   try {
@@ -72,7 +72,7 @@ test('seven-identity upgrades preserve rows, raw historical snapshots and ledger
     assert.deepEqual(await db.one('SELECT category,category_overridden FROM menu_recipes'),{category:null,category_overridden:false});
     assert.deepEqual(await db.one('SELECT meals FROM meal_plan_weeks'),before);
     assert.deepEqual(await db.all('SELECT * FROM __drizzle_migrations ORDER BY id'),ledger);
-    assert.equal((await db.one<{n:number}>('SELECT count(*) AS n FROM __app_migrations'))?.n,4);
+    assert.equal((await db.one<{n:number}>('SELECT count(*) AS n FROM __app_migrations'))?.n,5);
     const opened=await fixture.open(); await opened.close();
   } finally { await db.close(); await fixture.cleanup(); }
 });
@@ -80,7 +80,7 @@ test('seven-identity upgrades preserve rows, raw historical snapshots and ledger
 test('eight-identity upgrade preserves plan snapshots, suggestions, approvals and ledgers while rejecting old runtime artifacts', async () => {
  const id='80fd3d65-d202-462b-883d-6adc2eb565be';
  const previous=structuredClone(compatibility);
- previous.required=previous.required.filter(value=>value!==id);previous.migrations=previous.migrations.filter(value=>value.id!==id);previous.profiles=previous.profiles.filter(value=>!value.applied.includes(id));
+ previous.required=previous.required.filter(value=>value!==id&&value!=='53171c2f-ee6d-4622-83d8-f0c8165367d7');previous.migrations=previous.migrations.filter(value=>value.id!==id&&value.id!=='53171c2f-ee6d-4622-83d8-f0c8165367d7');previous.profiles=previous.profiles.filter(value=>!value.applied.includes(id)&&!value.applied.includes('53171c2f-ee6d-4622-83d8-f0c8165367d7'));
  const fixture=await testDatabase(false),db=connectDatabase(fixture.url);
  try {
   await migrateDatabase(fixture.url,{manifest:previous,sources:repositorySources()});
@@ -98,7 +98,7 @@ test('eight-identity upgrade preserves plan snapshots, suggestions, approvals an
   await migrateDatabase(fixture.url);await migrateDatabase(fixture.url);
   for(const [index,table]of tables.entries()) {
    const after=await db.all(`SELECT * FROM ${table} ORDER BY 1`);
-   assert.deepEqual(table==='__app_migrations'?after.filter(row=>row.id!==id):after,before[index],table+' retained byte-equivalent decoded rows');
+   assert.deepEqual(table==='__app_migrations'?after.filter(row=>row.id!==id&&row.id!=='53171c2f-ee6d-4622-83d8-f0c8165367d7'):table==='menu_recipes'?after.map(({ingredient_list,...row})=>{assert.equal(ingredient_list,null);return row;}):after,before[index],table+' retained byte-equivalent decoded rows');
   }
   const {openDatabase}=await import('../../lib/db/connection.ts');
   const current=await fixture.open();await current.close();

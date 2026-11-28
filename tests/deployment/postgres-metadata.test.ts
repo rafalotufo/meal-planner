@@ -54,7 +54,7 @@ test('changed catalog is rejected without opening or repairing a database', asyn
 
 test('category runtime bundles the new immutable identity and preserves all five historical migration records', () => {
  const id='6e36359b-9b16-4642-a487-e4e5411ce477';
- assert.equal(compatibility.required.length,9);assert.ok(compatibility.required.includes(id));
+ assert.equal(compatibility.required.length,10);assert.ok(compatibility.required.includes(id));
  const descriptor=compatibility.migrations.find(row=>row.id===id);assert.ok(descriptor);
  assert.deepEqual(descriptor.dependsOn,['557e80b6-f30b-452e-b563-12cff07158a5']);
  assert.equal(descriptor.legacy,undefined);
