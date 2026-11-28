@@ -1,13 +1,15 @@
 # Recipe discovery / current main — local integration plan
 
 - Author: architect; date: 2026-11-28.
-- Status: Approved
+- Status: Approved baseline; expected-tip amendment below pending peer acknowledgment.
 - Independent operational plan review: `org/reviews/design-recipe-discovery-main-integration-001.md` (source `1d1c406`).
 - Owner instruction: **“approved. merge to main”**; local integration/merge only.
 - Reviewed feature: `55a8f0021d1d04df03c3d4eb470b7111971e9288` (application
   `e8c4a20`, final review `b33b166`,350 checks; predecessor completion/verification).
-- Fixed main: `0ac01fa0189139b66db67d482b087bc4c9689cb9`, containing reviewed
-  recipe-search-ingredient-gate application `1d291d7`.
+- Authoritative fixed main: `9d20309812fe732cd11453a20d62e089706774f2`, containing
+  ingredient-gate application `1d291d7` and retained-plan-week-dropdown `474ed61`.
+- Initially observed main: `0ac01fa0189139b66db67d482b087bc4c9689cb9`; preflight
+  found the reviewed dropdown merge before any source merge/archive occurred.
 - Common ancestor: `a39fea1711c6aa4ca12e9a2b87bafdee7a76f509`.
 - Main worktree: `/Users/rafael/projects/meal-planner`.
 
@@ -16,7 +18,8 @@
 Combine both fixed tips on the feature branch first. Preserve discovery variety,
 source verification, selection UI and budgets **and** main's validated ingredient
 save gate: SaveRecipeButton disables unavailable ingredients; saveMenuRecipe
-rejects missing/invalid ingredient lists. No new application behavior is designed.
+rejects missing/invalid ingredient lists. Preserve main's retained-week dropdown
+page/store/types behavior and its completed evidence too. No new behavior is designed.
 Resolve shared verification tests by retaining both sets of assertions, never
 choosing a whole file merely to avoid conflicts. Missing-ingredient fixtures that
 intend a successful save must gain valid published ingredient data; separate
@@ -27,14 +30,17 @@ ingredient lines associated with their observed recipe, not a bypass.
 
 No hosted operation, existing-database migration, live paid call, dependency,
 configuration change, push, deployment or dev-preview restart. Tests use owned
-random databases and temporary isolated servers/Chrome only. Keep both solved
+random databases and temporary isolated servers/Chrome only. Keep all solved
 six-turn loops' history intact; operational integration adds no loop turns.
 
 ## Changed-path manifest
 
 The mechanical merge imports the exact tracked delta of the fixed main tip;
 record that path list in the integration manifest rather than recreating it here.
-Preserve incoming main code/fixture changes, especially its save gate. Additional
+Generate the complete incoming list from common ancestor→9d20309 and separately
+record the exact37-path0ac01fa→9d20309 delta in manifest.json. Plan-sync must check
+that full incoming list plus this operational manifest, not only feature-owned
+paths. Preserve all incoming code/fixtures, ingredient gate and dropdown. Additional
 operational reconciliation and necessary compatibility fixes are limited to:
 
 - `intent/recipe-discovery-diversity/main-integration.md`
@@ -47,6 +53,7 @@ operational reconciliation and necessary compatibility fixes are limited to:
 - `tests/menu/discovery-browser.ts`
 - `tests/menu/brave-search-browser.ts`
 - `tests/menu/browser.ts`
+- `tests/plans/browser.ts`
 - `tests/verification/integration.test.ts`
 - `gates/ledger.jsonl`
 - `org/memory/events.jsonl`
@@ -55,6 +62,34 @@ operational reconciliation and necessary compatibility fixes are limited to:
 - `org/status.yaml`
 - `workflow-graph.yaml`
 - Feature-owned canonical artifacts explicitly listed in `reference-remaps.json`.
+
+Mechanical incoming application/test paths from the authoritative main tip
+(approved merge content, not new behavior):
+
+- `app/menu/save-recipe-button.tsx`
+- `app/plans/page.tsx`
+- `lib/menu/store.ts`
+- `lib/plans/store.ts`
+- `lib/plans/types.ts`
+- `tests/auth/chrome.ts`
+- `tests/deployment/postgres-packaging.test.ts`
+- `tests/menu/brave-search-browser.ts`
+- `tests/menu/browser.ts`
+- `tests/menu/curation-store.test.ts`
+- `tests/menu/http.test.ts`
+- `tests/menu/ingredient-backfill.test.ts`
+- `tests/menu/isolation.test.ts`
+- `tests/menu/store.test.ts`
+- `tests/migrations/security.test.ts`
+- `tests/plans/browser.ts`
+- `tests/plans/curation-browser.ts`
+- `tests/plans/curation-integration.test.ts`
+- `tests/plans/generate.test.ts`
+- `tests/plans/http.test.ts`
+- `tests/plans/scheduler.test.ts`
+- `tests/plans/store.test.ts`
+- `tests/verification/http.test.ts`
+- `tests/verification/integration.test.ts`
 
 Only tests/helpers may need compatibility fixes; application behavior is the union
 of the reviewed tips. Explain any additional needed path before editing. Never
@@ -68,12 +103,19 @@ stage main's .gitignore/.worktreeinclude/allowlist dirt or feature next-env.d.ts
    patch, unstaged patch and porcelain status must remain byte-identical. Also
    compare private files.json existence/type/mode/content hashes for .gitignore,
    .worktreeinclude and the allowlist, including ignored replacements behind
-   staged deletions. Never print this private metadata. Feature next-env **file
+   staged deletions. Keep the original metadata.json at its initial0ac source;
+   a separate revision record captures9d and the repeated unchanged-state check.
+   Do not overwrite original private snapshots. Never print private metadata.
+   Feature next-env **file
    bytes** SHA256 must remain
    `0f70629890b72a0a82e91972cc032c04b658b26c265373cb711cf576bfbf8fcc`.
    Never stash/reset/restore/stage/commit unrelated dirt or use checkout -f.
 2. Before integration export immutable audit files directly from both fixed Git
    trees under `org/merge/recipe-discovery-main-2026-11-28/{main,feature}/`.
+   Export9d as main,55a8f00 as feature and the captured operational feature HEAD.
+   Include retained-week intent/reviews/messages/solved history from9d; preserve
+   initial0ac ledger evidence too and verify its original210 records are an exact
+   byte prefix of9d's original ledger, without rehashing either stream.
    Include original ledgers, all memory events/context, complete org messages,
    status, active loop config/state/history/graph, relevant intent/review/merge
    artifacts and repository guidance. Export every canonical feature-owned file
@@ -106,7 +148,7 @@ with an older snapshot. Before allocating aliases, inventory/reserve **all curre
 working-tree and committed message IDs**, including post-capture handoffs, plus
 both fixed/operational source inventories; fail rather than overwrite any record.
 
-- Canonical ledger starts with **main's entire exact byte stream**, including all
+- Canonical ledger starts with **authoritative9d main's entire exact byte stream**, including all
   original record hashes. Verify both original archived chains separately first.
   Identify shared records by full origin/content, not reused IDs alone. Append
   feature-only historical records with fresh `import-recipe-discovery-*` IDs,
@@ -148,7 +190,7 @@ main ledger/memory exact prefixes, post-55 operational review/approval/message
 retention, fresh/import uniqueness and original semantic
 fields/provenance, canonical chain validity, message/review maps and all listed
 feature-owned reference remaps. Assert main messages and old immutable archives
-unchanged; mutation checks must catch prefix changes, missing/duplicate imports,
+unchanged; mutation checks must catch prefix changes, missing/duplicate imports, lost dropdown audit evidence,
 wrong origin/aliases, overwrites of newly reserved operational IDs and dangling
 references. Do not merely assert files exist.
 Run org message/memory/loop/workflow checks and ledger verification after imports.
@@ -172,7 +214,9 @@ Required checks on that combined copy:
   discovery/ingredient-gate compatibility and synthetic boundaries.
 - `node --import tsx tests/menu/discovery-browser.ts` and
   `node --import tsx tests/menu/brave-search-browser.ts`, both320/1440; also run
-  `node --import tsx tests/menu/browser.ts` for shared saved-state behavior. Inspect
+  `node --import tsx tests/menu/browser.ts` for shared saved-state behavior and
+  `node --import tsx tests/plans/browser.ts` for retained-week dropdown320/1440.
+  Use new integration-prefixed screenshot paths, preserving historical images. Inspect
   candidate screenshots and preserve existing missing-ingredient screenshots.
 - `python3 -m unittest discover -s tests` including new preservation tests.
 - `python3 scripts/org_message.py check`, `python3 scripts/org_memory.py check`,
@@ -191,7 +235,7 @@ combined candidate SHA. Historical350 checks do not substitute for this evidence
 Root records the owner's actual instruction, original reviewed feature SHA, fixed
 main SHA and final reviewed combined candidate in merge-approval.md plus a fresh
 owner gate record for local main integration. This is not a release approval.
-After all checks/reviews and rechecking main still equals exactly0ac01fa and both
+After all checks/reviews and rechecking main still equals exactly9d20309812fe732cd11453a20d62e089706774f2 and both
 worktrees' private dirt hashes match, fast-forward main to the reviewed candidate
 with `git -C /Users/rafael/projects/meal-planner merge --ff-only --no-overwrite-ignore <candidate>`.
 Do not merge unresolved/diverged source directly into the dirty main worktree.
@@ -202,3 +246,16 @@ unstaged patch too. If expected tip or dirty state drifts, stop that update
 and reassess; never force refs, discard changes or silently adopt another source.
 Record result and preserved state, leave dev preview stopped, and clean only owned
 QA processes/profiles/databases. No production or hosted authority follows.
+
+
+## Expected-tip amendment: retained-week main advance
+
+Integration preflight found main advanced14 commits/37 paths from0ac01fa to9d20309
+before any merge/archive. Its application delta is the reviewed retained-week
+page/store/types plus plan tests; it does not overlap discovery runtime or the
+ingredient gate. Owner's local-main merge instruction remains the authority for
+routine latest-main integration. Root and developer independently rechecked all
+original staged/unstaged/NUL-status/private-file metadata and feature generated
+file state: unchanged. Preserve checkpoint280bbf7 and original observations;9d is
+now the archive/prefix/expected-update target. Independent quick peer acknowledgment
+precedes developer continuation; no new product gate or org-loop turn is added.
