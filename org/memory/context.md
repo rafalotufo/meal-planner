@@ -9,8 +9,8 @@ intent/recipe-discovery/intent.md
 ## Loop
 
 - status: in_progress
-- turn: 1
-- phase: design
+- turn: 2
+- phase: design_review
 - stop_reason: None
 
 ## Agents
@@ -169,10 +169,11 @@ intent/recipe-discovery/intent.md
 ## Artifacts
 
 - intent/recipe-discovery/intent.md (523050bb54a13c095cb12e08b38caba47fc2b99e828cb8ef90adadc28419e07b)
+- intent/recipe-discovery/plan.md (70f5362970089989cd9601442392f11e71b101a279c0ba33e4943353100ad529)
 
 ## Next action
 
-product-manager:accept_intent
+architect:design_and_plan
 
 ## Last digest source
 
