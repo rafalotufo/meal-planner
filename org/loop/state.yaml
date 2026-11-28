@@ -1,13 +1,13 @@
 version: 1
-work_item: intent/weekly-plan-ingredients/intent.md
-base_commit: b89580042592ea1ad6acf899ba1d4ecfd93659f3
-turn: 6
+work_item: intent/recipe-search-ingredient-gate/intent.md
+base_commit: fa07fb263b852cdd1aa6da29d170ac33af4814a6
+turn: 1
 no_progress: 0
-phase: done
-status: solved
-last_input_hash: 95fbdf243a081572c7d0589f6964d1103f7fd074cbc0357f9d29a15b1d274f4f
-stop_reason: solved
-last_action: "reviewer:review"
-artifacts: [{"path": "intent/weekly-plan-ingredients/intent.md", "sha256": "d47e1dc6cb454d1cc09c8b61703a48f9d0360af5c7b3e060f2d7962b46bbaab5"}, {"path": "intent/weekly-plan-ingredients/plan.md", "sha256": "6249d67f957c6a650668b702bc04f430ebda8ee3ae72b3f5615df14ff7ba5a67"}, {"path": "org/reviews/design-weekly-plan-ingredients-001.md", "sha256": "096537358cd61a975266c76a37b29ac3c1b3a5b16da7858d622a86de97c83ab4"}, {"path": "intent/weekly-plan-ingredients/verification.md", "sha256": "3002e699a53d70e96471cc9104e53e557b3616076eaaaa3c59b429e737fe4b21"}, {"path": "org/reviews/security-weekly-plan-ingredients-001.md", "sha256": "01f0fcf165381f896e6a4cabf265832b95bfe230519f98e89412cc5fe141e935"}, {"path": "org/reviews/code-weekly-plan-ingredients-001.md", "sha256": "0586fb210115fa0fd5dc4b08edf85f8bfdda29c72d2abe1752c09c1f55beb727"}]
+phase: design
+status: in_progress
+last_input_hash: 885b67659107cf493507fab4c66c28fe61db2b208992f67670606000cc3266e4
+stop_reason: null
+last_action: "product-manager:accept_intent"
+artifacts: [{"path": "intent/recipe-search-ingredient-gate/intent.md", "sha256": "6a96e21eefc21a20fc36415722afcd31268ed277c99e4435e076f38424d8ca86"}]
 acceptance: [{"command": "git diff --check", "exit": 0, "pass": true}]
-updated_at: "2026-11-28T01:46:47Z"
+updated_at: "2026-11-28T18:45:55Z"

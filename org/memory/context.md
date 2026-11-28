@@ -4,24 +4,24 @@
 
 ## Goal
 
-intent/weekly-plan-ingredients/intent.md
+intent/recipe-search-ingredient-gate/intent.md
 
 ## Loop
 
-- status: solved
-- turn: 6
-- phase: done
-- stop_reason: solved
+- status: in_progress
+- turn: 1
+- phase: design
+- stop_reason: None
 
 ## Agents
 
-- architect: idle (unassigned)
+- architect: busy (intent/recipe-search-ingredient-gate/spec.md)
 - memory-keeper: idle (unassigned)
-- orchestrator: idle (unassigned)
+- orchestrator: busy (recipe-search-ingredient-gate)
 - product-manager: idle (unassigned)
 - reviewer: idle (unassigned)
 - security-researcher: idle (unassigned)
-- senior-developer: busy (weekly-plan-ingredients-implementation)
+- senior-developer: idle (unassigned)
 
 ## Open messages
 
@@ -138,6 +138,7 @@ intent/weekly-plan-ingredients/intent.md
 - product-manager-0015 product-manager -> orchestrator decision: Shared layout intent accepted
 - product-manager-0018 product-manager -> orchestrator decision: Searchable swap picker intent accepted
 - product-manager-0023 product-manager -> orchestrator decision: Local Brave scope met with disclosed broad recall limitation
+- product-manager-0026 product-manager -> orchestrator decision: Accept recipe search ingredient requirement
 - reviewer-0040 reviewer -> senior-developer answer: Re: Approve scroll-aware browser click helper amendment
 - reviewer-0058 reviewer -> orchestrator review: Approve verified login expiration implementation
 - reviewer-0059 reviewer -> orchestrator review: Request one source-parser correction in Brave implementation
@@ -152,11 +153,11 @@ intent/weekly-plan-ingredients/intent.md
 
 ## Recent decisions
 
-- mem-0205 reviewer: Independent review2a44845 approved ingredient design d0adba0 with no blocking findings, including serialized worst-case save14934bytes under16KiB. Implementation dispatched under approved plan; no existing-database effects. (org/reviews/design-weekly-plan-ingredients-001.md)
 - mem-0206 reviewer: Actual5URL curation42501 failures exposed incorrect broad-grant design assumption. Architect40db2a7 and reviewer315cdcb approve only newest ten-identity ingredient_list UPDATE privilege, historical grants unchanged, positive/negative restricted-role tests required. Existing DB execution remains gated. (org/reviews/design-weekly-plan-ingredients-grants-001.md)
 - mem-0208 security-researcher: Independent security bf63939 approved application ba65da4/test de8b92b, evidence27c012d, no blocking findings.47 focused tests pass; historical migration/grant profiles preserved and exactly new ingredient column UPDATE added. Final independent code review dispatched; existing database and release gates unchanged. (org/reviews/security-weekly-plan-ingredients-001.md)
 - mem-0209 reviewer: Ingredients code bd4074b approved;23 focused tests and isolated boundary mutation corroborated. Security bf63939 clear. Full454Node/7Python/3Chrome evidence27c012d. Local workflow complete; human merge and exact-target migration/backfill/release remain pending. (org/reviews/code-weekly-plan-ingredients-001.md)
 - mem-0210 ceo: Owner requested merge to main for reviewed ingredients candidate 871f60e. Main 9c16d52 is an ancestor; preserve its unrelated staged removals and unstaged gitignore edits exactly. Authority is local fast-forward plus approval/audit records only. (intent/weekly-plan-ingredients/merge-approval.md)
+- mem-0212 orchestrator: Owner requested recipe search ingredient save gate via org workflow. Prior solved loop archived; no merge or release authority. (intent/recipe-search-ingredient-gate/intent.md)
 
 ## Constraints
 
@@ -164,20 +165,15 @@ intent/weekly-plan-ingredients/intent.md
 
 ## Artifacts
 
-- intent/weekly-plan-ingredients/intent.md (d47e1dc6cb454d1cc09c8b61703a48f9d0360af5c7b3e060f2d7962b46bbaab5)
-- intent/weekly-plan-ingredients/plan.md (6249d67f957c6a650668b702bc04f430ebda8ee3ae72b3f5615df14ff7ba5a67)
-- org/reviews/design-weekly-plan-ingredients-001.md (096537358cd61a975266c76a37b29ac3c1b3a5b16da7858d622a86de97c83ab4)
-- intent/weekly-plan-ingredients/verification.md (3002e699a53d70e96471cc9104e53e557b3616076eaaaa3c59b429e737fe4b21)
-- org/reviews/security-weekly-plan-ingredients-001.md (01f0fcf165381f896e6a4cabf265832b95bfe230519f98e89412cc5fe141e935)
-- org/reviews/code-weekly-plan-ingredients-001.md (0586fb210115fa0fd5dc4b08edf85f8bfdda29c72d2abe1752c09c1f55beb727)
+- intent/recipe-search-ingredient-gate/intent.md (6a96e21eefc21a20fc36415722afcd31268ed277c99e4435e076f38424d8ca86)
 
 ## Next action
 
-reviewer:review
+product-manager:accept_intent
 
 ## Last digest source
 
-- mem-0211 from intent/weekly-plan-ingredients/merge-approval.md
+- mem-0212 from intent/recipe-search-ingredient-gate/intent.md
 
 <!-- machine:end -->
 
