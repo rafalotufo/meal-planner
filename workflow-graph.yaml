@@ -1,40 +1,40 @@
-# Classified weekly planning under org peer-review and human merge/release gates.
-# Prior recipe classification state preserved in org/loop/archive/recipe-classification-before-classified-weekly-planning/.
+# Weekly plan ingredients under org peer-review and human merge/release gates.
+# Prior completed loop preserved in org/loop/archive/classified-weekly-planning-before-weekly-plan-ingredients/.
 version: 1
 nodes:
   intent:
     stage: plan
-    artifact: intent/classified-weekly-planning/intent.md
+    artifact: intent/weekly-plan-ingredients/intent.md
     gate: product_manager_review
     status: accepted
-    done_status: accepted
+    done_status: draft
   spec:
     stage: design
-    artifact: intent/classified-weekly-planning/spec.md
+    artifact: intent/weekly-plan-ingredients/spec.md
     gate: peer_review
-    status: approved
-    done_status: approved
+    status: not_started
+    done_status: not_started
   plan:
     stage: build
-    artifact: intent/classified-weekly-planning/plan.md
+    artifact: intent/weekly-plan-ingredients/plan.md
     gate: peer_review
-    status: approved
-    done_status: approved
+    status: not_started
+    done_status: not_started
   implementation:
     stage: build
-    artifact: classified-weekly-planning-implementation
+    artifact: weekly-plan-ingredients-implementation
     gate: code_owner_approve
-    status: merged
-    done_status: merged
+    status: not_started
+    done_status: not_started
   staging_acceptance:
     stage: deploy
-    artifact: intent/classified-weekly-planning/staging-validation.md
+    artifact: intent/weekly-plan-ingredients/staging-validation.md
     gate: staging_acceptance
     status: not_started
-    done_status: accepted
+    done_status: draft
   release:
     stage: deploy
-    artifact: intent/classified-weekly-planning/release.md
+    artifact: intent/weekly-plan-ingredients/release.md
     gate: release_authorization
     status: not_started
     done_status: done

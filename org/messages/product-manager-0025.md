@@ -7,7 +7,7 @@ subject: Owner scope needed for confirmed plan ingredient list
 artifact: intent/weekly-plan-ingredients/intent.md
 requires_response: true
 in_reply_to: null
-status: open
+status: answered
 severity: null
 blocking: false
 created_at: "2026-11-28T01:12:02Z"
