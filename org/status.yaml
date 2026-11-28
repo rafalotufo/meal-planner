@@ -4,7 +4,7 @@ agents:
   product-manager: { status: idle, assignment: null, last_report: "Accepted retained plan week dropdown intent; all family stored weeks, separate available-week data, no owner clarification" }
   architect: { status: busy, assignment: intent/retained-plan-week-dropdown/plan.md, last_report: Retained week dropdown spec/plan drafted; independent peer approval required }
   senior-developer: { status: idle, assignment: null, last_report: Retained week dropdown implemented; lint/type/build and356regressions plus Python7 and real Chrome320/1440 pass; ready independent security/code review }
-  security-researcher: { status: idle, assignment: null, last_report: Approved992939b; mutation regression catches weakened guard; no findings }
+  security-researcher: { status: idle, assignment: null, last_report: Approved retained week dropdown474ed61; isolated family-list and current admission regressions passed; no findings }
   reviewer: { status: idle, assignment: null, last_report: Approved retained plan week dropdown spec/plan0949173; independent evidence recorded }
   memory-keeper: { status: idle, assignment: null, last_report: null }
 review_queue:
