@@ -74,7 +74,8 @@ Project available observed seed knowledge with full IDs/titles, a sampled summar
 prefix≤256 serialized JSON-string bytes, and≤8 whole original ingredient lines
 only while the complete per-seed object fits1000bytes; all six seeds and envelope
 fit6144bytes. Measure JSON escaping/UTF-8 and preserve Unicode code points. Test
-six maximal three-byte BMP/supplementary/escaped titles/summaries/lists, full title/
+six maximal three-byte BMP/supplementary/escaped titles/summaries/lists and six
+64-character three-byte query branches, full title/
 ID retention and whole-line sampling. Mark samples incomplete; do not alter stored
 recipes or infer missing ingredients. Planner strict schema requires all seed IDs
 exactly once. Build one quoted OR query from validated1–6word/64char branches;
@@ -101,7 +102,8 @@ ingredient quote/category checks. Existing reason becomes transient≤300char
 rationale. Discovery-only source projection retains full source identity/titles,
 Unicode-safe observed prefix strings with serialized caps4096ingredients,
 12288method,2048context, total source object≤24576. Combine with seed projection
-≤6144 and bounded query/envelope under32768 actual bytes; never append full seed
+≤6144, query≤1536serialized bytes and envelope≤128bytes (sum32384<32768);
+assert actual complete input bytes and never append full seed
 snapshots. Quote verification checks supplied projection and originals. Keep
 original complete ingredientList deterministic and unchanged. Add a six-maximal-
 Unicode-seed plus maximal-source fixture that actually reaches successful curation,
@@ -148,7 +150,11 @@ slice; no real provider calls or existing-database migration.
 
 Write real Chrome assertions before UI changes in discovery-browser.ts, using
 existing owned Google fixture, isolated DB/server/profile and test-only discovery
-network preload; empty paid keys are enforced. Add focused RecipeDiscovery client
+network preload; empty real paid keys are enforced. A successful built-server
+provider fixture may install inert test-only keys inside its preload only after
+intercepting trusted provider/source transports and denying all real egress;
+startServer must still clear real keys, and application code gets no fixture
+configuration/bypass. Add focused RecipeDiscovery client
 component, keep MenuControls removal-dialog/polling state separate. page passes
 explicit Google-only availability. Normal mode no rendered selection controls;
 activation reveals green instructions, then count+Cancel+Find, then native

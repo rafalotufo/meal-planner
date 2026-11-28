@@ -131,8 +131,8 @@ Independent review must approve this explicit amendment before implementation.
    incomplete source evidence; they are not complete recipe instructions or an
    ingredient list. Actual serialized source object is≤24576 bytes. Build input
    from only this source projection, the≤6144-byte seed projection and composed
-   query (≤1024 serialized bytes), with≤128 bytes of envelope overhead. Thus the
-   joint input fits32768 without crowding out either evidence kind; assert actual
+   query (≤1536 serialized bytes), with≤128 bytes of envelope overhead. Thus the
+   joint bound is32384<32768 without crowding out either evidence kind; assert actual
    bytes before effect. No full saved seed snapshots/full ingredientList enter
    this input. Original SourceRecipe and its complete deterministic ingredientList
    stay intact for metadata and accepted Recipe output. Ordinary search source
