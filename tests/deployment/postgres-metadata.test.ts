@@ -85,7 +85,7 @@ test('ingredient identity adds a nullable bounded column and only its reviewed r
  const id='53171c2f-ee6d-4622-83d8-f0c8165367d7',descriptor=compatibility.migrations.find(row=>row.id===id);assert.ok(descriptor);
  assert.deepEqual(descriptor.dependsOn,['80fd3d65-d202-462b-883d-6adc2eb565be']);
  const previous=compatibility.profiles.find(row=>row.applied.length===9),current=compatibility.profiles.find(row=>row.applied.length===10);assert.ok(previous);assert.ok(current);
- assert.deepEqual(current.grants,{...previous.grants,'menu_recipes.ingredient_list':['UPDATE']});
  assert.deepEqual(current.grants.menu_recipes,['SELECT','INSERT','DELETE']);
+ assert.deepEqual(current.grants,{...previous.grants,'menu_recipes.ingredient_list':['UPDATE']});
  assert.ok(current.catalog.some(row=>row.kind==='column'&&row.name==='menu_recipes.ingredient_list'&&row.definition==='jsonb:false:'));
 });
