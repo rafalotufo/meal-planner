@@ -9,8 +9,8 @@ intent/recipe-discovery/intent.md
 ## Loop
 
 - status: in_progress
-- turn: 4
-- phase: security
+- turn: 5
+- phase: review
 - stop_reason: None
 
 ## Agents
@@ -151,17 +151,17 @@ intent/recipe-discovery/intent.md
 - security-researcher-0034 security-researcher -> orchestrator status: Brave core implementation consultation complete
 - security-researcher-0035 security-researcher -> orchestrator review: Brave parallel source security approved locally
 - security-researcher-0036 security-researcher -> orchestrator review: Final Brave timeout/parser source security approved
+- security-researcher-0040 security-researcher -> orchestrator review: Recipe discovery security clear
 - senior-developer-0008 senior-developer -> security-researcher handoff: Inspect stable single-call provider implementation
 - senior-developer-0009 senior-developer -> reviewer handoff: Inspect stable single-call implementation before final evidence handoff
-- senior-developer-0022 senior-developer -> orchestrator handoff: Recipe discovery implemented and locally verified
 
 ## Recent decisions
 
-- mem-0210 ceo: Owner requested merge to main for reviewed ingredients candidate 871f60e. Main 9c16d52 is an ancestor; preserve its unrelated staged removals and unstaged gitignore edits exactly. Authority is local fast-forward plus approval/audit records only. (intent/weekly-plan-ingredients/merge-approval.md)
 - mem-0212 product-manager: Accepted recipe discovery intent bc55011 from owner implementation request: explicit Menu selection, count/actions below instructions, recipe knowledge preserving distinct tastes, existing search results/save, bounded server-authoritative inference/retrieval design; no new hosted/merge/release authority. (org/reviews/intent-recipe-discovery-001.md)
 - mem-0213 architect: Recipe discovery design uses exact protected menu query mode, page-local1–6 authoritative ready seeds, planner1+curators<=11 within12total model calls, one bounded OR Brave query and source-quoted transient rationale; actual SearchNotebook reuse, no schema or hosted effects. Draft spec/plan require independent peer approval before code. (intent/recipe-discovery/spec.md)
 - mem-0214 reviewer: Recipe discovery design cae568f approved after serialized seed/source reservation and Unicode query correction. Planner1 plus curators11 stays within total12; exact menu guard, Google-only admission, transient rationales and shared SearchNotebook retained. Implementation/local fixture QA next; human merge/release unchanged. (org/reviews/design-recipe-discovery-001.md)
 - mem-0215 senior-developer: Recipe discovery implemented with current-family seeds, shared search presentation and bounded planner/source pipeline. Final477Node/7Python and realChrome evidence complete; independent security/code and human merge remain pending. Optional old-browser screenshot-copy wrapper failure is reported separately from browser exit0. (intent/recipe-discovery/verification.md)
+- mem-0216 security-researcher: Discovery security122d586 clear;32 focused tests pass; seed-ID mutation detected/restored. Final code review next; human gates intact. (org/reviews/security-recipe-discovery-001.md)
 
 ## Constraints
 
@@ -172,14 +172,15 @@ intent/recipe-discovery/intent.md
 - intent/recipe-discovery/intent.md (523050bb54a13c095cb12e08b38caba47fc2b99e828cb8ef90adadc28419e07b)
 - intent/recipe-discovery/plan.md (6d5e1589736de5a31c0a5108bc8d1add13c66b6c6c1e117241305828f084a5b4)
 - intent/recipe-discovery/verification.md (fbfa1041d69a2c5d5512c99b842445b40d7497e893f8ebc420f68c06d6976ec7)
+- org/reviews/security-recipe-discovery-001.md (a6b074a460066a04999452f2dc4279643e0779164ab318e7329253919fd0bc89)
 
 ## Next action
 
-senior-developer:implement_and_verify
+security-researcher:security_review
 
 ## Last digest source
 
-- mem-0215 from intent/recipe-discovery/verification.md
+- mem-0216 from org/reviews/security-recipe-discovery-001.md
 
 <!-- machine:end -->
 
