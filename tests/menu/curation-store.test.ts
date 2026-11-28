@@ -20,7 +20,7 @@ test('URL save commits a durable pending link, first-save dedupe and fenced same
     assert.equal((await listMenuRecipes(db, identity, allowed)).entries[0].id, saved.entry.id);
     const duplicate = await saveMenuRecipeUrl(db, identity, allowed, source, Date.now() + 60000);
     assert.equal(duplicate.created, false); assert.equal(duplicate.generation, undefined);
-    assert.deepEqual((await saveMenuRecipe(db, identity, allowed, recipe)).entry, saved.entry);
+    assert.deepEqual((await saveMenuRecipe(db, identity, allowed, { ...recipe, ingredientList: { lines: ['2 cups rice', 'salt to taste'], yield: null } })).entry, saved.entry);
     const job = await claimMenuRecipeCuration(db, saved.entry.id, saved.generation!, allowed);
     assert.ok(job); assert.equal(await claimMenuRecipeCuration(db, saved.entry.id, saved.generation!, allowed), null);
     assert.equal(await completeMenuRecipeCuration(db, job, allowed, recipe), true);

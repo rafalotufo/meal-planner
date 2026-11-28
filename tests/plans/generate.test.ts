@@ -7,7 +7,7 @@ import { readPlans, actOnPlan } from '../../lib/plans/store.ts';
 import { testDatabase } from '../family/database.ts';
 
 const identity = { googleSubject: 'weekly-generator', email: 'weekly.generator@gmail.com', emailVerified: true as const };
-const recipe = (n: number) => ({ category: (n % 8 < 4 ? 'main' : n % 8 < 6 ? 'side' : 'veggie') as 'main' | 'side' | 'veggie', title: `Dinner ${n}`, summary: 'Cook dinner.', sourceUrl: `https://example.test/dinner/${n}`, imageUrl: null, time: null });
+const recipe = (n: number) => ({ ingredientList: { lines: ['2 cups rice', 'salt to taste'], yield: null }, category: (n % 8 < 4 ? 'main' : n % 8 < 6 ? 'side' : 'veggie') as 'main' | 'side' | 'veggie', title: `Dinner ${n}`, summary: 'Cook dinner.', sourceUrl: `https://example.test/dinner/${n}`, imageUrl: null, time: null });
 test('due scheduler skips empty/ineligible families, concurrent retries preserve drafts and finalized recency avoids the prior eight', async () => {
   const fixture = await testDatabase(); const db = await fixture.open(); const allowed = [identity.email];
   try {
@@ -121,6 +121,7 @@ test('confirmation enriches only missing ingredients from stored family menu whi
  try{
   await provisionFamily(db,identity,allowed,false);
   const first=await saveMenuRecipe(db,identity,allowed,recipe(1));
+  await db.execute('UPDATE menu_recipes SET ingredient_list=NULL WHERE id=$1',[first.entry.id]);
   const known={lines:['1 cup beans'],yield:'2 servings'};
   const second=await saveMenuRecipe(db,identity,allowed,{...recipe(2),ingredientList:known});
   await generateDuePlans(db,allowed,'Thursday',now);

@@ -55,6 +55,30 @@ function securityHeaders(headers: Headers) {
   assert.match(headers.get('content-security-policy') ?? '', /frame-ancestors 'none'/);
 }
 
+test('protected snapshot POST rejects unavailable ingredients without inserting or mutating duplicate sources', async () => {
+  const s = await setup();
+  try {
+    const valid = { ...recipe, ingredientList: { lines: ['2 cups chickpeas', '1 lemon'], yield: null } };
+    assert.equal((await post(s.server.origin, s.jar, '/api/menu', valid)).status, 200);
+    const before = await s.db.all('SELECT * FROM menu_recipes ORDER BY id');
+    const { ingredientList: omitted, ...historical } = valid;
+    assert.ok(omitted);
+    for (const sourceUrl of [valid.sourceUrl, 'https://example.test/new-ingredients']) {
+      for (const value of [
+        { ...historical, sourceUrl },
+        ...[null, { lines: [], yield: null }, { lines: [42], yield: null },
+          { lines: ['x'.repeat(501)], yield: null }, { lines: Array(20).fill('x'.repeat(500)), yield: null },
+        ].map(ingredientList => ({ ...valid, title: 'Attempted replacement', sourceUrl, ingredientList })),
+      ]) {
+        const response = await post(s.server.origin, s.jar, '/api/menu', value);
+        securityHeaders(response.headers);
+        await errorResponse(response, 400, 'Invalid request');
+        assert.deepEqual(await s.db.all('SELECT * FROM menu_recipes ORDER BY id'), before);
+      }
+    }
+  } finally { await s.close(); }
+});
+
 test('real protected menu HTTP saves and lists persistent snapshots, deduplicates, and removes idempotently', async () => {
   const s = await setup();
   try {

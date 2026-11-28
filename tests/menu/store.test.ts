@@ -8,7 +8,37 @@ import { restrictedMenuDatabase } from './database.ts';
 
 const identity = { googleSubject: 'menu-store-member', email: 'menu.test.member@gmail.com', emailVerified: true as const };
 const allowed = [identity.email];
-const recipe = { title: 'Lemon chickpeas', sourceUrl: 'https://example.test/recipe#method', imageUrl: 'https://images.example.test/photo.jpg', summary: 'Warm chickpeas and add lemon.', time: { kind: 'total' as const, text: '20 minutes' } };
+const recipe = { ingredientList: { lines: ['2 cups chickpeas', '1 lemon'], yield: null }, title: 'Lemon chickpeas', sourceUrl: 'https://example.test/recipe#method', imageUrl: 'https://images.example.test/photo.jpg', summary: 'Warm chickpeas and add lemon.', time: { kind: 'total' as const, text: '20 minutes' } };
+
+test('new snapshot saves require complete ingredients even for an existing source, without changing stored rows', async () => {
+  const fixture = await restrictedMenuDatabase(); const db = await fixture.open();
+  try {
+    await provisionFamily(db, identity, allowed, false);
+    const saved = await saveMenuRecipe(db, identity, allowed, recipe);
+    assert.deepEqual(saved.entry.recipe.ingredientList, recipe.ingredientList, 'unknown published yield remains valid');
+    const before = await db.all('SELECT * FROM menu_recipes ORDER BY id');
+    const { ingredientList: omitted, ...historical } = recipe;
+    assert.ok(omitted);
+    for (const sourceUrl of [recipe.sourceUrl, 'https://example.test/new-source']) {
+      const unavailable: unknown[] = [
+        { ...historical, sourceUrl },
+        ...[null, { lines: [], yield: null }, { lines: [' '], yield: null },
+          { lines: [42], yield: null }, { lines: ['rice'] }, { lines: ['x'.repeat(501)], yield: null },
+          { lines: Array(101).fill('rice'), yield: null }, { lines: Array(20).fill('x'.repeat(500)), yield: null },
+        ].map(ingredientList => ({ ...recipe, sourceUrl, ingredientList })),
+      ];
+      for (const value of unavailable) {
+        await assert.rejects(saveMenuRecipe(db, identity, allowed, value), { status: 400, message: 'Invalid request' });
+        assert.deepEqual(await db.all('SELECT * FROM menu_recipes ORDER BY id'), before);
+      }
+    }
+    await db.execute('UPDATE menu_recipes SET ingredient_list=NULL WHERE id=$1', [saved.entry.id]);
+    const legacy = (await listMenuRecipes(db, identity, allowed)).entries[0];
+    assert.equal(legacy.recipe.ingredientList, undefined, 'historical rows stay readable');
+    await removeMenuRecipe(db, identity, allowed, legacy.id);
+    assert.equal((await listMenuRecipes(db, identity, allowed)).entries.length, 0);
+  } finally { await db.close(); await fixture.cleanup(); }
+});
 
 test('saved snapshots survive a fresh runtime connection, retain their first values and deduplicate concurrent saves', async () => {
   const fixture = await restrictedMenuDatabase(); const owner = await fixture.open();
