@@ -4,20 +4,20 @@
 
 ## Goal
 
-intent/recipe-discovery/intent.md
+intent/recipe-discovery-diversity/intent.md
 
 ## Loop
 
-- status: solved
-- turn: 6
-- phase: done
-- stop_reason: solved
+- status: in_progress
+- turn: 0
+- phase: intent
+- stop_reason: None
 
 ## Agents
 
 - architect: idle (unassigned)
 - memory-keeper: idle (unassigned)
-- orchestrator: idle (unassigned)
+- orchestrator: busy (recipe-discovery-diversity)
 - product-manager: idle (unassigned)
 - reviewer: idle (unassigned)
 - security-researcher: idle (unassigned)
@@ -126,6 +126,7 @@ intent/recipe-discovery/intent.md
 - orchestrator-0164 orchestrator -> ceo status: Completed exact197 Production release with staging verification
 - orchestrator-0179 orchestrator -> ceo handoff: Corrected hostname release ready after safe rollback and both-origin validation
 - orchestrator-0187 orchestrator -> ceo handoff: Plan recipe thumbnails ready for human merge review
+- orchestrator-0213 orchestrator -> product-manager handoff: Review reported recipe discovery duplication defect
 - product-manager-0002 product-manager -> orchestrator decision: Accepted pnpm migration intent
 - product-manager-0003 product-manager -> orchestrator decision: Accepted authenticated-access intent with Google sign-in
 - product-manager-0004 product-manager -> orchestrator decision: Accepted server-side Gmail allowlist amendment
@@ -168,15 +169,11 @@ intent/recipe-discovery/intent.md
 
 ## Artifacts
 
-- intent/recipe-discovery/intent.md (523050bb54a13c095cb12e08b38caba47fc2b99e828cb8ef90adadc28419e07b)
-- intent/recipe-discovery/plan.md (6d5e1589736de5a31c0a5108bc8d1add13c66b6c6c1e117241305828f084a5b4)
-- intent/recipe-discovery/verification.md (fbfa1041d69a2c5d5512c99b842445b40d7497e893f8ebc420f68c06d6976ec7)
-- org/reviews/security-recipe-discovery-001.md (a6b074a460066a04999452f2dc4279643e0779164ab318e7329253919fd0bc89)
-- org/reviews/code-recipe-discovery-001.md (ca601e9012f9a4fecba5f91356bd513e39a158239f9070a60fc921850d0d1a72)
+(none)
 
 ## Next action
 
-reviewer:review
+(run org_loop.py next)
 
 ## Last digest source
 
