@@ -5,7 +5,9 @@
 - Application source: `ba65da4`; final strict-test assertion ordering: `de8b92b`
 - Design: `d0adba0`, independently approved `2a44845`
 - Narrow permission amendment: architect `40db2a7`, independently approved `315cdcb`
-- Status: local implementation and required validation complete; independent security/code review and human merge/release gates remain
+- Status: local implementation, required validation, and independent security/code review complete; human merge and existing-database/release gates remain
+- Independent security: `org/reviews/security-weekly-plan-ingredients-001.md` (`bf63939`), approved;47 focused tests passed
+- Independent code review: `org/reviews/code-weekly-plan-ingredients-001.md` (`bd4074b`), approved;23 focused tests passed and isolated mutation killed
 
 ## Implemented behavior
 

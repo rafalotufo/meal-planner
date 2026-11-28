@@ -1,11 +1,11 @@
 version: 1
 agents:
-  orchestrator: { status: busy, assignment: weekly-plan-ingredients, last_report: Classified planning approved and merged to local main; no migration/deployment }
+  orchestrator: { status: idle, assignment: null, last_report: Ingredients implementation and independent reviews complete; human merge and existing-data gates pending }
   product-manager: { status: idle, assignment: null, last_report: Accepted481700f; owner selected grouped published quantities }
   architect: { status: idle, assignment: null, last_report: Grant amendment40db2a7 approved315cdcb; new-profile ingredient UPDATE only }
   senior-developer: { status: busy, assignment: weekly-plan-ingredients-implementation, last_report: Implementedba65da4/testde8b92b evidence27c012d;454Node7Python3Chrome pass }
   security-researcher: { status: idle, assignment: null, last_report: Security bf63939 approved;47 independent focused tests pass; no findings }
-  reviewer: { status: busy, assignment: weekly-plan-ingredients-implementation, last_report: "review design-weekly-plan-ingredients-grants-001: approved" }
+  reviewer: { status: idle, assignment: null, last_report: "review code-weekly-plan-ingredients-001: approved" }
   memory-keeper: { status: idle, assignment: null, last_report: null }
 review_queue:
   - { id: spec-home-page-001, artifact: spec.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
@@ -145,4 +145,4 @@ review_queue:
   - { id: code-classified-weekly-planning-001, artifact: classified-weekly-planning-implementation, writer: senior-developer, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
   - { id: design-weekly-plan-ingredients-001, artifact: intent/weekly-plan-ingredients/plan.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
   - { id: design-weekly-plan-ingredients-grants-001, artifact: intent/weekly-plan-ingredients/plan.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
-  - { id: code-weekly-plan-ingredients-001, artifact: weekly-plan-ingredients-implementation, writer: senior-developer, reviewer: reviewer, rounds: 0, verdict: null, status: assigned }
+  - { id: code-weekly-plan-ingredients-001, artifact: weekly-plan-ingredients-implementation, writer: senior-developer, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }

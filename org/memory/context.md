@@ -8,18 +8,18 @@ intent/weekly-plan-ingredients/intent.md
 
 ## Loop
 
-- status: in_progress
-- turn: 5
-- phase: review
-- stop_reason: None
+- status: solved
+- turn: 6
+- phase: done
+- stop_reason: solved
 
 ## Agents
 
 - architect: idle (unassigned)
 - memory-keeper: idle (unassigned)
-- orchestrator: busy (weekly-plan-ingredients)
+- orchestrator: idle (unassigned)
 - product-manager: idle (unassigned)
-- reviewer: busy (weekly-plan-ingredients-implementation)
+- reviewer: idle (unassigned)
 - security-researcher: idle (unassigned)
 - senior-developer: busy (weekly-plan-ingredients-implementation)
 
@@ -125,8 +125,6 @@ intent/weekly-plan-ingredients/intent.md
 - orchestrator-0164 orchestrator -> ceo status: Completed exact197 Production release with staging verification
 - orchestrator-0179 orchestrator -> ceo handoff: Corrected hostname release ready after safe rollback and both-origin validation
 - orchestrator-0187 orchestrator -> ceo handoff: Plan recipe thumbnails ready for human merge review
-- orchestrator-0199 orchestrator -> product-manager answer: Re: Owner scope needed for confirmed plan ingredient list
-- orchestrator-0206 orchestrator -> reviewer handoff: Final code review of verified ingredient capability
 - product-manager-0002 product-manager -> orchestrator decision: Accepted pnpm migration intent
 - product-manager-0003 product-manager -> orchestrator decision: Accepted authenticated-access intent with Google sign-in
 - product-manager-0004 product-manager -> orchestrator decision: Accepted server-side Gmail allowlist amendment
@@ -154,11 +152,11 @@ intent/weekly-plan-ingredients/intent.md
 
 ## Recent decisions
 
-- mem-0203 ceo: Owner selected ingredients grouped by recipe with published quantities for confirmed weekly plans. Run weekly-plan-ingredients through org PM/peer gates and local implementation; human merge/release gates remain. Previous solved classified planning loop archived before intake. (org/messages/orchestrator-0199.md)
 - mem-0204 ceo: Owner additionally requires reprocessing existing saved recipes to persist ingredients. Include an explicit bounded backfill capability in design; existing finalized history must remain stable and existing database execution scope remains separately gated. (org/messages/orchestrator-0200.md)
 - mem-0205 reviewer: Independent review2a44845 approved ingredient design d0adba0 with no blocking findings, including serialized worst-case save14934bytes under16KiB. Implementation dispatched under approved plan; no existing-database effects. (org/reviews/design-weekly-plan-ingredients-001.md)
 - mem-0206 reviewer: Actual5URL curation42501 failures exposed incorrect broad-grant design assumption. Architect40db2a7 and reviewer315cdcb approve only newest ten-identity ingredient_list UPDATE privilege, historical grants unchanged, positive/negative restricted-role tests required. Existing DB execution remains gated. (org/reviews/design-weekly-plan-ingredients-grants-001.md)
 - mem-0208 security-researcher: Independent security bf63939 approved application ba65da4/test de8b92b, evidence27c012d, no blocking findings.47 focused tests pass; historical migration/grant profiles preserved and exactly new ingredient column UPDATE added. Final independent code review dispatched; existing database and release gates unchanged. (org/reviews/security-weekly-plan-ingredients-001.md)
+- mem-0209 reviewer: Ingredients code bd4074b approved;23 focused tests and isolated boundary mutation corroborated. Security bf63939 clear. Full454Node/7Python/3Chrome evidence27c012d. Local workflow complete; human merge and exact-target migration/backfill/release remain pending. (org/reviews/code-weekly-plan-ingredients-001.md)
 
 ## Constraints
 
@@ -171,14 +169,15 @@ intent/weekly-plan-ingredients/intent.md
 - org/reviews/design-weekly-plan-ingredients-001.md (096537358cd61a975266c76a37b29ac3c1b3a5b16da7858d622a86de97c83ab4)
 - intent/weekly-plan-ingredients/verification.md (3002e699a53d70e96471cc9104e53e557b3616076eaaaa3c59b429e737fe4b21)
 - org/reviews/security-weekly-plan-ingredients-001.md (01f0fcf165381f896e6a4cabf265832b95bfe230519f98e89412cc5fe141e935)
+- org/reviews/code-weekly-plan-ingredients-001.md (0586fb210115fa0fd5dc4b08edf85f8bfdda29c72d2abe1752c09c1f55beb727)
 
 ## Next action
 
-security-researcher:security_review
+reviewer:review
 
 ## Last digest source
 
-- mem-0208 from org/reviews/security-weekly-plan-ingredients-001.md
+- mem-0209 from org/reviews/code-weekly-plan-ingredients-001.md
 
 <!-- machine:end -->
 
