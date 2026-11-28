@@ -86,11 +86,22 @@ The maximum returned cards becomes11 for this mode. This redistributes the
 existing model ceiling; it does not add a paid call on top of12 curators.
 Independent review must approve this explicit amendment before implementation.
 
-1. Project each seed into its ID, observed title≤160, summary≤600 and optional
-   sampled ingredient lines: at most8 whole original lines fitting1600 UTF-8
-   bytes total per seed. Do not truncate a line and describe it as complete.
-   These samples are inference context only, not a complete ingredient list or
-   an authoritative dietary claim. Exclude source URLs from planner input.
+1. Use one deterministic bounded seed projection for planner and curators,
+   separate from the original full saved records. Each projected object has
+   `id`, full observed `title`, sampled `summary` and `ingredientLines`, and its
+   actual JSON.stringify UTF-8 size is≤1000 bytes. Start with full validated ID/
+   title and empty summary/list. Add the longest well-formed Unicode-code-point
+   prefix of the observed summary whose JSON-string representation (including
+   quotes/escapes) is≤256 bytes and whose complete seed object still fits1000.
+   Then inspect at most the first8 original ingredient lines in order; append a
+   whole line only when the complete serialized object still fits1000, otherwise
+   skip it. Never split a line, invent replacements or grow past the budget.
+   Six valid≤160-UTF16-unit titles and IDs fit even with three-byte characters;
+   JSON.stringify({seeds: projectedSeeds}) is always≤6144 bytes (assert it).
+   Measure actual serialized bytes, not character counts. Label summary/list as
+   incomplete observed samples in model instructions; absence is not negative
+   evidence or a dietary rule. Original recipe/title/summary/ingredient data and
+   UI display are unchanged. Exclude source URLs from planner seed input.
 2. Planner uses the existing configured/default model, Responses endpoint,
    `store:false`, low reasoning, strict JSON schema, no tools or browsing.
    Output is exactly `{interests:[{seedId,searchTerms}]}` with one unique entry
@@ -105,13 +116,28 @@ Independent review must approve this explicit amendment before implementation.
    assert those final bounds so existing discoveryQuery cannot truncate later
    interests. Model supplies no URL or endpoint and cannot choose a fetch target.
 4. Run the existing Brave/safe-source/curation pipeline once, with the composed
-   query for retrieval and the full bounded seed context for recommendation
+   query for retrieval and the bounded projected seed context for recommendation
    curation. Do not run one search per seed. Reuse safe HTML loader, source
    association, collection expansion, source/model pools and failure semantics;
    expose a narrow internal curation/context option or shared helper instead of
    copying the transport/discovery algorithm. Filter selected source URLs before
    fetching/curating and again before returning; never let excluded hits consume
    a paid curator slot.
+   Reserve separate candidate evidence space instead of appending six full seed
+   snapshots to the ordinary curation input. Discovery-only candidate projection
+   retains full observed sourceUrl/titles. For its ingredient/method/context text,
+   use the longest original Unicode-code-point prefix fitting respectively4096,
+   12288 and2048 bytes as a JSON string (including quotes/escapes). Mark these as
+   incomplete source evidence; they are not complete recipe instructions or an
+   ingredient list. Actual serialized source object is≤24576 bytes. Build input
+   from only this source projection, the≤6144-byte seed projection and composed
+   query (≤1024 serialized bytes), with≤128 bytes of envelope overhead. Thus the
+   joint input fits32768 without crowding out either evidence kind; assert actual
+   bytes before effect. No full saved seed snapshots/full ingredientList enter
+   this input. Original SourceRecipe and its complete deterministic ingredientList
+   stay intact for metadata and accepted Recipe output. Ordinary search source
+   preparation is unchanged. A sample insufficient for a defensible relationship
+   is rejected; no missing evidence is inferred from the cropped text.
 5. Discovery curation retains all ordinary title/ingredient/method quote and
    category checks. Its strict schema additionally includes nullable `seedId`
    and `seedExcerpt`; accepted pages require a valid seedId and a nonempty exact
@@ -123,6 +149,9 @@ Independent review must approve this explicit amendment before implementation.
    all seeds, and write a cautious source-supported connection without social
    endorsement, numeric probability, invented seed facts or dietary promises.
    Candidate quote checks independently validate its observed method/ingredients.
+   Validate seed/candidate excerpts against the exact supplied projections and
+   their corresponding original observed text; an omitted suffix cannot supply
+   model evidence.
    Seed and candidate excerpts anchor the explanation; semantic similarity is
    still a model inference, not a deterministic proof of someone's preference.
 6. Collect only source-verified accepted recommendations. Interleave buckets by
@@ -138,6 +167,8 @@ Hard ceilings across this complete discovery, including failed work:
 | Selected ready recipes | 6 |
 | Planner / source-curation calls | 1 / 11 |
 | Output tokens per model call | 1200 |
+| Joint seed projection, including JSON envelope | 6144 |
+| Discovery candidate source projection, serialized | 24576 |
 | Planner input / instruction+schema UTF-8 bytes | 24576 / 8192 |
 | Curator input / instruction+schema bytes per call | 32768 / 8192 |
 | Aggregate model input+instruction/schema bytes | 491520 |
@@ -297,3 +328,18 @@ operation is required to implement this feature. Collaborative filtering,
 permanent taste profiles, feedback collection, cross-page selection, repeated
 multi-query expansion and guaranteed balanced results are deferred, not hidden V1
 requirements. No unresolved owner product question blocks independent review.
+
+
+## Design review clarification — serialized context reservation
+
+Independent review identified that six individually bounded full seed records can
+consume most of a curator's32768-byte input, leaving legal large source evidence
+systematically uncuratable. The projection/reservation rules above supersede the
+initial title+full-summary+1600-byte-ingredient sampling design. They tighten input
+representation without increasing any planner/curator/token/call ceiling. Boundary
+tests must use all six maximum titles/summaries/ingredient lists, three-byte BMP
+characters, supplementary characters, quotes/backslashes/newlines and maximal
+candidate evidence. Prove all IDs/full titles survive, prefixes remain well
+formed and observed, lines remain whole, each object/global/joint budget holds,
+and an actual quoted discovery candidate remains curatable. Also test insufficient
+cropped evidence rejects, and ordinary search input/output behavior is unchanged.

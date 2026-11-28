@@ -70,8 +70,13 @@ body and selection tests; retain all prior menu tests. Commit a coherent slice.
 ### 2. Bounded semantic planning
 
 Write failing planner tests with injected transport and real shared-pool semantics.
-Project available observed seed knowledge with≤8 whole ingredient lines/1600bytes
-per seed and exact well-formed text. Planner strict schema requires all seed IDs
+Project available observed seed knowledge with full IDs/titles, a sampled summary
+prefix≤256 serialized JSON-string bytes, and≤8 whole original ingredient lines
+only while the complete per-seed object fits1000bytes; all six seeds and envelope
+fit6144bytes. Measure JSON escaping/UTF-8 and preserve Unicode code points. Test
+six maximal three-byte BMP/supplementary/escaped titles/summaries/lists, full title/
+ID retention and whole-line sampling. Mark samples incomplete; do not alter stored
+recipes or infer missing ingredients. Planner strict schema requires all seed IDs
 exactly once. Build one quoted OR query from validated1–6word/64char branches;
 prove six Unicode branches survive existing560char/70word query transformation
 including appended recipe. Reject URLs/operators/missing/duplicate/foreign IDs,
@@ -93,7 +98,16 @@ planner1+curator≤11 and≤11 output records; normal remains≤12curators/cards
 Add nullable seedId/seedExcerpt only to discovery schema, validate accepted seed
 association/exact observed excerpt, preserve original candidate title and method/
 ingredient quote/category checks. Existing reason becomes transient≤300char
-rationale. Keep saved Recipe exact and all evidence/URL sources associated.
+rationale. Discovery-only source projection retains full source identity/titles,
+Unicode-safe observed prefix strings with serialized caps4096ingredients,
+12288method,2048context, total source object≤24576. Combine with seed projection
+≤6144 and bounded query/envelope under32768 actual bytes; never append full seed
+snapshots. Quote verification checks supplied projection and originals. Keep
+original complete ingredientList deterministic and unchanged. Add a six-maximal-
+Unicode-seed plus maximal-source fixture that actually reaches successful curation,
+not only a rejection-on-overflow assertion; preserve all ordinary search tests.
+Insufficient sampled evidence rejects honestly. Keep saved Recipe exact and all
+evidence/URL sources associated.
 
 Write deterministic transport fixtures with two unrelated seeds, two appropriate
 candidates and a mismatch. Prove OR retrieval covers both without forced shared
