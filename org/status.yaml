@@ -2,10 +2,10 @@ version: 1
 agents:
   orchestrator: { status: busy, assignment: recipe-discovery, last_report: Owner-approved local main fast-forward complete; unrelated main edits preserved; no database or release operations }
   product-manager: { status: idle, assignment: null, last_report: Recipe discovery intent bc55011 accepted; distinct tastes and existing search results; architect next }
-  architect: { status: idle, assignment: null, last_report: Recipe discovery draft spec/plan complete; independent peer review next }
+  architect: { status: idle, assignment: null, last_report: Design cae568f approved after serialized input reservations; implementation next }
   senior-developer: { status: idle, assignment: null, last_report: Prior ingredients loop completed; awaiting approved recipe-discovery design }
   security-researcher: { status: idle, assignment: null, last_report: Security bf63939 approved;47 independent focused tests pass; no findings }
-  reviewer: { status: idle, assignment: null, last_report: "review code-weekly-plan-ingredients-001: approved" }
+  reviewer: { status: idle, assignment: null, last_report: "review design-recipe-discovery-001: approved" }
   memory-keeper: { status: idle, assignment: null, last_report: null }
 review_queue:
   - { id: spec-home-page-001, artifact: spec.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
@@ -146,3 +146,4 @@ review_queue:
   - { id: design-weekly-plan-ingredients-001, artifact: intent/weekly-plan-ingredients/plan.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
   - { id: design-weekly-plan-ingredients-grants-001, artifact: intent/weekly-plan-ingredients/plan.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
   - { id: code-weekly-plan-ingredients-001, artifact: weekly-plan-ingredients-implementation, writer: senior-developer, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
+  - { id: design-recipe-discovery-001, artifact: intent/recipe-discovery/plan.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }

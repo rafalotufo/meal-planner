@@ -2,7 +2,8 @@
 
 - Author: architect
 - Date: 2026-11-28
-- Status: Draft for independent design review
+- Status: Approved
+- Independent peer review: `org/reviews/design-recipe-discovery-001.md` (source `cae568f`).
 - Inputs: PM-accepted `intent.md` (`bc55011`, gate `product_manager_review-008`), owner conversation and sibling mock.
 - This is one Menu discovery capability. Its contract, server/provider path and UI are implementation slices, not independently released products.
 

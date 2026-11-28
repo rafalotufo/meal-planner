@@ -2,7 +2,8 @@
 
 - Author: architect
 - Date: 2026-11-28
-- Status: Draft for independent design review
+- Status: Approved
+- Independent peer review: `org/reviews/design-recipe-discovery-001.md` (source `cae568f`).
 - Inputs: accepted sibling intent bc55011; sibling specification V1.
 - Gate: independent peer approval before application implementation.
 

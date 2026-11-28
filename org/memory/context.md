@@ -9,8 +9,8 @@ intent/recipe-discovery/intent.md
 ## Loop
 
 - status: in_progress
-- turn: 2
-- phase: design_review
+- turn: 3
+- phase: implement
 - stop_reason: None
 
 ## Agents
@@ -128,6 +128,7 @@ intent/recipe-discovery/intent.md
 - orchestrator-0187 orchestrator -> ceo handoff: Plan recipe thumbnails ready for human merge review
 - orchestrator-0207 orchestrator -> product-manager handoff: Capture and review recipe discovery intent
 - orchestrator-0208 orchestrator -> architect handoff: Design bounded recipe discovery and implementation plan
+- orchestrator-0209 orchestrator -> reviewer handoff: Independently review recipe discovery design
 - product-manager-0002 product-manager -> orchestrator decision: Accepted pnpm migration intent
 - product-manager-0003 product-manager -> orchestrator decision: Accepted authenticated-access intent with Google sign-in
 - product-manager-0004 product-manager -> orchestrator decision: Accepted server-side Gmail allowlist amendment
@@ -146,6 +147,7 @@ intent/recipe-discovery/intent.md
 - reviewer-0058 reviewer -> orchestrator review: Approve verified login expiration implementation
 - reviewer-0059 reviewer -> orchestrator review: Request one source-parser correction in Brave implementation
 - reviewer-0061 reviewer -> orchestrator review: Final Brave source e14feec approved after both corrections
+- reviewer-0068 reviewer -> orchestrator review: Recipe discovery design approved after byte reservation correction
 - security-researcher-0031 security-researcher -> orchestrator review: Login session expiration local security approval
 - security-researcher-0033 security-researcher -> orchestrator status: Provider error-body cleanup checkpoint resolved
 - security-researcher-0034 security-researcher -> orchestrator status: Brave core implementation consultation complete
@@ -156,11 +158,11 @@ intent/recipe-discovery/intent.md
 
 ## Recent decisions
 
-- mem-0208 security-researcher: Independent security bf63939 approved application ba65da4/test de8b92b, evidence27c012d, no blocking findings.47 focused tests pass; historical migration/grant profiles preserved and exactly new ingredient column UPDATE added. Final independent code review dispatched; existing database and release gates unchanged. (org/reviews/security-weekly-plan-ingredients-001.md)
 - mem-0209 reviewer: Ingredients code bd4074b approved;23 focused tests and isolated boundary mutation corroborated. Security bf63939 clear. Full454Node/7Python/3Chrome evidence27c012d. Local workflow complete; human merge and exact-target migration/backfill/release remain pending. (org/reviews/code-weekly-plan-ingredients-001.md)
 - mem-0210 ceo: Owner requested merge to main for reviewed ingredients candidate 871f60e. Main 9c16d52 is an ancestor; preserve its unrelated staged removals and unstaged gitignore edits exactly. Authority is local fast-forward plus approval/audit records only. (intent/weekly-plan-ingredients/merge-approval.md)
 - mem-0212 product-manager: Accepted recipe discovery intent bc55011 from owner implementation request: explicit Menu selection, count/actions below instructions, recipe knowledge preserving distinct tastes, existing search results/save, bounded server-authoritative inference/retrieval design; no new hosted/merge/release authority. (org/reviews/intent-recipe-discovery-001.md)
 - mem-0213 architect: Recipe discovery design uses exact protected menu query mode, page-local1–6 authoritative ready seeds, planner1+curators<=11 within12total model calls, one bounded OR Brave query and source-quoted transient rationale; actual SearchNotebook reuse, no schema or hosted effects. Draft spec/plan require independent peer approval before code. (intent/recipe-discovery/spec.md)
+- mem-0214 reviewer: Recipe discovery design cae568f approved after serialized seed/source reservation and Unicode query correction. Planner1 plus curators11 stays within total12; exact menu guard, Google-only admission, transient rationales and shared SearchNotebook retained. Implementation/local fixture QA next; human merge/release unchanged. (org/reviews/design-recipe-discovery-001.md)
 
 ## Constraints
 
@@ -169,15 +171,15 @@ intent/recipe-discovery/intent.md
 ## Artifacts
 
 - intent/recipe-discovery/intent.md (523050bb54a13c095cb12e08b38caba47fc2b99e828cb8ef90adadc28419e07b)
-- intent/recipe-discovery/plan.md (70f5362970089989cd9601442392f11e71b101a279c0ba33e4943353100ad529)
+- intent/recipe-discovery/plan.md (6d5e1589736de5a31c0a5108bc8d1add13c66b6c6c1e117241305828f084a5b4)
 
 ## Next action
 
-architect:design_and_plan
+reviewer:review_design
 
 ## Last digest source
 
-- mem-0213 from intent/recipe-discovery/spec.md
+- mem-0214 from org/reviews/design-recipe-discovery-001.md
 
 <!-- machine:end -->
 
