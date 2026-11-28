@@ -9,8 +9,8 @@ intent/recipe-discovery-diversity/intent.md
 ## Loop
 
 - status: in_progress
-- turn: 3
-- phase: implement
+- turn: 4
+- phase: security
 - stop_reason: None
 
 ## Agents
@@ -21,7 +21,7 @@ intent/recipe-discovery-diversity/intent.md
 - product-manager: idle (unassigned)
 - reviewer: idle (unassigned)
 - security-researcher: idle (unassigned)
-- senior-developer: busy (recipe-discovery-implementation)
+- senior-developer: idle (unassigned)
 
 ## Open messages
 
@@ -156,11 +156,11 @@ intent/recipe-discovery-diversity/intent.md
 
 ## Recent decisions
 
-- mem-0217 reviewer: Recipe discovery candidate0aafc26 independently approved after21focused tests, four inspected320/1440images and exclusion mutation4expectedfailures/restored6pass. Security122d586 clear; author477Node/7Python/2Chrome evidence read. Human merge and release remain unapproved. (org/reviews/code-recipe-discovery-001.md)
 - mem-0218 orchestrator: Recipe discovery local implementation and six-turn org loop complete;security122d586/code76df07d approved;477Node7Python2Chrome pass;human merge pending. Application source unchanged after review. (intent/recipe-discovery/completion.md)
 - mem-0219 product-manager: Accepted recipe discovery diversity defect f6bb32f: varied bounded retrieval, one representative per equivalent meal across sources, distinct dishes/tastes preserved, fewer honest results. Customer duplicate-heavy actual-provider fixtures required. Preserve total12model/1Brave20hits/24fetch budgets, UI/auth/privacy and stopped dev server; no livepaid/hosted/merge/release authority. (org/reviews/intent-recipe-discovery-diversity-001.md)
 - mem-0220 architect: Recipe-discovery diversity corrective design uses two broad unquoted directions per seed, observes up to24 safe candidates under unchanged attempt/time limits, then one source-semantic index-partition grouping call and <=10 final curators. Planner1+grouping1+curators10 preserve12 model calls and source2/model12 pools. Existing UI/auth/source quotes and no-paid/hosted/dev-preview boundaries inherited; drafts need independent review. (intent/recipe-discovery-diversity/spec.md)
 - mem-0221 reviewer: Corrective diversity design aa80665 peer-approved: broadunquoted2directionsperseed, observe24safe sources before semanticgroups and10curators under12calls. Leadingminus queryoperatorgap resolved; actual duplicate-heavyprovider RED/GREEN required before claiming variety. No app/merge/release or paidQA authority. (org/reviews/design-recipe-discovery-diversity-001.md)
+- mem-0222 senior-developer: Corrected discovery duplicate starvation: actual RED f29cf6a, source e8c4a20,350Node/7Python/Chrome pass. Private corrected build and matched tests retained for independent review; original next-env dirt preserved, no live paid or hosted effects. (intent/recipe-discovery-diversity/verification.md)
 
 ## Constraints
 
@@ -170,14 +170,15 @@ intent/recipe-discovery-diversity/intent.md
 
 - intent/recipe-discovery-diversity/intent.md (2235dbafefc4542d7bbbb60af873044b6f1052ef1f74ad2597d798f961d15c2d)
 - intent/recipe-discovery-diversity/plan.md (cd1e76a45796724c9671e8b9916cd6badfd75cefe821a5bfdcc10a56b0d33dc1)
+- intent/recipe-discovery-diversity/verification.md (fca452edfd7f6d28d59f7c674841616adc5c7f7080e4b18b2ae99e142af25259)
 
 ## Next action
 
-reviewer:review_design
+senior-developer:implement_and_verify
 
 ## Last digest source
 
-- mem-0221 from org/reviews/design-recipe-discovery-diversity-001.md
+- mem-0222 from intent/recipe-discovery-diversity/verification.md
 
 <!-- machine:end -->
 
