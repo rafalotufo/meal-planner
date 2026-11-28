@@ -1,0 +1,181 @@
+# Recipe discovery / current main — local integration plan
+
+- Author: architect; date: 2026-11-28.
+- Status: Operational plan for independent review before integration.
+- Owner instruction: **“approved. merge to main”**; local integration/merge only.
+- Reviewed feature: `55a8f0021d1d04df03c3d4eb470b7111971e9288` (application
+  `e8c4a20`, final review `b33b166`,350 checks; predecessor completion/verification).
+- Fixed main: `0ac01fa0189139b66db67d482b087bc4c9689cb9`, containing reviewed
+  recipe-search-ingredient-gate application `1d291d7`.
+- Common ancestor: `a39fea1711c6aa4ca12e9a2b87bafdee7a76f509`.
+- Main worktree: `/Users/rafael/projects/meal-planner`.
+
+## Result and unchanged boundaries
+
+Combine both fixed tips on the feature branch first. Preserve discovery variety,
+source verification, selection UI and budgets **and** main's validated ingredient
+save gate: SaveRecipeButton disables unavailable ingredients; saveMenuRecipe
+rejects missing/invalid ingredient lists. No new application behavior is designed.
+Resolve shared verification tests by retaining both sets of assertions, never
+choosing a whole file merely to avoid conflicts. Missing-ingredient fixtures that
+intend a successful save must gain valid published ingredient data; separate
+negative fixtures must prove the existing disable/reject behavior still holds.
+Preserve legacy NULL ingredient reads; the new-save guard does not erase or
+rewrite older readable snapshots. Positive new saves use complete fixture
+ingredient lines associated with their observed recipe, not a bypass.
+
+No hosted operation, existing-database migration, live paid call, dependency,
+configuration change, push, deployment or dev-preview restart. Tests use owned
+random databases and temporary isolated servers/Chrome only. Keep both solved
+six-turn loops' history intact; operational integration adds no loop turns.
+
+## Changed-path manifest
+
+The mechanical merge imports the exact tracked delta of the fixed main tip;
+record that path list in the integration manifest rather than recreating it here.
+Preserve incoming main code/fixture changes, especially its save gate. Additional
+operational reconciliation and necessary compatibility fixes are limited to:
+
+- `intent/recipe-discovery-diversity/main-integration.md`
+- `intent/recipe-discovery-diversity/main-integration-verification.md`
+- `intent/recipe-discovery-diversity/merge-approval.md`
+- `org/merge/recipe-discovery-main-2026-11-28/**`
+- `tests/test_recipe_discovery_main_merge.py`
+- `tests/menu/discovery.test.ts`
+- `tests/menu/discovery-http.test.ts`
+- `tests/menu/discovery-browser.ts`
+- `tests/menu/brave-search-browser.ts`
+- `tests/menu/browser.ts`
+- `tests/verification/integration.test.ts`
+- `gates/ledger.jsonl`
+- `org/memory/events.jsonl`
+- `org/memory/context.md`
+- `org/messages/*.md`
+- `org/status.yaml`
+- `workflow-graph.yaml`
+- Feature-owned canonical artifacts explicitly listed in `reference-remaps.json`.
+
+Only tests/helpers may need compatibility fixes; application behavior is the union
+of the reviewed tips. Explain any additional needed path before editing. Never
+stage main's .gitignore/.worktreeinclude/allowlist dirt or feature next-env.d.ts.
+
+## Preserve before merge
+
+1. Reconfirm both immutable commits, current main expected tip and clean tracked
+   feature changes except its known next-env diff. Compare—not print—private root
+   snapshots at `/private/tmp/recipe-discovery-main-preservation`: main staged
+   patch, unstaged patch and porcelain status must remain byte-identical. Feature
+   next-env diff SHA256 must remain
+   `0f70629890b72a0a82e91972cc032c04b658b26c265373cb711cf576bfbf8fcc`.
+   Never stash/reset/restore/stage/commit unrelated dirt or use checkout -f.
+2. Before integration export immutable audit files directly from both fixed Git
+   trees under `org/merge/recipe-discovery-main-2026-11-28/{main,feature}/`.
+   Include original ledgers, all memory events/context, complete org messages,
+   status, active loop config/state/history/graph, relevant intent/review/merge
+   artifacts and repository guidance. Export every canonical feature-owned file
+   that will have references remapped. No private credentials/config snapshots.
+   `manifest.json` records fixed source SHAs/common ancestor and each original
+   path, side, byte length and SHA256; archive bytes must match `git show` exactly.
+   Retain all older immutable audit archives unchanged. Commit/check archive
+   before `git merge --no-commit <fixed-main>` in this feature worktree.
+
+## Canonical audit reconciliation
+
+Use the established searchable-swap and recipe-url-menu main-integration archives
+as format examples, not permission to rewrite history. A small task-owned
+`org/merge/recipe-discovery-main-2026-11-28/reconcile.py` may make reconciliation
+and read-only validation reproducible. It must use fixed source blobs/manifests,
+fail on unexpected input, and never edit another worktree or private snapshots.
+
+- Canonical ledger starts with **main's entire exact byte stream**, including all
+  original record hashes. Verify both original archived chains separately first.
+  Identify shared records by full origin/content, not reused IDs alone. Append
+  feature-only historical records with fresh `import-recipe-discovery-*` IDs,
+  fresh canonical prev_hash/hash and explicit origin SHA/original ID/hash/archive
+  provenance. Preserve original gate/decision/artifact/approver/evidence/time/
+  expiry/commit semantic fields; old approvals are historical imports, not new
+  owner/merge/release authority. Original chain bytes are never rehashed/replaced.
+  `ledger-imports.json` maps originals and canonical imports, including shared
+  records; provenance disambiguates original evidence references at its source.
+- Canonical memory likewise retains **main's exact byte prefix**. Append only
+  feature-only historical events using fresh mem IDs, original actor/kind/text/
+  source/time/tags and explicit origin provenance. Record `memory-imports.json`;
+  do not rewrite old events or pretend imports are current owner decisions.
+- Main canonical messages stay byte-identical. For differing feature name/ID
+  collisions allocate unused role-local IDs above both tips' maxima, archive
+  originals first, and record `message-map.json`. Adjust alias IDs/reply links
+  consistently. Historical completed imports must not reopen blocking questions;
+  preserve original status in provenance when the imported copy is closed.
+  Identical common messages stay single canonical files. Remap references only
+  in feature-owned live artifacts and alias messages, with explicit before/after
+  hashes in `reference-remaps.json`; never rewrite archived snapshots or main
+  messages/artifacts. Ledger/memory origin references resolve through provenance
+  and these maps rather than altering their preserved original semantic fields.
+- Union review queues without losing unique entries. Equal common entries stay
+  single; any genuinely different colliding review IDs receive documented feature
+  aliases in `review-map.json`, leaving main entries untouched. Current role state
+  can describe integration, with original states preserved in both archives.
+- Keep completed feature config/state/history active exactly as a solved six-turn
+  loop; archive main's solved cycle. Preserve graph feature artifacts and record
+  owner merge approval only after the concrete combined candidate is reviewed.
+  No org_loop init/advance, new turn, fabricated passing evidence or approval.
+  Regenerate only the current memory digest after reconciliation.
+
+## Proof and combined candidate
+
+Write preservation tests in the existing Python workflow test suite. Verify every
+archive hash against its fixed tree, both original hash chains independently,
+main ledger/memory exact prefixes, fresh/import uniqueness and original semantic
+fields/provenance, canonical chain validity, message/review maps and all listed
+feature-owned reference remaps. Assert main messages and old immutable archives
+unchanged; mutation checks must catch prefix changes, missing/duplicate imports,
+wrong origin/aliases and dangling references. Do not merely assert files exist.
+Run org message/memory/loop/workflow checks and ledger verification after imports.
+
+Build from a new owner-only isolated copy of the **resolved combined candidate**
+using the predecessor verification procedure. Record source manifest/hashes and
+match tests to that artifact. Never test an old root .next or regenerate root
+next-env. Node24.15.0/pnpm10.33.0, owner-only runtime/test URLs, empty real paid keys
+and test-only transport interception remain. Add discovery HTTP/store/browser
+regressions proving an available-ingredient result saves, a missing-ingredient
+result stays visible but disabled and server rejects its forged save without a
+write; retain variety/grouping and old auth/synthetic boundary assertions.
+
+Required checks on that combined copy:
+
+- `pnpm run lint`, `pnpm run typecheck`, `pnpm run build`, `pnpm test`.
+- `pnpm run test:menu`, `pnpm run test:family`, `pnpm run test:auth`,
+  `pnpm run test:plans`, `pnpm run test:migrations`.
+- `node --import tsx --test tests/deployment/*.test.ts`.
+- `node --import tsx --test tests/verification/*.test.ts`, including focused
+  discovery/ingredient-gate compatibility and synthetic boundaries.
+- `node --import tsx tests/menu/discovery-browser.ts` and
+  `node --import tsx tests/menu/brave-search-browser.ts`, both320/1440; also run
+  `node --import tsx tests/menu/browser.ts` for shared saved-state behavior. Inspect
+  candidate screenshots and preserve existing missing-ingredient screenshots.
+- `python3 -m unittest discover -s tests` including new preservation tests.
+- `python3 scripts/org_message.py check`, `python3 scripts/org_memory.py check`,
+  `python3 scripts/org_loop.py check`, `python3 scripts/workflow_state.py check`;
+  full canonical and both original archived ledger-chain verification.
+- `git diff --check`, `python3 scripts/scan_secrets.py --staged` and exact private
+  dirty-state/hash comparisons. Record counts/exits/cleanup/source SHA honestly.
+
+Independent security and code integration reviewers inspect the combined source,
+audit imports/prefix proofs and ingredient-gate/discovery compatibility. Resolve
+routine failures within owner scope, rerun affected checks and record the reviewed
+combined candidate SHA. Historical350 checks do not substitute for this evidence.
+
+## Expected-tip main update
+
+Root records the owner's actual instruction, original reviewed feature SHA, fixed
+main SHA and final reviewed combined candidate in merge-approval.md plus a fresh
+owner gate record for local main integration. This is not a release approval.
+After all checks/reviews and rechecking main still equals exactly0ac01fa and both
+worktrees' private dirt hashes match, fast-forward main to the reviewed candidate
+with `git -C /Users/rafael/projects/meal-planner merge --ff-only --no-overwrite-ignore <candidate>`.
+Do not merge unresolved/diverged source directly into the dirty main worktree.
+Recheck main HEAD, exact staged/unstaged/status snapshots and feature next-env diff
+immediately afterward. If expected tip or dirty state drifts, stop that update
+and reassess; never force refs, discard changes or silently adopt another source.
+Record result and preserved state, leave dev preview stopped, and clean only owned
+QA processes/profiles/databases. No production or hosted authority follows.

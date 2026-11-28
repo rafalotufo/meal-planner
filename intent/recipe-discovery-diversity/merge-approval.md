@@ -1,0 +1,36 @@
+# Recipe discovery — owner-approved local main merge
+
+- Owner instruction: “approved. merge to main”.
+- Date: 2026-11-28, America/Toronto.
+- Approved feature tip: `55a8f0021d1d04df03c3d4eb470b7111971e9288`.
+- Application: `e8c4a20`; integration fixtures: `a5ceb44`.
+- Verification: `00525dc`; security: `4bb9e96`; code review: `b33b166`.
+- Existing local main: `0ac01fa0189139b66db67d482b087bc4c9689cb9`.
+- Shared ancestor: `a39fea1711c6aa4ca12e9a2b87bafdee7a76f509`.
+
+The owner authorizes integrating the reviewed recipe discovery feature and its
+variety correction into local main. Main independently includes the approved
+ingredient-save requirement: preserve its disabled save controls and server
+rejection when complete ingredients are unavailable. Resolve routine conflicts,
+reconcile both audit histories with provenance, validate the combined source and
+obtain independent integration review before updating main. This is an operational
+merge following the completed six-turn workflow, not an extension of its budget.
+
+Main has unrelated unstaged `.gitignore` changes and staged removals of
+`.worktreeinclude` and `lib/allowed-google-emails.json`. Preserve their exact
+staged/unstaged/status bytes; do not stash, restore, stage or commit them. Root
+captured owner-only private snapshots under
+`/private/tmp/recipe-discovery-main-preservation` without printing configuration
+contents. Feature's generated `next-env.d.ts` modification is also pre-existing
+and remains unstaged, SHA256
+`0f70629890b72a0a82e91972cc032c04b658b26c265373cb711cf576bfbf8fcc`.
+
+Merge main into the feature worktree first. After combined validation and review,
+fast-forward the main worktree only if its tip still matches the recorded source
+and its unrelated edits remain intact. Record the resulting commit and verify
+preservation. Any new main drift needs incorporation and relevant verification.
+
+This authority covers local integration, conflict corrections, validation and
+approval/audit records. It grants no remote push, deployment, hosted operation,
+existing-database migration/grant/backfill, paid live QA or development-server
+restart. Do not include private configuration in committed preservation archives.
