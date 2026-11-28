@@ -9,8 +9,8 @@ intent/recipe-search-ingredient-gate/intent.md
 ## Loop
 
 - status: in_progress
-- turn: 3
-- phase: implement
+- turn: 4
+- phase: security
 - stop_reason: None
 
 ## Agents
@@ -20,8 +20,8 @@ intent/recipe-search-ingredient-gate/intent.md
 - orchestrator: busy (recipe-search-ingredient-gate)
 - product-manager: idle (unassigned)
 - reviewer: idle (unassigned)
-- security-researcher: idle (unassigned)
-- senior-developer: busy (recipe-search-ingredient-gate-implementation)
+- security-researcher: busy (recipe-search-ingredient-gate-implementation)
+- senior-developer: idle (unassigned)
 
 ## Open messages
 
@@ -128,6 +128,7 @@ intent/recipe-search-ingredient-gate/intent.md
 - orchestrator-0187 orchestrator -> ceo handoff: Plan recipe thumbnails ready for human merge review
 - orchestrator-0207 orchestrator -> architect handoff: Design recipe search ingredient save gate
 - orchestrator-0208 orchestrator -> senior-developer handoff: Approved ingredient save gate implementation
+- orchestrator-0209 orchestrator -> security-researcher handoff: Verified ingredient gate security review
 - product-manager-0002 product-manager -> orchestrator decision: Accepted pnpm migration intent
 - product-manager-0003 product-manager -> orchestrator decision: Accepted authenticated-access intent with Google sign-in
 - product-manager-0004 product-manager -> orchestrator decision: Accepted server-side Gmail allowlist amendment
@@ -172,10 +173,11 @@ intent/recipe-search-ingredient-gate/intent.md
 - intent/recipe-search-ingredient-gate/intent.md (6a96e21eefc21a20fc36415722afcd31268ed277c99e4435e076f38424d8ca86)
 - intent/recipe-search-ingredient-gate/plan.md (9baad6f7e95a853bdf808d2875cfb38dcf03b5d343bd9f04de71540f2cee4fe2)
 - org/reviews/design-recipe-search-ingredient-gate-001.md (242052a7f97ffb70f5365504a2e289e57aa1b211edd9fdc39464ff1dc68e9cd2)
+- intent/recipe-search-ingredient-gate/verification.md (66d1f8b87051e96f7fefe2ed3ce856bce4c068b7e6f1b623ecf80b103bd18c8f)
 
 ## Next action
 
-reviewer:review_design
+senior-developer:implement_and_verify
 
 ## Last digest source
 
