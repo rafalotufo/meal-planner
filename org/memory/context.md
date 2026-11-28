@@ -9,8 +9,8 @@ intent/recipe-search-ingredient-gate/intent.md
 ## Loop
 
 - status: in_progress
-- turn: 2
-- phase: design_review
+- turn: 3
+- phase: implement
 - stop_reason: None
 
 ## Agents
@@ -19,9 +19,9 @@ intent/recipe-search-ingredient-gate/intent.md
 - memory-keeper: idle (unassigned)
 - orchestrator: busy (recipe-search-ingredient-gate)
 - product-manager: idle (unassigned)
-- reviewer: busy (intent/recipe-search-ingredient-gate/plan.md)
+- reviewer: idle (unassigned)
 - security-researcher: idle (unassigned)
-- senior-developer: idle (unassigned)
+- senior-developer: busy (recipe-search-ingredient-gate-implementation)
 
 ## Open messages
 
@@ -145,6 +145,7 @@ intent/recipe-search-ingredient-gate/intent.md
 - reviewer-0058 reviewer -> orchestrator review: Approve verified login expiration implementation
 - reviewer-0059 reviewer -> orchestrator review: Request one source-parser correction in Brave implementation
 - reviewer-0061 reviewer -> orchestrator review: Final Brave source e14feec approved after both corrections
+- reviewer-0068 reviewer -> orchestrator review: Approve ingredient gate spec and plan
 - security-researcher-0031 security-researcher -> orchestrator review: Login session expiration local security approval
 - security-researcher-0033 security-researcher -> orchestrator status: Provider error-body cleanup checkpoint resolved
 - security-researcher-0034 security-researcher -> orchestrator status: Brave core implementation consultation complete
@@ -169,10 +170,11 @@ intent/recipe-search-ingredient-gate/intent.md
 
 - intent/recipe-search-ingredient-gate/intent.md (6a96e21eefc21a20fc36415722afcd31268ed277c99e4435e076f38424d8ca86)
 - intent/recipe-search-ingredient-gate/plan.md (9baad6f7e95a853bdf808d2875cfb38dcf03b5d343bd9f04de71540f2cee4fe2)
+- org/reviews/design-recipe-search-ingredient-gate-001.md (242052a7f97ffb70f5365504a2e289e57aa1b211edd9fdc39464ff1dc68e9cd2)
 
 ## Next action
 
-architect:design_and_plan
+reviewer:review_design
 
 ## Last digest source
 
