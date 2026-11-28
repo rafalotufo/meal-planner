@@ -2,7 +2,7 @@ version: 1
 agents:
   orchestrator: { status: busy, assignment: recipe-search-ingredient-gate, last_report: Owner-approved local main fast-forward complete; unrelated main edits preserved; no database or release operations }
   product-manager: { status: idle, assignment: null, last_report: Accepted fa07fb2; narrow search snapshot ingredient gate }
-  architect: { status: busy, assignment: intent/recipe-search-ingredient-gate/plan.md, last_report: Design and plan f767a11 ready for peer review }
+  architect: { status: idle, assignment: null, last_report: Spec/plan f767a11 independently approved76028b7 }
   senior-developer: { status: busy, assignment: recipe-search-ingredient-gate-implementation, last_report: Prior completed weekly ingredients loop archived for new requested work }
   security-researcher: { status: idle, assignment: null, last_report: Security bf63939 approved;47 independent focused tests pass; no findings }
   reviewer: { status: idle, assignment: null, last_report: "review design-recipe-search-ingredient-gate-001: approved" }

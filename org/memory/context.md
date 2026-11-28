@@ -15,7 +15,7 @@ intent/recipe-search-ingredient-gate/intent.md
 
 ## Agents
 
-- architect: busy (intent/recipe-search-ingredient-gate/plan.md)
+- architect: idle (unassigned)
 - memory-keeper: idle (unassigned)
 - orchestrator: busy (recipe-search-ingredient-gate)
 - product-manager: idle (unassigned)
@@ -127,6 +127,7 @@ intent/recipe-search-ingredient-gate/intent.md
 - orchestrator-0179 orchestrator -> ceo handoff: Corrected hostname release ready after safe rollback and both-origin validation
 - orchestrator-0187 orchestrator -> ceo handoff: Plan recipe thumbnails ready for human merge review
 - orchestrator-0207 orchestrator -> architect handoff: Design recipe search ingredient save gate
+- orchestrator-0208 orchestrator -> senior-developer handoff: Approved ingredient save gate implementation
 - product-manager-0002 product-manager -> orchestrator decision: Accepted pnpm migration intent
 - product-manager-0003 product-manager -> orchestrator decision: Accepted authenticated-access intent with Google sign-in
 - product-manager-0004 product-manager -> orchestrator decision: Accepted server-side Gmail allowlist amendment
