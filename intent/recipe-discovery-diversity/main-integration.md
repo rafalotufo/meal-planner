@@ -34,7 +34,7 @@ configuration change, push, deployment or dev-preview restart. Tests use owned
 random databases and temporary isolated servers/Chrome only. Keep all solved
 six-turn loops' history intact; operational integration adds no loop turns.
 
-## Changed-path manifest
+## Files that change
 
 The mechanical merge imports the exact tracked delta of the fixed main tip;
 record that path list in the integration manifest rather than recreating it here.
