@@ -71,3 +71,17 @@ Validation: independent source/document review and executable serialization prob
 `git diff --check`, org loop/message checks and staged secret scan pass. No
 application implementation existed, so no application test, browser, mutation,
 provider-success or deployment claim is made at this design gate.
+
+## Narrow stored-ID clarification — approved
+
+Independent amendment review approves architect `e6a7f97`. The original design
+used uuid[] despite `menu_recipes.id` being text in both reviewed migration
+`drizzle/postgresql/0001_saved_recipe_menu.sql:2` and catalog
+`drizzle/postgresql/catalog.json:269`. Bound text[] matches that existing column
+and resolves the reported42883 comparison failure. Strict1–6 unique UUID input,
+family scope, ready-only selection, LIMIT6, ordering and no writes stay unchanged.
+This is a design correction, with no schema/grant or authority expansion. The
+earlier review missed the column-type mismatch. No application changes or fresh
+application-test result are claimed in this acknowledgment; the developer owns
+turn4 validation. Existing peer gates remain valid; plan-sync requires no new
+source-specific ledger entry for this narrow correction.
