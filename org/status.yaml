@@ -4,7 +4,7 @@ agents:
   product-manager: { status: idle, assignment: null, last_report: Accepted variety correction f6bb32f; duplicate-heavy customer examples required; architect next }
   architect: { status: idle, assignment: null, last_report: Variety corrective design aa80665 approved after unquoted punctuation clarification; implementation next }
   senior-developer: { status: idle, assignment: null, last_report: e8c4a20 verified; security next }
-  security-researcher: { status: idle, assignment: null, last_report: Approved122d586;32 independent tests and detected/restored seed mutation; no blocking findings }
+  security-researcher: { status: idle, assignment: null, last_report: "Variety approved4bb9e96;40 independent tests, mutation detected/restored; no blocking findings" }
   reviewer: { status: idle, assignment: null, last_report: "review design-recipe-discovery-diversity-001: approved" }
   memory-keeper: { status: idle, assignment: null, last_report: null }
 review_queue:

@@ -9,8 +9,8 @@ intent/recipe-discovery-diversity/intent.md
 ## Loop
 
 - status: in_progress
-- turn: 4
-- phase: security
+- turn: 5
+- phase: review
 - stop_reason: None
 
 ## Agents
@@ -156,11 +156,11 @@ intent/recipe-discovery-diversity/intent.md
 
 ## Recent decisions
 
-- mem-0218 orchestrator: Recipe discovery local implementation and six-turn org loop complete;security122d586/code76df07d approved;477Node7Python2Chrome pass;human merge pending. Application source unchanged after review. (intent/recipe-discovery/completion.md)
 - mem-0219 product-manager: Accepted recipe discovery diversity defect f6bb32f: varied bounded retrieval, one representative per equivalent meal across sources, distinct dishes/tastes preserved, fewer honest results. Customer duplicate-heavy actual-provider fixtures required. Preserve total12model/1Brave20hits/24fetch budgets, UI/auth/privacy and stopped dev server; no livepaid/hosted/merge/release authority. (org/reviews/intent-recipe-discovery-diversity-001.md)
 - mem-0220 architect: Recipe-discovery diversity corrective design uses two broad unquoted directions per seed, observes up to24 safe candidates under unchanged attempt/time limits, then one source-semantic index-partition grouping call and <=10 final curators. Planner1+grouping1+curators10 preserve12 model calls and source2/model12 pools. Existing UI/auth/source quotes and no-paid/hosted/dev-preview boundaries inherited; drafts need independent review. (intent/recipe-discovery-diversity/spec.md)
 - mem-0221 reviewer: Corrective diversity design aa80665 peer-approved: broadunquoted2directionsperseed, observe24safe sources before semanticgroups and10curators under12calls. Leadingminus queryoperatorgap resolved; actual duplicate-heavyprovider RED/GREEN required before claiming variety. No app/merge/release or paidQA authority. (org/reviews/design-recipe-discovery-diversity-001.md)
 - mem-0222 senior-developer: Corrected discovery duplicate starvation: actual RED f29cf6a, source e8c4a20,350Node/7Python/Chrome pass. Private corrected build and matched tests retained for independent review; original next-env dirt preserved, no live paid or hosted effects. (intent/recipe-discovery-diversity/verification.md)
+- mem-0223 security-researcher: Variety security4bb9e96 clear;40 tests, detected/restored partition mutation. Corrected private artifact verified; final code review next. (org/reviews/security-recipe-discovery-diversity-001.md)
 
 ## Constraints
 
@@ -171,14 +171,15 @@ intent/recipe-discovery-diversity/intent.md
 - intent/recipe-discovery-diversity/intent.md (2235dbafefc4542d7bbbb60af873044b6f1052ef1f74ad2597d798f961d15c2d)
 - intent/recipe-discovery-diversity/plan.md (cd1e76a45796724c9671e8b9916cd6badfd75cefe821a5bfdcc10a56b0d33dc1)
 - intent/recipe-discovery-diversity/verification.md (fca452edfd7f6d28d59f7c674841616adc5c7f7080e4b18b2ae99e142af25259)
+- org/reviews/security-recipe-discovery-diversity-001.md (269df2f4efee11952b7364f0d0d7dd33932e4ed45d58498fb2324d2c64263232)
 
 ## Next action
 
-senior-developer:implement_and_verify
+security-researcher:security_review
 
 ## Last digest source
 
-- mem-0222 from intent/recipe-discovery-diversity/verification.md
+- mem-0223 from org/reviews/security-recipe-discovery-diversity-001.md
 
 <!-- machine:end -->
 
