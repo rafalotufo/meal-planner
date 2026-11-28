@@ -3,7 +3,7 @@ agents:
   orchestrator: { status: busy, assignment: recipe-discovery-main-integration, last_report: "Discovery variety correction reviewed; 350 Node, 7 Python and Chrome pass; human merge pending" }
   product-manager: { status: idle, assignment: null, last_report: Accepted variety correction f6bb32f; duplicate-heavy customer examples required; architect next }
   architect: { status: busy, assignment: intent/recipe-discovery-diversity/main-integration.md, last_report: Variety corrective design aa80665 approved after unquoted punctuation clarification; implementation next }
-  senior-developer: { status: busy, assignment: recipe-discovery-diversity-implementation, last_report: e8c4a20 verified; security next }
+  senior-developer: { status: busy, assignment: recipe-discovery-main-integration, last_report: "Preflight private state preserved; main drift9d20309 awaiting fixed-tip amendment" }
   security-researcher: { status: idle, assignment: null, last_report: "Variety approved4bb9e96;40 independent tests, mutation detected/restored; no blocking findings" }
   reviewer: { status: idle, assignment: null, last_report: "review design-recipe-discovery-main-integration-001: approved" }
   memory-keeper: { status: idle, assignment: null, last_report: null }
