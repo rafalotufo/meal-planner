@@ -24,7 +24,7 @@ nodes:
     stage: build
     artifact: recipe-search-ingredient-gate-implementation
     gate: code_owner_approve
-    status: in_progress
+    status: in_review
     done_status: merged
   staging_acceptance:
     stage: deploy
