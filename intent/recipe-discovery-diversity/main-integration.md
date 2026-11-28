@@ -79,8 +79,15 @@ stage main's .gitignore/.worktreeinclude/allowlist dirt or feature next-env.d.ts
    that will have references remapped. No private credentials/config snapshots.
    `manifest.json` records fixed source SHAs/common ancestor and each original
    path, side, byte length and SHA256; archive bytes must match `git show` exactly.
-   Retain all older immutable audit archives unchanged. Commit/check archive
-   before `git merge --no-commit <fixed-main>` in this feature worktree.
+   Also capture a third exact **operational feature HEAD** after the independent
+   plan review and authorized handoff/approval records are committed, but before
+   creating this archive commit. Export its audit/operational artifacts under
+   `operational-feature/` and record its SHA/hashes in the manifest. This snapshot
+   includes post-55a8f00 plan, owner instruction, review/gate, status and messages;
+   55a8f00 remains the owner's original reviewed application/provenance tip.
+   Capture once before archive creation to avoid self-recursive snapshots; leave
+   every immutable source export unchanged. Retain all older archives unchanged.
+   Commit/check archive before `git merge --no-commit <fixed-main>` here.
 
 ## Canonical audit reconciliation
 
@@ -89,6 +96,14 @@ as format examples, not permission to rewrite history. A small task-owned
 `org/merge/recipe-discovery-main-2026-11-28/reconcile.py` may make reconciliation
 and read-only validation reproducible. It must use fixed source blobs/manifests,
 fail on unexpected input, and never edit another worktree or private snapshots.
+Reconcile feature ledger/memory/messages/review queue through the captured
+operational HEAD, not merely55a8f00: new operational plan reviews/approvals must
+survive. Use both fixed-tip archives as historical evidence and the operational
+snapshot for the complete feature import stream. Preserve any authorized records
+created after capture separately; never replace a current audit file wholesale
+with an older snapshot. Before allocating aliases, inventory/reserve **all current
+working-tree and committed message IDs**, including post-capture handoffs, plus
+both fixed/operational source inventories; fail rather than overwrite any record.
 
 - Canonical ledger starts with **main's entire exact byte stream**, including all
   original record hashes. Verify both original archived chains separately first.
@@ -105,7 +120,7 @@ fail on unexpected input, and never edit another worktree or private snapshots.
   source/time/tags and explicit origin provenance. Record `memory-imports.json`;
   do not rewrite old events or pretend imports are current owner decisions.
 - Main canonical messages stay byte-identical. For differing feature name/ID
-  collisions allocate unused role-local IDs above both tips' maxima, archive
+  collisions allocate unused role-local IDs above all captured/current maxima, archive
   originals first, and record `message-map.json`. Adjust alias IDs/reply links
   consistently. Historical completed imports must not reopen blocking questions;
   preserve original status in provenance when the imported copy is closed.
@@ -114,7 +129,7 @@ fail on unexpected input, and never edit another worktree or private snapshots.
   hashes in `reference-remaps.json`; never rewrite archived snapshots or main
   messages/artifacts. Ledger/memory origin references resolve through provenance
   and these maps rather than altering their preserved original semantic fields.
-- Union review queues without losing unique entries. Equal common entries stay
+- Union main and captured operational review queues without losing unique entries. Equal common entries stay
   single; any genuinely different colliding review IDs receive documented feature
   aliases in `review-map.json`, leaving main entries untouched. Current role state
   can describe integration, with original states preserved in both archives.
@@ -128,11 +143,13 @@ fail on unexpected input, and never edit another worktree or private snapshots.
 
 Write preservation tests in the existing Python workflow test suite. Verify every
 archive hash against its fixed tree, both original hash chains independently,
-main ledger/memory exact prefixes, fresh/import uniqueness and original semantic
+main ledger/memory exact prefixes, post-55 operational review/approval/message
+retention, fresh/import uniqueness and original semantic
 fields/provenance, canonical chain validity, message/review maps and all listed
 feature-owned reference remaps. Assert main messages and old immutable archives
 unchanged; mutation checks must catch prefix changes, missing/duplicate imports,
-wrong origin/aliases and dangling references. Do not merely assert files exist.
+wrong origin/aliases, overwrites of newly reserved operational IDs and dangling
+references. Do not merely assert files exist.
 Run org message/memory/loop/workflow checks and ledger verification after imports.
 
 Build from a new owner-only isolated copy of the **resolved combined candidate**
