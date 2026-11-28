@@ -7,31 +7,31 @@ nodes:
     artifact: intent/weekly-plan-ingredients/intent.md
     gate: product_manager_review
     status: accepted
-    done_status: draft
+    done_status: accepted
   spec:
     stage: design
     artifact: intent/weekly-plan-ingredients/spec.md
     gate: peer_review
     status: not_started
-    done_status: not_started
+    done_status: approved
   plan:
     stage: build
     artifact: intent/weekly-plan-ingredients/plan.md
     gate: peer_review
     status: not_started
-    done_status: not_started
+    done_status: approved
   implementation:
     stage: build
     artifact: weekly-plan-ingredients-implementation
     gate: code_owner_approve
     status: not_started
-    done_status: not_started
+    done_status: merged
   staging_acceptance:
     stage: deploy
     artifact: intent/weekly-plan-ingredients/staging-validation.md
     gate: staging_acceptance
     status: not_started
-    done_status: draft
+    done_status: accepted
   release:
     stage: deploy
     artifact: intent/weekly-plan-ingredients/release.md

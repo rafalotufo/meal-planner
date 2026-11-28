@@ -126,6 +126,7 @@ intent/weekly-plan-ingredients/intent.md
 - orchestrator-0179 orchestrator -> ceo handoff: Corrected hostname release ready after safe rollback and both-origin validation
 - orchestrator-0187 orchestrator -> ceo handoff: Plan recipe thumbnails ready for human merge review
 - orchestrator-0199 orchestrator -> product-manager answer: Re: Owner scope needed for confirmed plan ingredient list
+- orchestrator-0200 orchestrator -> architect handoff: Design confirmed ingredients with existing-menu backfill
 - product-manager-0002 product-manager -> orchestrator decision: Accepted pnpm migration intent
 - product-manager-0003 product-manager -> orchestrator decision: Accepted authenticated-access intent with Google sign-in
 - product-manager-0004 product-manager -> orchestrator decision: Accepted server-side Gmail allowlist amendment
@@ -153,11 +154,11 @@ intent/weekly-plan-ingredients/intent.md
 
 ## Recent decisions
 
-- mem-0196 ceo: Owner Approved reviewed classificationb49dcc4/application4a05fbf for local main merge. Maina0deeb6 clean ancestor; use fast-forward only plus approval/audit metadata. No push/development or hosted migration/grants/deployment/release authority. (intent/recipe-classification/merge-approval.md)
 - mem-0198 orchestrator: Begin classified weekly planning org workflow from owner request; preserve completed recipe classification loop in org/loop/archive/recipe-classification-before-classified-weekly-planning. Target 4 main,2 side,2 veggie recipes and separate display; gates remain PM/peer plus human merge/release. (org/loop/archive/recipe-classification-before-classified-weekly-planning/state.yaml)
 - mem-0200 orchestrator: Classified planning completed in6org turns: sourcefc9b12c/39fdc4a/72f726b, evidence7d66352, securityce3fc5d and code6ba4f84 approved. All required suites and3realChrome flows passed. New plans4main2side2veggie with honest shortages, snapshot groups and category-safe swaps. Human merge pending; no development/hosted migration or release. (org/reviews/code-classified-weekly-planning-001.md)
 - mem-0201 ceo: Owner Approved classified planning6f51d64 for clean local main fast-forward plus approval/audit metadata. Main91c419e is an ancestor and both worktrees clean. No push, development/hosted migration/grant or deployment/release authority. (intent/classified-weekly-planning/merge-approval.md)
 - mem-0203 ceo: Owner selected ingredients grouped by recipe with published quantities for confirmed weekly plans. Run weekly-plan-ingredients through org PM/peer gates and local implementation; human merge/release gates remain. Previous solved classified planning loop archived before intake. (org/messages/orchestrator-0199.md)
+- mem-0204 ceo: Owner additionally requires reprocessing existing saved recipes to persist ingredients. Include an explicit bounded backfill capability in design; existing finalized history must remain stable and existing database execution scope remains separately gated. (org/messages/orchestrator-0200.md)
 
 ## Constraints
 
@@ -173,7 +174,7 @@ product-manager:accept_intent
 
 ## Last digest source
 
-- mem-0203 from org/messages/orchestrator-0199.md
+- mem-0204 from org/messages/orchestrator-0200.md
 
 <!-- machine:end -->
 
