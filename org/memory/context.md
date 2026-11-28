@@ -9,8 +9,8 @@ intent/weekly-plan-ingredients/intent.md
 ## Loop
 
 - status: in_progress
-- turn: 2
-- phase: design_review
+- turn: 3
+- phase: implement
 - stop_reason: None
 
 ## Agents
@@ -19,9 +19,9 @@ intent/weekly-plan-ingredients/intent.md
 - memory-keeper: idle (unassigned)
 - orchestrator: busy (weekly-plan-ingredients)
 - product-manager: idle (unassigned)
-- reviewer: busy (intent/weekly-plan-ingredients/plan.md)
+- reviewer: idle (unassigned)
 - security-researcher: idle (unassigned)
-- senior-developer: idle (unassigned)
+- senior-developer: busy (weekly-plan-ingredients-implementation)
 
 ## Open messages
 
@@ -169,10 +169,11 @@ intent/weekly-plan-ingredients/intent.md
 
 - intent/weekly-plan-ingredients/intent.md (d47e1dc6cb454d1cc09c8b61703a48f9d0360af5c7b3e060f2d7962b46bbaab5)
 - intent/weekly-plan-ingredients/plan.md (6249d67f957c6a650668b702bc04f430ebda8ee3ae72b3f5615df14ff7ba5a67)
+- org/reviews/design-weekly-plan-ingredients-001.md (096537358cd61a975266c76a37b29ac3c1b3a5b16da7858d622a86de97c83ab4)
 
 ## Next action
 
-architect:design_and_plan
+reviewer:review_design
 
 ## Last digest source
 

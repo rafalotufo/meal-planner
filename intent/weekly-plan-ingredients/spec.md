@@ -2,7 +2,7 @@
 
 - Author: architect
 - Date: 2026-11-27
-- Status: Draft for independent design review
+- Status: Approved by independent review `org/reviews/design-weekly-plan-ingredients-001.md` (source `d0adba0`, review `2a44845`)
 - Inputs: accepted sibling intent, owner grouped-list choice, owner existing-database reprocessing requirement (PM amendment `bd7ba94`)
 - Scope: one ingredients capability across ingestion, saved storage, explicit backfill and confirmed-plan display. Human merge/release gates remain separate.
 

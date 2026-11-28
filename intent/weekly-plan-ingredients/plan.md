@@ -2,7 +2,7 @@
 
 - Author: architect
 - Date: 2026-11-27
-- Status: Draft for independent spec/plan approval
+- Status: Approved by independent review `org/reviews/design-weekly-plan-ingredients-001.md` (source `d0adba0`, review `2a44845`)
 - Inputs: accepted sibling intent (`481700f`, backfill amendment `bd7ba94`) and sibling specification V1
 - Gate: independent approval before application/migration implementation
 
