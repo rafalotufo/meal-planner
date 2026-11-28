@@ -7,7 +7,7 @@
 - Inputs: accepted sibling intent and sibling specification
 - Authority: local implementation after independent spec/plan approval only
 
-## Changed-file manifest
+## Files that change
 
 Application:
 - `lib/plans/types.ts`

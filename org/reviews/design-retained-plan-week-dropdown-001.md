@@ -53,3 +53,7 @@ This is design review only; no implementation or runtime success is claimed.
 Mutation testing belongs to the later implementation review. Validation:
 source/artifact inspection and `git diff --check`; secret scan accompanies the
 review commit.
+
+Resolved editorial readiness correction: renamed the plan manifest heading to
+`## Files that change`, as required by `scripts/check_plan_sync.py:146`. Scope
+and design are unchanged.
