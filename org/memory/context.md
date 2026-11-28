@@ -8,10 +8,10 @@ intent/recipe-discovery/intent.md
 
 ## Loop
 
-- status: in_progress
-- turn: 5
-- phase: review
-- stop_reason: None
+- status: solved
+- turn: 6
+- phase: done
+- stop_reason: solved
 
 ## Agents
 
@@ -21,7 +21,7 @@ intent/recipe-discovery/intent.md
 - product-manager: idle (unassigned)
 - reviewer: idle (unassigned)
 - security-researcher: idle (unassigned)
-- senior-developer: idle (unassigned)
+- senior-developer: busy (recipe-discovery-implementation)
 
 ## Open messages
 
@@ -151,17 +151,16 @@ intent/recipe-discovery/intent.md
 - security-researcher-0034 security-researcher -> orchestrator status: Brave core implementation consultation complete
 - security-researcher-0035 security-researcher -> orchestrator review: Brave parallel source security approved locally
 - security-researcher-0036 security-researcher -> orchestrator review: Final Brave timeout/parser source security approved
-- security-researcher-0040 security-researcher -> orchestrator review: Recipe discovery security clear
 - senior-developer-0008 senior-developer -> security-researcher handoff: Inspect stable single-call provider implementation
 - senior-developer-0009 senior-developer -> reviewer handoff: Inspect stable single-call implementation before final evidence handoff
 
 ## Recent decisions
 
-- mem-0212 product-manager: Accepted recipe discovery intent bc55011 from owner implementation request: explicit Menu selection, count/actions below instructions, recipe knowledge preserving distinct tastes, existing search results/save, bounded server-authoritative inference/retrieval design; no new hosted/merge/release authority. (org/reviews/intent-recipe-discovery-001.md)
 - mem-0213 architect: Recipe discovery design uses exact protected menu query mode, page-local1–6 authoritative ready seeds, planner1+curators<=11 within12total model calls, one bounded OR Brave query and source-quoted transient rationale; actual SearchNotebook reuse, no schema or hosted effects. Draft spec/plan require independent peer approval before code. (intent/recipe-discovery/spec.md)
 - mem-0214 reviewer: Recipe discovery design cae568f approved after serialized seed/source reservation and Unicode query correction. Planner1 plus curators11 stays within total12; exact menu guard, Google-only admission, transient rationales and shared SearchNotebook retained. Implementation/local fixture QA next; human merge/release unchanged. (org/reviews/design-recipe-discovery-001.md)
 - mem-0215 senior-developer: Recipe discovery implemented with current-family seeds, shared search presentation and bounded planner/source pipeline. Final477Node/7Python and realChrome evidence complete; independent security/code and human merge remain pending. Optional old-browser screenshot-copy wrapper failure is reported separately from browser exit0. (intent/recipe-discovery/verification.md)
 - mem-0216 security-researcher: Discovery security122d586 clear;32 focused tests pass; seed-ID mutation detected/restored. Final code review next; human gates intact. (org/reviews/security-recipe-discovery-001.md)
+- mem-0217 reviewer: Recipe discovery candidate0aafc26 independently approved after21focused tests, four inspected320/1440images and exclusion mutation4expectedfailures/restored6pass. Security122d586 clear; author477Node/7Python/2Chrome evidence read. Human merge and release remain unapproved. (org/reviews/code-recipe-discovery-001.md)
 
 ## Constraints
 
@@ -173,14 +172,15 @@ intent/recipe-discovery/intent.md
 - intent/recipe-discovery/plan.md (6d5e1589736de5a31c0a5108bc8d1add13c66b6c6c1e117241305828f084a5b4)
 - intent/recipe-discovery/verification.md (fbfa1041d69a2c5d5512c99b842445b40d7497e893f8ebc420f68c06d6976ec7)
 - org/reviews/security-recipe-discovery-001.md (a6b074a460066a04999452f2dc4279643e0779164ab318e7329253919fd0bc89)
+- org/reviews/code-recipe-discovery-001.md (ca601e9012f9a4fecba5f91356bd513e39a158239f9070a60fc921850d0d1a72)
 
 ## Next action
 
-security-researcher:security_review
+reviewer:review
 
 ## Last digest source
 
-- mem-0216 from org/reviews/security-recipe-discovery-001.md
+- mem-0217 from org/reviews/code-recipe-discovery-001.md
 
 <!-- machine:end -->
 
