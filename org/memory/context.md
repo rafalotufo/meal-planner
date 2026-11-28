@@ -152,11 +152,11 @@ intent/weekly-plan-ingredients/intent.md
 
 ## Recent decisions
 
-- mem-0204 ceo: Owner additionally requires reprocessing existing saved recipes to persist ingredients. Include an explicit bounded backfill capability in design; existing finalized history must remain stable and existing database execution scope remains separately gated. (org/messages/orchestrator-0200.md)
 - mem-0205 reviewer: Independent review2a44845 approved ingredient design d0adba0 with no blocking findings, including serialized worst-case save14934bytes under16KiB. Implementation dispatched under approved plan; no existing-database effects. (org/reviews/design-weekly-plan-ingredients-001.md)
 - mem-0206 reviewer: Actual5URL curation42501 failures exposed incorrect broad-grant design assumption. Architect40db2a7 and reviewer315cdcb approve only newest ten-identity ingredient_list UPDATE privilege, historical grants unchanged, positive/negative restricted-role tests required. Existing DB execution remains gated. (org/reviews/design-weekly-plan-ingredients-grants-001.md)
 - mem-0208 security-researcher: Independent security bf63939 approved application ba65da4/test de8b92b, evidence27c012d, no blocking findings.47 focused tests pass; historical migration/grant profiles preserved and exactly new ingredient column UPDATE added. Final independent code review dispatched; existing database and release gates unchanged. (org/reviews/security-weekly-plan-ingredients-001.md)
 - mem-0209 reviewer: Ingredients code bd4074b approved;23 focused tests and isolated boundary mutation corroborated. Security bf63939 clear. Full454Node/7Python/3Chrome evidence27c012d. Local workflow complete; human merge and exact-target migration/backfill/release remain pending. (org/reviews/code-weekly-plan-ingredients-001.md)
+- mem-0210 ceo: Owner requested merge to main for reviewed ingredients candidate 871f60e. Main 9c16d52 is an ancestor; preserve its unrelated staged removals and unstaged gitignore edits exactly. Authority is local fast-forward plus approval/audit records only. (intent/weekly-plan-ingredients/merge-approval.md)
 
 ## Constraints
 
@@ -177,7 +177,7 @@ reviewer:review
 
 ## Last digest source
 
-- mem-0209 from org/reviews/code-weekly-plan-ingredients-001.md
+- mem-0210 from intent/weekly-plan-ingredients/merge-approval.md
 
 <!-- machine:end -->
 
