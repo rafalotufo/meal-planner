@@ -2,7 +2,7 @@ version: 1
 agents:
   orchestrator: { status: busy, assignment: retained-plan-week-dropdown, last_report: Owner-approved ingredient gate local main fast-forward complete; unrelated main edits preserved; no remote/database/release operation }
   product-manager: { status: idle, assignment: null, last_report: "Accepted retained plan week dropdown intent; all family stored weeks, separate available-week data, no owner clarification" }
-  architect: { status: idle, assignment: null, last_report: Spec/plan f767a11 independently approved76028b7 }
+  architect: { status: idle, assignment: null, last_report: Retained week dropdown spec/plan drafted; independent peer approval required }
   senior-developer: { status: idle, assignment: null, last_report: Implementation1d291d7 verified91a9448 and independently approved9bfa12e }
   security-researcher: { status: idle, assignment: null, last_report: Approved992939b; mutation regression catches weakened guard; no findings }
   reviewer: { status: idle, assignment: null, last_report: "review code-recipe-search-ingredient-gate-001: approved" }
