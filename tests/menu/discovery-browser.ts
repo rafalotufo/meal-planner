@@ -12,13 +12,13 @@ let owner: Awaited<ReturnType<typeof fixture.open>> | undefined;
 let failed = false;
 try {
   browser = await openChrome();
-  server = await startServer({ DATABASE_URL: fixture.runtimeUrl }, true);
+  server = await startServer({ DATABASE_URL: fixture.runtimeUrl }, true, false, process.env.MENU_TEST_BUILD_DIRECTORY);
   await browser.google(server.origin, 'test-code');
   await browser.recipes(server.origin);
   await browser.navigate(`${server.origin}/sign-in`);
   await browser.click('button');
   await browser.waitFor("location.pathname === '/' && Boolean(document.querySelector('#recipe-query'))", 'member home');
-  const recipes = ['Fried Chicken Wings', 'Mushroom Risotto', 'Lemony Lentil Salad', 'Roasted Carrots', 'Tomato Pasta', 'Chickpea Stew', 'Garlic Bread'].map((title, index) => ({ title, sourceUrl: `https://example.test/discovery-seed-${index}`, imageUrl: null, summary: `${title} prepared for a family meal.`, time: null }));
+  const recipes = ['Sloppy Joe Stuffed Peppers', 'Mushroom Risotto', 'Italian Sausage & Ricotta Stuffed Shells', 'Roasted Carrots', 'Tomato Pasta', 'Chickpea Stew', 'Garlic Bread'].map((title, index) => ({ title, sourceUrl: `https://example.test/discovery-seed-${index}`, imageUrl: null, summary: `${title} prepared for a family meal.`, time: null }));
   assert.deepEqual(await browser.evaluate(`Promise.all(${JSON.stringify(recipes)}.map(async recipe => (await fetch('/api/menu',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(recipe)})).status))`), Array(7).fill(200));
   await browser.navigate(`${server.origin}/menu`);
   await browser.waitFor("document.querySelectorAll('[data-menu-entry]').length === 7", 'saved seeds');
@@ -29,7 +29,7 @@ try {
   await browser.waitFor("document.querySelectorAll('[data-discovery-checkbox]').length === 7", 'selection mode checkboxes');
   assert.equal(await browser.evaluate("document.activeElement.hasAttribute('data-discovery-checkbox')"), true, 'activation focuses a native checkbox');
   const accessibility = await browser.send<{nodes:{role?:{value:string};name?:{value:string}}[]}>('Accessibility.getFullAXTree');
-  assert.ok(accessibility.nodes.some(node => node.role?.value === 'checkbox' && node.name?.value === 'Select Fried Chicken Wings'), 'native checkbox has recipe-specific accessible name');
+  assert.ok(accessibility.nodes.some(node => node.role?.value === 'checkbox' && node.name?.value === 'Select Sloppy Joe Stuffed Peppers'), 'native checkbox has recipe-specific accessible name');
   for (const type of ['keyDown', 'keyUp']) await browser.send('Input.dispatchKeyEvent', {type,key:' ',code:'Space',windowsVirtualKeyCode:32});
   assert.equal(await browser.evaluate("document.querySelectorAll('[data-discovery-checkbox]:checked').length"), 1, 'Space toggles the focused checkbox');
   assert.equal(await browser.evaluate("document.activeElement.matches(':focus-visible')"), true, 'keyboard checkbox focus stays visible');
@@ -46,19 +46,19 @@ try {
   await browser.waitFor("Boolean(document.querySelector('[data-start-discovery]')) && !document.querySelector('[data-discovery-checkbox]')", 'cancel restores menu');
   assert.equal(await browser.evaluate("document.activeElement.hasAttribute('data-start-discovery')"), true, 'cancel restores focus');
   await browser.click('[data-start-discovery]');
-  await browser.click('[data-discovery-checkbox][aria-label="Select Fried Chicken Wings"]');
-  await browser.click('[data-discovery-checkbox][aria-label="Select Lemony Lentil Salad"]');
+  await browser.click('[data-discovery-checkbox][aria-label="Select Sloppy Joe Stuffed Peppers"]');
+  await browser.click('[data-discovery-checkbox][aria-label="Select Italian Sausage & Ricotta Stuffed Shells"]');
   assert.equal(discoveryRequests(), 0, 'selecting favourites sends no discovery request');
   const selected = await browser.evaluate<{id:string;title:string}[]>("Array.from(document.querySelectorAll('[data-discovery-checkbox]:checked'),input=>({id:input.value,title:input.closest('[data-menu-entry]').querySelector('h4').textContent}))");
-  const orderedSeeds = ['Fried Chicken Wings', 'Lemony Lentil Salad'].map(title => selected.find(seed => seed.title === title)!);
+  const orderedSeeds = ['Sloppy Joe Stuffed Peppers', 'Italian Sausage & Ricotta Stuffed Shells'].map(title => selected.find(seed => seed.title === title)!);
   const response = { seeds: orderedSeeds, recommendations: [
-    { recipe: { title: 'Chicken Karaage', sourceUrl: 'https://example.test/discovery-karaage', imageUrl: null, summary: 'Crisp chicken with garlic and ginger.', time: {kind:'total',text:'20 minutes'} }, seedId: orderedSeeds[0].id, reason: 'Crisp coating and juicy chicken echo your enjoyed wings.' },
-    { recipe: { title: 'Lemony Chickpea Salad', sourceUrl: 'https://example.test/discovery-chickpeas', imageUrl: null, summary: 'Chickpeas with lemon and herbs.', time: {kind:'total',text:'10 minutes'} }, seedId: orderedSeeds[1].id, reason: 'Legumes and bright citrus offer a fresh variation on your lentil salad.' },
+    { recipe: { title: 'Beef Taco Skillet', sourceUrl: 'https://example.test/discovery-beef-tacos', imageUrl: null, summary: 'Beef, beans and warm corn tortillas.', time: {kind:'total',text:'20 minutes'} }, seedId: orderedSeeds[0].id, reason: 'Savoury beef carries over from the stuffed peppers into a different meal.' },
+    { recipe: { title: 'Sausage Pasta Skillet', sourceUrl: 'https://example.test/discovery-sausage-pasta', imageUrl: null, summary: 'Sausage and pasta with a creamy tomato sauce.', time: {kind:'total',text:'10 minutes'} }, seedId: orderedSeeds[1].id, reason: 'Rich sausage and creamy pasta offer a different preparation from stuffed shells.' },
   ] };
   for (const width of [320, 1440]) {
     await browser.viewport(width);
     await browser.evaluate("document.querySelector('[data-discovery-instructions]').scrollIntoView({block:'start'})");
-    await browser.screenshot(`org/reviews/recipe-discovery-selection-${width}.png`);
+    await browser.screenshot(`org/reviews/recipe-discovery-diversity-selection-${width}.png`);
   }
   browser.replyNext('/api/menu?discover=recipes', 200, response, 1500);
   await browser.click('[data-find-discovery]');
@@ -75,15 +75,17 @@ try {
   browser.replyNext('/api/menu?discover=recipes', 200, response);
   await browser.click('[data-retry-discovery]');
   await browser.waitFor("document.querySelectorAll('[data-save-recipe]').length === 2", 'shared recommendation results');
+  assert.deepEqual(await browser.evaluate("Array.from(document.querySelectorAll('article h4'),heading=>heading.textContent)"), ['Beef Taco Skillet','Sausage Pasta Skillet'], 'shared cards display different prepared meals');
+  assert.equal(await browser.evaluate("document.body.innerText.includes('Sloppy Joe Stuffed Peppers') && document.body.innerText.includes('Italian Sausage & Ricotta Stuffed Shells')"), true, 'both selected recipe contexts remain visible');
   assert.equal(await browser.evaluate("document.querySelectorAll('[data-recommendation-reason]').length"), 2, 'result connections are shown');
   assert.equal(await browser.evaluate("Boolean(document.querySelector('select')) && Boolean(document.querySelector('button[aria-pressed]'))"), true, 'real shared filter and sort controls');
   for (const width of [320, 1440]) {
     await browser.viewport(width);
     await browser.evaluate("document.querySelector('#notebook-title').scrollIntoView({block:'start'})");
-    await browser.screenshot(`org/reviews/recipe-discovery-results-${width}.png`);
+    await browser.screenshot(`org/reviews/recipe-discovery-diversity-results-${width}.png`);
   }
   await browser.click('button[aria-pressed="false"]');
-  await browser.waitFor("document.querySelectorAll('[data-save-recipe]').length === 1", 'shared chickpea filter');
+  await browser.waitFor("document.querySelectorAll('[data-save-recipe]').length === 1", 'shared pasta filter');
   await browser.click('button[aria-pressed="false"]');
   await browser.waitFor("document.querySelectorAll('[data-save-recipe]').length === 2", 'all results restored');
   const documentNode = await browser.send<{root:{nodeId:number}}>('DOM.getDocument');
@@ -91,7 +93,7 @@ try {
   await browser.send('DOM.focus',{nodeId:sortNode.nodeId});
   for (const type of ['keyDown','keyUp']) await browser.send('Input.dispatchKeyEvent',{type,key:'q',code:'KeyQ',windowsVirtualKeyCode:81,text:type==='keyDown'?'q':undefined});
   await browser.waitFor("document.querySelector('select').value === 'quickest'", 'native shared sort control');
-  assert.equal(await browser.evaluate("document.querySelector('article h4').textContent"), 'Lemony Chickpea Salad', 'quickest result sorts first');
+  assert.equal(await browser.evaluate("document.querySelector('article h4').textContent"), 'Sausage Pasta Skillet', 'quickest result sorts first');
   await browser.waitFor("!document.querySelector('[data-save-recipe]').disabled", 'membership lookup completes');
   await browser.click('[data-save-recipe]');
   await browser.waitFor("document.querySelector('[data-save-recipe]').textContent === 'Added to menu'", 'result saves through actual menu endpoint');
@@ -111,17 +113,17 @@ try {
   await browser.click('[data-start-discovery]');
   assert.equal(await browser.evaluate("document.querySelectorAll('[data-discovery-checkbox]').length"), 7, 'not-ready recipe cannot be selected');
   assert.equal(await browser.evaluate("document.body.innerText.includes('Recipe details must be ready before selection.')"), true);
-  await browser.click('[data-discovery-checkbox][aria-label="Select Fried Chicken Wings"]');
-  await browser.click('[data-discovery-checkbox][aria-label="Select Lemony Lentil Salad"]');
+  await browser.click('[data-discovery-checkbox][aria-label="Select Sloppy Joe Stuffed Peppers"]');
+  await browser.click('[data-discovery-checkbox][aria-label="Select Italian Sausage & Ricotta Stuffed Shells"]');
   await owner.execute('DELETE FROM menu_recipes WHERE source_url=$1',['https://example.test/discovery-seed-0']);
   await browser.waitFor("document.querySelectorAll('[data-discovery-checkbox]:checked').length === 1 && document.body.innerText.includes('Some selected recipes are no longer available')", 'refresh prunes removed seed and announces it');
   const unexpected = browser.errors.filter(error => !/Failed to load resource: the server responded with a status of (404|502)\b/.test(error));
   assert.deepEqual(unexpected, []);
-  console.log('Chrome discovery: normal absence, activation/order/cap/cancel/focus, mixed tastes, cancellation/retry, shared results/filter/save, transient rationale,320/1440 no overflow passed.');
+  console.log('Chrome discovery variety: distinct beef-taco/sausage-pasta cards, normal absence, activation/order/cap/cancel/focus, mixed tastes, cancellation/retry, shared results/filter/save, transient rationale,320/1440 no overflow passed.');
 } catch (error) {
   failed = true;
   if (browser) {
-    await browser.screenshot('org/reviews/recipe-discovery-browser-failure.png');
+    await browser.screenshot('org/reviews/recipe-discovery-diversity-browser-failure.png');
     console.error(await browser.evaluate('document.body.innerText'));
   }
   throw error;

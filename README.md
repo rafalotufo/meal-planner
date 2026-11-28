@@ -67,6 +67,16 @@ keeps the checked choices; **Back to menu** refreshes saved recipes. Selections,
 results and explanations last only on this page until refresh; only an explicit
 save persists the normal recipe snapshot. Unprepared links cannot be selected.
 
+Discovery explores two broad culinary directions per selected recipe in one
+Brave request. It safely observes up to24 candidate recipes within the existing
+source limits, then uses one bounded semantic comparison to group equivalent
+meals before verifying at most10 representatives. This keeps the existing
+12-model-call ceiling: one planner, one grouping call and up to10 curators.
+Different publishers or title aliases of the same meal should occupy one result;
+short lists remain short rather than being padded with duplicates. Grouping is
+a model judgment using sampled observed evidence, so live variety and balanced
+coverage are not guaranteed. Ordinary recipe search keeps its existing behavior.
+
 **Remove from menu** first asks for confirmation and names the recipe. Cancel,
 Escape or clicking the backdrop keeps it saved. Failed actions can be retried;
 each removal retry asks again. Images remain direct browser-loaded publisher
