@@ -21,10 +21,11 @@ intent/recipe-discovery/intent.md
 - product-manager: idle (unassigned)
 - reviewer: idle (unassigned)
 - security-researcher: idle (unassigned)
-- senior-developer: busy (weekly-plan-ingredients-implementation)
+- senior-developer: idle (unassigned)
 
 ## Open messages
 
+- architect-0020 architect -> orchestrator handoff: Recipe discovery spec and plan ready for independent review
 - ceo-0001 ceo -> product-manager answer: Re: Feature scope needed for intake
 - ceo-0007 ceo -> orchestrator decision: Approve Vercel merge and free project configuration
 - ceo-0008 ceo -> orchestrator decision: Authorize Vercel production release and bounded verification
@@ -126,6 +127,7 @@ intent/recipe-discovery/intent.md
 - orchestrator-0179 orchestrator -> ceo handoff: Corrected hostname release ready after safe rollback and both-origin validation
 - orchestrator-0187 orchestrator -> ceo handoff: Plan recipe thumbnails ready for human merge review
 - orchestrator-0207 orchestrator -> product-manager handoff: Capture and review recipe discovery intent
+- orchestrator-0208 orchestrator -> architect handoff: Design bounded recipe discovery and implementation plan
 - product-manager-0002 product-manager -> orchestrator decision: Accepted pnpm migration intent
 - product-manager-0003 product-manager -> orchestrator decision: Accepted authenticated-access intent with Google sign-in
 - product-manager-0004 product-manager -> orchestrator decision: Accepted server-side Gmail allowlist amendment
@@ -154,11 +156,11 @@ intent/recipe-discovery/intent.md
 
 ## Recent decisions
 
-- mem-0206 reviewer: Actual5URL curation42501 failures exposed incorrect broad-grant design assumption. Architect40db2a7 and reviewer315cdcb approve only newest ten-identity ingredient_list UPDATE privilege, historical grants unchanged, positive/negative restricted-role tests required. Existing DB execution remains gated. (org/reviews/design-weekly-plan-ingredients-grants-001.md)
 - mem-0208 security-researcher: Independent security bf63939 approved application ba65da4/test de8b92b, evidence27c012d, no blocking findings.47 focused tests pass; historical migration/grant profiles preserved and exactly new ingredient column UPDATE added. Final independent code review dispatched; existing database and release gates unchanged. (org/reviews/security-weekly-plan-ingredients-001.md)
 - mem-0209 reviewer: Ingredients code bd4074b approved;23 focused tests and isolated boundary mutation corroborated. Security bf63939 clear. Full454Node/7Python/3Chrome evidence27c012d. Local workflow complete; human merge and exact-target migration/backfill/release remain pending. (org/reviews/code-weekly-plan-ingredients-001.md)
 - mem-0210 ceo: Owner requested merge to main for reviewed ingredients candidate 871f60e. Main 9c16d52 is an ancestor; preserve its unrelated staged removals and unstaged gitignore edits exactly. Authority is local fast-forward plus approval/audit records only. (intent/weekly-plan-ingredients/merge-approval.md)
 - mem-0212 product-manager: Accepted recipe discovery intent bc55011 from owner implementation request: explicit Menu selection, count/actions below instructions, recipe knowledge preserving distinct tastes, existing search results/save, bounded server-authoritative inference/retrieval design; no new hosted/merge/release authority. (org/reviews/intent-recipe-discovery-001.md)
+- mem-0213 architect: Recipe discovery design uses exact protected menu query mode, page-local1–6 authoritative ready seeds, planner1+curators<=11 within12total model calls, one bounded OR Brave query and source-quoted transient rationale; actual SearchNotebook reuse, no schema or hosted effects. Draft spec/plan require independent peer approval before code. (intent/recipe-discovery/spec.md)
 
 ## Constraints
 
@@ -174,7 +176,7 @@ product-manager:accept_intent
 
 ## Last digest source
 
-- mem-0212 from org/reviews/intent-recipe-discovery-001.md
+- mem-0213 from intent/recipe-discovery/spec.md
 
 <!-- machine:end -->
 
