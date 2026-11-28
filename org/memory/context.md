@@ -9,8 +9,8 @@ intent/weekly-plan-ingredients/intent.md
 ## Loop
 
 - status: in_progress
-- turn: 4
-- phase: security
+- turn: 5
+- phase: review
 - stop_reason: None
 
 ## Agents
@@ -19,9 +19,9 @@ intent/weekly-plan-ingredients/intent.md
 - memory-keeper: idle (unassigned)
 - orchestrator: busy (weekly-plan-ingredients)
 - product-manager: idle (unassigned)
-- reviewer: idle (unassigned)
-- security-researcher: busy (weekly-plan-ingredients-implementation)
-- senior-developer: idle (unassigned)
+- reviewer: busy (weekly-plan-ingredients-implementation)
+- security-researcher: idle (unassigned)
+- senior-developer: busy (weekly-plan-ingredients-implementation)
 
 ## Open messages
 
@@ -132,6 +132,7 @@ intent/weekly-plan-ingredients/intent.md
 - orchestrator-0203 orchestrator -> architect handoff: Amend new-profile ingredient UPDATE grant after real curating42501
 - orchestrator-0204 orchestrator -> senior-developer decision: Implement independently approved ingredient-column grant correction
 - orchestrator-0205 orchestrator -> security-researcher handoff: Independently assess verified ingredient implementation
+- orchestrator-0206 orchestrator -> reviewer handoff: Final code review of verified ingredient capability
 - product-manager-0002 product-manager -> orchestrator decision: Accepted pnpm migration intent
 - product-manager-0003 product-manager -> orchestrator decision: Accepted authenticated-access intent with Google sign-in
 - product-manager-0004 product-manager -> orchestrator decision: Accepted server-side Gmail allowlist amendment
@@ -159,11 +160,11 @@ intent/weekly-plan-ingredients/intent.md
 
 ## Recent decisions
 
-- mem-0201 ceo: Owner Approved classified planning6f51d64 for clean local main fast-forward plus approval/audit metadata. Main91c419e is an ancestor and both worktrees clean. No push, development/hosted migration/grant or deployment/release authority. (intent/classified-weekly-planning/merge-approval.md)
 - mem-0203 ceo: Owner selected ingredients grouped by recipe with published quantities for confirmed weekly plans. Run weekly-plan-ingredients through org PM/peer gates and local implementation; human merge/release gates remain. Previous solved classified planning loop archived before intake. (org/messages/orchestrator-0199.md)
 - mem-0204 ceo: Owner additionally requires reprocessing existing saved recipes to persist ingredients. Include an explicit bounded backfill capability in design; existing finalized history must remain stable and existing database execution scope remains separately gated. (org/messages/orchestrator-0200.md)
 - mem-0205 reviewer: Independent review2a44845 approved ingredient design d0adba0 with no blocking findings, including serialized worst-case save14934bytes under16KiB. Implementation dispatched under approved plan; no existing-database effects. (org/reviews/design-weekly-plan-ingredients-001.md)
 - mem-0206 reviewer: Actual5URL curation42501 failures exposed incorrect broad-grant design assumption. Architect40db2a7 and reviewer315cdcb approve only newest ten-identity ingredient_list UPDATE privilege, historical grants unchanged, positive/negative restricted-role tests required. Existing DB execution remains gated. (org/reviews/design-weekly-plan-ingredients-grants-001.md)
+- mem-0208 security-researcher: Independent security bf63939 approved application ba65da4/test de8b92b, evidence27c012d, no blocking findings.47 focused tests pass; historical migration/grant profiles preserved and exactly new ingredient column UPDATE added. Final independent code review dispatched; existing database and release gates unchanged. (org/reviews/security-weekly-plan-ingredients-001.md)
 
 ## Constraints
 
@@ -175,14 +176,15 @@ intent/weekly-plan-ingredients/intent.md
 - intent/weekly-plan-ingredients/plan.md (6249d67f957c6a650668b702bc04f430ebda8ee3ae72b3f5615df14ff7ba5a67)
 - org/reviews/design-weekly-plan-ingredients-001.md (096537358cd61a975266c76a37b29ac3c1b3a5b16da7858d622a86de97c83ab4)
 - intent/weekly-plan-ingredients/verification.md (3002e699a53d70e96471cc9104e53e557b3616076eaaaa3c59b429e737fe4b21)
+- org/reviews/security-weekly-plan-ingredients-001.md (01f0fcf165381f896e6a4cabf265832b95bfe230519f98e89412cc5fe141e935)
 
 ## Next action
 
-senior-developer:implement_and_verify
+security-researcher:security_review
 
 ## Last digest source
 
-- mem-0207 from intent/weekly-plan-ingredients/verification.md
+- mem-0208 from org/reviews/security-weekly-plan-ingredients-001.md
 
 <!-- machine:end -->
 
