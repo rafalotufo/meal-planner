@@ -7,6 +7,7 @@ import { parseRecipeSource, type ParsedSource, type SourceRecipe } from './sourc
 import type { Recipe, RecipeSearchProvider } from './types';
 import type { DiscoverySeed, Recommendation } from './discovery-contract';
 import type { ProjectedSeed } from './discovery-planner';
+import { prepareDiversity, groupDiscoveryCandidates } from './discovery-diversity';
 
 export type ParallelOptions = { braveKey: string; apiKey: string; model?: string; transport?: typeof fetch; loadHtml?: ReturnType<typeof createSafeHtmlLoader>; now?: () => number; pools?: { source: BoundedPool; model: BoundedPool } };
 type DiscoveryContext={seeds:ProjectedSeed[];originalSeeds:DiscoverySeed[];initialBytes:number;onRecommendation:(value:Recommendation)=>void};
@@ -16,7 +17,7 @@ export function createParallelRecipeProvider({ braveKey, apiKey, model = 'gpt-6.
     if (parent.aborted) throw parent.reason;
     const budget = deadline(parent, Math.min(deadlineAt ?? Infinity, now() + 55000), now);
     let timedOut = false, busy = false, technical = false, explicitRejection = false;
-    const maximum=discovery?11:12;
+    const candidateMaximum=discovery?24:12;
     const excluded=new Set(discovery?.originalSeeds.map(seed=>seed.recipe.sourceUrl)??[]);
     try {
       const brave = deadline(budget.signal, Math.min(now() + 10000, deadlineAt ?? Infinity), now);
@@ -31,7 +32,7 @@ export function createParallelRecipeProvider({ braveKey, apiKey, model = 'gpt-6.
       const sourceDeadline = Math.min(now() + 20000, deadlineAt ?? now() + 55000);
       const source = deadline(budget.signal, sourceDeadline, now);
       try {
-        while (pending.length && attempts < 24 && candidates.length < maximum && !source.signal.aborted && now() < sourceDeadline) {
+        while (pending.length && attempts < 24 && candidates.length < candidateMaximum && !source.signal.aborted && now() < sourceDeadline) {
           const wave: PendingSource[] = [];
           while (pending.length && wave.length < 2 && attempts < 24) {
             const hit = pending.shift()!;
@@ -52,7 +53,7 @@ export function createParallelRecipeProvider({ braveKey, apiKey, model = 'gpt-6.
           const children: PendingSource[] = [];
           for (let index = 0; index < wave.length; index++) {
             const page: ParsedSource | null = parsed[index];
-            if (page?.kind === 'recipe' && candidates.length < maximum && !excluded.has(page.recipe.sourceUrl)) candidates.push({ recipe: page.recipe, rank: wave[index].rank });
+            if (page?.kind === 'recipe' && candidates.length < candidateMaximum && !excluded.has(page.recipe.sourceUrl)) candidates.push({ recipe: page.recipe, rank: wave[index].rank });
             else if (page?.kind === 'collection' && !wave[index].expanded && expandedCollections < 2) {
               expandedCollections++; children.push(...page.links.map((url, child) => ({ url, title: '', expanded: true, rank: wave[index].rank + child + 1 })));
             }
@@ -63,10 +64,22 @@ export function createParallelRecipeProvider({ braveKey, apiKey, model = 'gpt-6.
       } finally { source.cancel(); source.dispose(); }
       if (parent.aborted) throw parent.reason;
       if (budget.signal.aborted) throw budget.signal.reason;
-      let inputBytes = discovery?.initialBytes??0, calls = 0;
-      const curation = candidates.sort((a, b) => a.rank - b.rank).map(async ({recipe: candidate}) => {
+      let inputBytes = discovery?.initialBytes??0, calls = discovery?1:0;
+      let selected=candidates.sort((a,b)=>a.rank-b.rank);
+      if(discovery&&selected.length){
+        const prepared=prepareDiversity(selected.map(candidate=>candidate.recipe),model);
+        // Reserve the one grouping slot/bytes before any grouping effect. The
+        // remaining ten curator slots plus the planner keep the total at twelve.
+        if(calls>=12||inputBytes+prepared.bytes>491520)throw new SearchError('SEARCH_FAILED');
+        inputBytes+=prepared.bytes;calls++;
+        const indices=await groupDiscoveryCandidates(prepared,{apiKey,signal:budget.signal,deadlineAt:deadlineAt??Infinity,transport,pool:pools.model,now});
+        if(parent.aborted)throw parent.reason;
+        if(budget.signal.aborted)throw budget.signal.reason;
+        selected=indices.map(index=>selected[index]);
+      }
+      const curation = selected.map(async ({recipe: candidate}) => {
         const prepared = discovery?prepareDiscoveryCuration(candidate,query,model,discovery.seeds):prepareCuration(candidate, query, model);
-        if (!prepared || calls >= maximum || inputBytes + prepared.bytes > 491520) { technical = true; return null; }
+        if (!prepared || calls >= 12 || inputBytes + prepared.bytes > 491520) { technical = true; return null; }
         inputBytes += prepared.bytes; calls++;
         const jobDeadline = Math.min(now() + 8000, deadlineAt ?? Infinity);
         const job = deadline(budget.signal, jobDeadline, now);
@@ -88,6 +101,8 @@ export function createParallelRecipeProvider({ braveKey, apiKey, model = 'gpt-6.
       });
       const completed = await Promise.all(curation);
       if (parent.aborted) throw parent.reason;
+      if(discovery&&now()>=(deadlineAt??Infinity))budget.cancel();
+      if(discovery&&budget.signal.aborted)throw budget.signal.reason;
       const emitted = new Set<string>();
       const recipes = completed.filter((recipe): recipe is Recipe => recipe !== null && !excluded.has(recipe.sourceUrl) && !emitted.has(recipe.sourceUrl) && !!emitted.add(recipe.sourceUrl));
       if (recipes.length) return recipes;
