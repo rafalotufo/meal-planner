@@ -1,7 +1,8 @@
 # Recipe discovery / current main — local integration plan
 
 - Author: architect; date: 2026-11-28.
-- Status: Approved baseline; expected-tip amendment below pending peer acknowledgment.
+- Status: Approved
+- Expected-tip amendment independently approved: `1b31b2c`, in `org/reviews/design-recipe-discovery-main-integration-001.md`.
 - Independent operational plan review: `org/reviews/design-recipe-discovery-main-integration-001.md` (source `1d1c406`).
 - Owner instruction: **“approved. merge to main”**; local integration/merge only.
 - Reviewed feature: `55a8f0021d1d04df03c3d4eb470b7111971e9288` (application

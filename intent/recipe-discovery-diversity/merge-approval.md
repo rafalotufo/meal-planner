@@ -5,7 +5,8 @@
 - Approved feature tip: `55a8f0021d1d04df03c3d4eb470b7111971e9288`.
 - Application: `e8c4a20`; integration fixtures: `a5ceb44`.
 - Verification: `00525dc`; security: `4bb9e96`; code review: `b33b166`.
-- Existing local main: `0ac01fa0189139b66db67d482b087bc4c9689cb9`.
+- Initially observed local main: `0ac01fa0189139b66db67d482b087bc4c9689cb9`.
+- Revised fixed main after preflight drift: `9d20309812fe732cd11453a20d62e089706774f2`.
 - Shared ancestor: `a39fea1711c6aa4ca12e9a2b87bafdee7a76f509`.
 
 The owner authorizes integrating the reviewed recipe discovery feature and its
@@ -34,3 +35,15 @@ This authority covers local integration, conflict corrections, validation and
 approval/audit records. It grants no remote push, deployment, hosted operation,
 existing-database migration/grant/backfill, paid live QA or development-server
 restart. Do not include private configuration in committed preservation archives.
+
+## Preflight main advancement
+
+Before integration, main independently advanced to `9d20309`, adding the reviewed
+retained-week dropdown (`474ed61`) and its approval/audit records. Preserve that
+feature together with the ingredient-save gate. The integration plan and combined
+regressions are being aligned with this newer fixed tip before any source merge.
+Both checks of the original staged/unstaged/status snapshots and private file
+existence/type/mode/content metadata found them unchanged. A separate owner-only
+`main-revision.json` records this revision; the original private snapshots remain
+intact. The owner's local merge instruction covers this routine main integration;
+no new deployment or hosted authority is inferred.

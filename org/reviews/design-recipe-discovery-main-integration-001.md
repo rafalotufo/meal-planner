@@ -63,3 +63,19 @@ push, migration or release authority is inferred.
 
 Validation: plan/source review and read-only Git/chain/content-equality probes;
 no application test, merge, private-state mutation or new loop turn performed.
+
+## Expected-tip amendment — approved
+
+Independently approve architect `1b31b2c`: authoritative main is now fixed
+`9d20309812fe732cd11453a20d62e089706774f2`. Its14commit/37path delta adds the
+reviewed retained-week dropdown (`474ed61`), plan tests and completed audits;
+no discovery runtime or ingredient-gate file overlaps. The216record main ledger
+verifies and retains the exact original210record byte prefix. The amended plan
+preserves that behavior/history, lists incoming app/test paths and adds retained-
+week320/1440 Chrome coverage before final combined reviews and expected-tip FF.
+Independent private comparisons passed for original staged/unstaged/NUL-status
+bytes and actual file existence/type/mode/content metadata; no values were printed
+or snapshots rewritten. Committed preservation-sensitive paths and feature's
+generated file remain unchanged. Capture9d,55a8f00 and the later operational HEAD
+after this acknowledgment/handoff. No new owner question, application edit,
+archive/merge, org-loop turn or release authority is implied.
