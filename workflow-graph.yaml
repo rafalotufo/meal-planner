@@ -1,5 +1,5 @@
 # Recipe discovery under org peer-review and human merge/release gates.
-# Prior completed loop preserved in org/loop/archive/recipe-discovery-before-recipe-discovery/.
+# Prior completed loop preserved in org/loop/archive/weekly-plan-ingredients-before-recipe-discovery/.
 version: 1
 nodes:
   intent:
@@ -25,7 +25,7 @@ nodes:
     artifact: recipe-discovery-implementation
     gate: code_owner_approve
     status: not_started
-    done_status: approved
+    done_status: merged
   staging_acceptance:
     stage: deploy
     artifact: intent/recipe-discovery/staging-validation.md

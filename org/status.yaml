@@ -1,7 +1,7 @@
 version: 1
 agents:
   orchestrator: { status: busy, assignment: recipe-discovery, last_report: Owner-approved local main fast-forward complete; unrelated main edits preserved; no database or release operations }
-  product-manager: { status: idle, assignment: null, last_report: Accepted481700f; owner selected grouped published quantities }
+  product-manager: { status: busy, assignment: intent/recipe-discovery/intent.md, last_report: Accepted481700f; owner selected grouped published quantities }
   architect: { status: idle, assignment: null, last_report: Grant amendment40db2a7 approved315cdcb; new-profile ingredient UPDATE only }
   senior-developer: { status: busy, assignment: weekly-plan-ingredients-implementation, last_report: Implementedba65da4/testde8b92b evidence27c012d;454Node7Python3Chrome pass }
   security-researcher: { status: idle, assignment: null, last_report: Security bf63939 approved;47 independent focused tests pass; no findings }
