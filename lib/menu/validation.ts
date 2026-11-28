@@ -1,3 +1,4 @@
+import { parseIngredientList } from '../recipes/ingredients';
 import { isRecipeCategory } from '../recipes/category';
 import { isRecord, safeRecipeUrl } from '../recipes/validation';
 import type { MenuCursor, MenuPage, MenuRecipe, SavedMenuEntry } from './types';
@@ -22,7 +23,10 @@ export function parseMenuSourceUrls(value: unknown): string[] | null {
 export function parseMenuRecipe(value: unknown): MenuRecipe | null {
   if (!isRecord(value)) return null;
   const keys = ['title', 'sourceUrl', 'imageUrl', 'summary', 'time'];
-  if (!exactKeys(value, Object.hasOwn(value, 'category') ? [...keys, 'category'] : keys)) return null;
+  for (const key of ['category', 'ingredientList']) if (Object.hasOwn(value, key)) keys.push(key);
+  if (!exactKeys(value, keys)) return null;
+  const ingredientList = value.ingredientList === null ? null : parseIngredientList(value.ingredientList);
+  if (Object.hasOwn(value, 'ingredientList') && value.ingredientList !== null && !ingredientList) return null;
   if (Object.hasOwn(value, 'category') && value.category !== null && !isRecipeCategory(value.category)) return null;
   const category = isRecipeCategory(value.category) ? value.category : null;
   const title = text(value.title, 160), summary = text(value.summary, 600), sourceUrl = parseMenuSourceUrl(value.sourceUrl);
@@ -35,7 +39,7 @@ export function parseMenuRecipe(value: unknown): MenuRecipe | null {
     if (!timeText || value.time.kind !== 'cook' && value.time.kind !== 'total') return null;
     time = { kind: value.time.kind, text: timeText };
   }
-  return { title, sourceUrl, imageUrl, summary, time, category };
+  return { title, sourceUrl, imageUrl, summary, time, category, ...(Object.hasOwn(value, 'ingredientList') ? { ingredientList } : {}) };
 }
 export function parseMenuId(value: unknown): string | null {
   return typeof value === 'string' && /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(value) ? value : null;
@@ -57,6 +61,7 @@ export function parseMenuCursor(value: unknown): MenuCursor | null {
 function unchangedRecipe(raw: Record<string, unknown>, recipe: MenuRecipe) {
   return raw.title === recipe.title && raw.sourceUrl === recipe.sourceUrl && raw.imageUrl === recipe.imageUrl && raw.summary === recipe.summary &&
     (!Object.hasOwn(raw, 'category') || raw.category === recipe.category) &&
+    (!Object.hasOwn(raw, 'ingredientList') || JSON.stringify(raw.ingredientList) === JSON.stringify(recipe.ingredientList)) &&
     (raw.time === null ? recipe.time === null : isRecord(raw.time) && raw.time.kind === recipe.time?.kind && raw.time.text === recipe.time?.text);
 }
 export function parseSavedMenuEntry(value: unknown): SavedMenuEntry | null {

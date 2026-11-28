@@ -10,6 +10,7 @@ test('source extraction binds single recipe identity, title, ingredients, method
   if(parsed.kind!=='recipe')return;
   assert.deepEqual(parsed.recipe.titles,['Crispy chicken']);
   assert.ok(parsed.recipe.ingredients.includes('2 chicken breasts'));
+  assert.deepEqual(parsed.recipe.ingredientList,{lines:['2 chicken breasts','1 cup breadcrumbs'],yield:null});
   assert.ok(parsed.recipe.method.includes('Coat chicken'));
   assert.deepEqual(parsed.recipe.time,{kind:'total',text:'30 minutes'});
   assert.equal(parsed.recipe.imageUrl,'https://images.example.com/chicken.jpg');

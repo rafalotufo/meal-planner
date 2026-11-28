@@ -3,6 +3,7 @@ export type RecipeCategory = 'main' | 'side' | 'veggie';
 export type RecipeTime = { kind: "cook" | "total"; text: string };
 
 export type Recipe = {
+  ingredientList?: import('./ingredients').IngredientList | null;
   category?: RecipeCategory | null;
   title: string;
   sourceUrl: string;

@@ -115,3 +115,17 @@ test('stored rows require an explicitly projected valid category while legacy JS
   assert.equal(menuEntryFromRow({ ...row, category: null }).recipe.category, null);
   assert.equal(parseMenuRecipe(recipe)?.category, null);
 });
+
+test('ingredient list wire key is independently optional and exact with bounded inert published lines', () => {
+ const list={lines:['2 cups rice','salt to taste'],yield:'4 servings'};
+ for(const category of [undefined,null,'main']){
+  const value={...recipe,...(category===undefined?{}:{category}),ingredientList:list};
+  assert.deepEqual(parseMenuRecipe(value)?.ingredientList,list);
+ }
+ assert.equal(parseMenuRecipe({...recipe,ingredientList:null})?.ingredientList,null);
+ for(const ingredientList of [undefined,{},[],{lines:['salt'],yield:4},{lines:[''],yield:null},{lines:Array(101).fill('salt'),yield:null}]) assert.equal(parseMenuRecipe({...recipe,ingredientList}),null);
+ const max={...recipe,title:'米'.repeat(160),summary:'米'.repeat(600),sourceUrl:'https://example.test/'+ 'x'.repeat(2027),imageUrl:'https://images.test/'+ 'x'.repeat(2028),time:{kind:'total',text:'米'.repeat(80)},ingredientList:{lines:Array(16).fill('x'.repeat(500)),yield:null}};
+ assert.ok(Buffer.byteLength(JSON.stringify(max))<16384);
+ const entries=Array.from({length:50},(_,n)=>({id:`00000000-0000-4000-8000-${String(99-n).padStart(12,'0')}`,savedAt:99-n,recipe:{...max,sourceUrl:`https://example.test/${n}`},curation:{state:'ready',retryable:false}}));
+ assert.ok(Buffer.byteLength(JSON.stringify({entries,nextCursor:null}))<1024*1024);
+});

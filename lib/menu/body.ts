@@ -23,7 +23,7 @@ export async function readMenuBody(request: Request, origin: string, mode: 'save
     }
     const value: unknown = JSON.parse(text + decoder.decode());
     const keys = mode === 'save' ? ['title', 'sourceUrl', 'imageUrl', 'summary', 'time'] : mode === 'lookup' ? ['sourceUrls'] : mode === 'import' ? ['sourceUrl'] : mode === 'retry' ? ['id'] : mode === 'category' ? ['id', 'category'] : [];
-    if (mode === 'save' && isRecord(value) && Object.hasOwn(value, 'category')) keys.push('category');
+    if (mode === 'save' && isRecord(value)) for (const key of ['category', 'ingredientList']) if (Object.hasOwn(value, key)) keys.push(key);
     if (!isRecord(value) || Object.keys(value).length !== keys.length || !keys.every(key => Object.hasOwn(value, key))) throw invalid();
     return value;
   } catch { throw invalid(); }

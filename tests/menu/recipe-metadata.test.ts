@@ -10,7 +10,7 @@ const page = (value: unknown, head = '') => `<html><head>${head}</head><body>${l
 
 test('imports an exact source-associated Recipe and its declared available metadata', () => {
   assert.deepEqual(parseImportedRecipe(page(recipe({ description: 'Bright lemon soup.', image: photo, totalTime: 'PT25M' })), source), {
-    title: 'Lemon soup', summary: 'Bright lemon soup.', imageUrl: photo, sourceUrl: source, time: { kind: 'total', text: '25 minutes' }, category: null,
+    title: 'Lemon soup', summary: 'Bright lemon soup.', imageUrl: photo, sourceUrl: source, time: { kind: 'total', text: '25 minutes' }, category: null, ingredientList:null,
   });
 });
 test('classification uses only the uniquely associated node and keeps usable uncertain details', () => {
@@ -103,3 +103,12 @@ test('resource limits fail closed for HTML, JSON scripts, depth, values and imag
   overflows.push(ld(recipe({ padding: 'a'.repeat(100000) })) + ld({ padding: 'b'.repeat(100000) }) + ld({ padding: 'c'.repeat(100000) }));
   for (const html of overflows) assert.equal(parseImportedRecipe(html, source), null);
 });
+
+ test('ingredients come only from the selected associated Recipe and remain honest when incomplete', () => {
+ const ingredients={recipeIngredient:['2 cups rice','1 tbsp oil'],recipeYield:'4 servings'};
+ assert.deepEqual(parseImportedRecipe(page(recipe(ingredients)),source)?.ingredientList,{lines:ingredients.recipeIngredient,yield:'4 servings'});
+ const nodes=[recipe(),recipe({url:'https://recipes.example.test/other',...ingredients})];
+ assert.equal(parseImportedRecipe(page(nodes),source)?.ingredientList,null);
+ assert.equal(parseImportedRecipe(page(recipe({recipeIngredient:['rice',2]})),source)?.ingredientList,null);
+ assert.equal(parseImportedRecipe(page(recipe({recipeIngredient:Array(101).fill('rice')})),source)?.ingredientList,null);
+ });

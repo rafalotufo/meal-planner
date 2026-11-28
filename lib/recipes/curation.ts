@@ -48,7 +48,7 @@ export async function curateRecipe(source: SourceRecipe, prepared: PreparedCurat
     if (!validText(card.title, 160) || !validText(card.summary, 600) || !validText(card.methodExcerpt, 350) || !validText(card.ingredientExcerpt, 350)) throw new SearchError('SEARCH_FAILED');
     const title = source.titles.find(title => normalizedText(title) === normalizedText(card.title as string));
     if (!title || !normalizedText(source.method).includes(normalizedText(card.methodExcerpt)) || !normalizedText(source.ingredients).includes(normalizedText(card.ingredientExcerpt))) throw new SearchError('SEARCH_FAILED');
-    return { title, sourceUrl: source.sourceUrl, summary: card.summary, time: source.time, imageUrl: source.imageUrl, category: isRecipeCategory(card.category) ? card.category : null };
+    return { ingredientList: source.ingredientList ?? null, title, sourceUrl: source.sourceUrl, summary: card.summary, time: source.time, imageUrl: source.imageUrl, category: isRecipeCategory(card.category) ? card.category : null };
   } catch (error) {
     if (signal.aborted) throw signal.reason;
     throw error instanceof SearchError ? error : new SearchError('SEARCH_FAILED');
