@@ -2,10 +2,10 @@ version: 1
 agents:
   orchestrator: { status: busy, assignment: recipe-search-ingredient-gate, last_report: Owner-approved local main fast-forward complete; unrelated main edits preserved; no database or release operations }
   product-manager: { status: idle, assignment: null, last_report: Accepted fa07fb2; narrow search snapshot ingredient gate }
-  architect: { status: busy, assignment: intent/recipe-search-ingredient-gate/spec.md, last_report: Grant amendment40db2a7 approved315cdcb; new-profile ingredient UPDATE only }
+  architect: { status: busy, assignment: intent/recipe-search-ingredient-gate/plan.md, last_report: Design and plan f767a11 ready for peer review }
   senior-developer: { status: idle, assignment: null, last_report: Prior completed weekly ingredients loop archived for new requested work }
   security-researcher: { status: idle, assignment: null, last_report: Security bf63939 approved;47 independent focused tests pass; no findings }
-  reviewer: { status: idle, assignment: null, last_report: "review code-weekly-plan-ingredients-001: approved" }
+  reviewer: { status: busy, assignment: intent/recipe-search-ingredient-gate/plan.md, last_report: "review code-weekly-plan-ingredients-001: approved" }
   memory-keeper: { status: idle, assignment: null, last_report: null }
 review_queue:
   - { id: spec-home-page-001, artifact: spec.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
@@ -146,3 +146,4 @@ review_queue:
   - { id: design-weekly-plan-ingredients-001, artifact: intent/weekly-plan-ingredients/plan.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
   - { id: design-weekly-plan-ingredients-grants-001, artifact: intent/weekly-plan-ingredients/plan.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
   - { id: code-weekly-plan-ingredients-001, artifact: weekly-plan-ingredients-implementation, writer: senior-developer, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
+  - { id: design-recipe-search-ingredient-gate-001, artifact: intent/recipe-search-ingredient-gate/plan.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: null, status: assigned }

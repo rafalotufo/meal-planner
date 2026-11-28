@@ -9,22 +9,23 @@ intent/recipe-search-ingredient-gate/intent.md
 ## Loop
 
 - status: in_progress
-- turn: 1
-- phase: design
+- turn: 2
+- phase: design_review
 - stop_reason: None
 
 ## Agents
 
-- architect: busy (intent/recipe-search-ingredient-gate/spec.md)
+- architect: busy (intent/recipe-search-ingredient-gate/plan.md)
 - memory-keeper: idle (unassigned)
 - orchestrator: busy (recipe-search-ingredient-gate)
 - product-manager: idle (unassigned)
-- reviewer: idle (unassigned)
+- reviewer: busy (intent/recipe-search-ingredient-gate/plan.md)
 - security-researcher: idle (unassigned)
 - senior-developer: idle (unassigned)
 
 ## Open messages
 
+- architect-0020 architect -> orchestrator handoff: Recipe search ingredient gate specification and plan ready
 - ceo-0001 ceo -> product-manager answer: Re: Feature scope needed for intake
 - ceo-0007 ceo -> orchestrator decision: Approve Vercel merge and free project configuration
 - ceo-0008 ceo -> orchestrator decision: Authorize Vercel production release and bounded verification
@@ -125,6 +126,7 @@ intent/recipe-search-ingredient-gate/intent.md
 - orchestrator-0164 orchestrator -> ceo status: Completed exact197 Production release with staging verification
 - orchestrator-0179 orchestrator -> ceo handoff: Corrected hostname release ready after safe rollback and both-origin validation
 - orchestrator-0187 orchestrator -> ceo handoff: Plan recipe thumbnails ready for human merge review
+- orchestrator-0207 orchestrator -> architect handoff: Design recipe search ingredient save gate
 - product-manager-0002 product-manager -> orchestrator decision: Accepted pnpm migration intent
 - product-manager-0003 product-manager -> orchestrator decision: Accepted authenticated-access intent with Google sign-in
 - product-manager-0004 product-manager -> orchestrator decision: Accepted server-side Gmail allowlist amendment
@@ -166,10 +168,11 @@ intent/recipe-search-ingredient-gate/intent.md
 ## Artifacts
 
 - intent/recipe-search-ingredient-gate/intent.md (6a96e21eefc21a20fc36415722afcd31268ed277c99e4435e076f38424d8ca86)
+- intent/recipe-search-ingredient-gate/plan.md (9baad6f7e95a853bdf808d2875cfb38dcf03b5d343bd9f04de71540f2cee4fe2)
 
 ## Next action
 
-product-manager:accept_intent
+architect:design_and_plan
 
 ## Last digest source
 

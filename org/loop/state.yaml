@@ -1,13 +1,13 @@
 version: 1
 work_item: intent/recipe-search-ingredient-gate/intent.md
 base_commit: fa07fb263b852cdd1aa6da29d170ac33af4814a6
-turn: 1
+turn: 2
 no_progress: 0
-phase: design
+phase: design_review
 status: in_progress
-last_input_hash: 885b67659107cf493507fab4c66c28fe61db2b208992f67670606000cc3266e4
+last_input_hash: 7bc3ca2773010224575e30d125a3191daa052a5cf7d5531718c27b331dee7ab9
 stop_reason: null
-last_action: "product-manager:accept_intent"
-artifacts: [{"path": "intent/recipe-search-ingredient-gate/intent.md", "sha256": "6a96e21eefc21a20fc36415722afcd31268ed277c99e4435e076f38424d8ca86"}]
+last_action: "architect:design_and_plan"
+artifacts: [{"path": "intent/recipe-search-ingredient-gate/intent.md", "sha256": "6a96e21eefc21a20fc36415722afcd31268ed277c99e4435e076f38424d8ca86"}, {"path": "intent/recipe-search-ingredient-gate/plan.md", "sha256": "9baad6f7e95a853bdf808d2875cfb38dcf03b5d343bd9f04de71540f2cee4fe2"}]
 acceptance: [{"command": "git diff --check", "exit": 0, "pass": true}]
-updated_at: "2026-11-28T18:45:55Z"
+updated_at: "2026-11-28T18:48:08Z"
