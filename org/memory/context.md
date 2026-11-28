@@ -152,11 +152,11 @@ intent/recipe-search-ingredient-gate/intent.md
 
 ## Recent decisions
 
-- mem-0208 security-researcher: Independent security bf63939 approved application ba65da4/test de8b92b, evidence27c012d, no blocking findings.47 focused tests pass; historical migration/grant profiles preserved and exactly new ingredient column UPDATE added. Final independent code review dispatched; existing database and release gates unchanged. (org/reviews/security-weekly-plan-ingredients-001.md)
 - mem-0209 reviewer: Ingredients code bd4074b approved;23 focused tests and isolated boundary mutation corroborated. Security bf63939 clear. Full454Node/7Python/3Chrome evidence27c012d. Local workflow complete; human merge and exact-target migration/backfill/release remain pending. (org/reviews/code-weekly-plan-ingredients-001.md)
 - mem-0210 ceo: Owner requested merge to main for reviewed ingredients candidate 871f60e. Main 9c16d52 is an ancestor; preserve its unrelated staged removals and unstaged gitignore edits exactly. Authority is local fast-forward plus approval/audit records only. (intent/weekly-plan-ingredients/merge-approval.md)
 - mem-0212 orchestrator: Owner requested recipe search ingredient save gate via org workflow. Prior solved loop archived; no merge or release authority. (intent/recipe-search-ingredient-gate/intent.md)
 - mem-0213 orchestrator: Recipe search ingredient gate implemented1d291d7 verified91a9448:456Node7Python5Chrome plus lint/type/build pass. Independent security992939b/code9bfa12e approve. No merge/release or hosted changes; human gate pending. (org/reviews/code-recipe-search-ingredient-gate-001.md)
+- mem-0214 orchestrator: Owner authorized local main merge of reviewed recipe-search ingredient gate946f6da plus audit records. Preserve unrelated main edits; no push, database or release authority. (intent/recipe-search-ingredient-gate/merge-approval.md)
 
 ## Constraints
 
@@ -177,7 +177,7 @@ reviewer:review
 
 ## Last digest source
 
-- mem-0213 from org/reviews/code-recipe-search-ingredient-gate-001.md
+- mem-0214 from intent/recipe-search-ingredient-gate/merge-approval.md
 
 <!-- machine:end -->
 
