@@ -22,3 +22,9 @@ test('discovery response reader is bounded, fatal UTF8 and abortable without wai
  const pending=readDiscoveryResponse(new Response(body),controller.signal);controller.abort();
  await assert.rejects(pending);assert.equal(canceled,true);assert.equal(body.locked,false);
 });
+test('eleven maximum legal snapshots and six maximum titles fit the browser response budget',async()=>{
+ const ids=Array.from({length:6},(_,n)=>id.slice(0,-1)+n),seeds=ids.map(id=>({id,title:'漢'.repeat(160)}));
+ const recommendations=Array.from({length:11},(_,n)=>({seedId:ids[n%6],reason:'漢'.repeat(300),recipe:{title:'漢'.repeat(160),summary:'漢'.repeat(600),sourceUrl:`https://example.test/${n}/`+'a'.repeat(2000),imageUrl:'https://example.test/'+'b'.repeat(2000),time:{kind:'total',text:'漢'.repeat(80)},ingredientList:{lines:Array(8).fill('\\'.repeat(500)),yield:null}}}));
+ const value={seeds,recommendations};assert.ok(parseDiscoveryResponse(value,ids));assert.ok(Buffer.byteLength(JSON.stringify(value))<262144);
+ const read=await readDiscoveryResponse(Response.json(value),new AbortController().signal);assert.ok(parseDiscoveryResponse(read,ids));
+});
