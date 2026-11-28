@@ -9,6 +9,7 @@ import { saveMenuRecipe, listMenuRecipes, saveMenuRecipeUrl, retryMenuRecipeCura
 import { readPlans, actOnPlan } from '../../lib/plans/store.ts';
 import { generateDuePlans } from '../../lib/plans/generate.ts';
 import { currentWeek } from '../../lib/plans/calendar.ts';
+import { resolveDiscoverySeeds } from '../../lib/menu/discovery.ts';
 const recipe=(n:number)=>({title:`Dinner ${n}`,summary:'Cook dinner.',sourceUrl:`https://example.test/dinner-${n}`,imageUrl:null,time:null});
 test('synthetic member uses real family/menu/plan stores while Google-only effects and global generation remain denied',async()=>{
  const f=await verificationFixture();try{
@@ -21,6 +22,7 @@ test('synthetic member uses real family/menu/plan stores while Google-only effec
   await assert.rejects(revokeInvitation(f.db,identity,[],randomUUID()),{status:403});
   await assert.rejects(saveMenuRecipeUrl(f.db,identity,[],'https://example.test/url',Date.now()+10000),{status:403});
   await assert.rejects(retryMenuRecipeCuration(f.db,identity,[],saved.entry.id,Date.now()+10000),{status:403});
+  await assert.rejects(resolveDiscoverySeeds(f.db,identity,[],[saved.entry.id]),{status:403});
   assert.equal((await f.db.one<{n:number}>('SELECT count(*)::integer AS n FROM family_invitations'))?.n,0);
   assert.equal((await generateDuePlans(f.db,[],'Thursday',new Date('2026-11-26T14:00:00Z'))).created,0);
   const now=new Date(), planId=randomUUID();
