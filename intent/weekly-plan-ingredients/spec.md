@@ -122,9 +122,16 @@ migration/hash/journal/profile rewrite.
 Append descriptor/hash, required identity and one full ten-identity profile to
 compatibility.json. Derive the actual profile with exported `catalogSignature`
 on an owned disposable PostgreSQL fixture upgraded from the nine-identity
-profile; do not guess pg-rendered constraint strings. Copy the prior reviewed
-grants exactly: the existing menu table grants already cover its nullable column.
-Verify restricted runtime SELECT/INSERT/UPDATE and denied DDL/TEMP remain intact.
+profile; do not guess pg-rendered constraint strings. Copy every prior reviewed
+grant unchanged, then add only `"menu_recipes.ingredient_list": ["UPDATE"]` to the
+new ten-identity profile. Existing table grants are SELECT/INSERT/DELETE;
+UPDATE is column-specific and does not automatically cover the new column.
+The existing explicit `applyRuntimeGrants` tool applies this narrow grant; no
+GRANT is added to migration SQL and no validator relaxation is needed. Preserve
+every historical profile/grant. Verify restricted runtime SELECT/INSERT and the
+new ingredient-column UPDATE, while UPDATE(id/family_id/source_url/saved_at),
+table-wide UPDATE, DDL and TEMP remain denied. See sibling `grant-amendment.md`
+for evidence and independent-review gate before this correction is implemented.
 Fresh and upgrade fixtures must pass, repeated migration is idempotent, existing
 menu fields/curation state, plans, approvals, suggestions and old ledger entries
 remain identical, and old/new runtime compatibility rejects incomplete/ahead

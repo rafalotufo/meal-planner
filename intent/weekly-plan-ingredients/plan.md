@@ -84,8 +84,16 @@ adapter tests, prior SQL/hash/profile/journal/catalog evidence and all old image
    against current nine-identity fixture; append native migration
    `53171c2f-ee6d-4622-83d8-f0c8165367d7` per spec. Add nullable JSONB and bounded
    object constraint only. Derive real PostgreSQL catalogSignature from owned
-   disposable nine→ten upgrade, append descriptor/hash/required/profile and retain
-   unchanged grants. Preserve old menu metadata, curation jobs, plans, approvals,
+   disposable nine→ten upgrade, append descriptor/hash/required/profile. Preserve
+   every existing grant and historical profile, adding only
+   `menu_recipes.ingredient_list: ['UPDATE']` to the new ten-identity profile, per
+   independently reviewed sibling grant-amendment.md. Existing applyRuntimeGrants
+   handles this column grant; no broad UPDATE, SQL GRANT or validator relaxation.
+   Add a restricted-runtime successful ingredient-column update and denied
+   id/family_id/source_url/saved_at/table-wide updates; retain DDL/TEMP denials.
+   Rerun the full menu suite including the five previously failing URL-curation
+   cases, plus migration/security and packaged-metadata checks. Preserve old
+   menu metadata, curation jobs, plans, approvals,
    suggestions and native/legacy ledger rows; test fresh install, repeated migration,
    restricted permissions and old/new runtime rejection. Update older manifest
    fixtures to remove descendant identity when appropriate, retaining scenarios.
