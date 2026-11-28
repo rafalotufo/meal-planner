@@ -2,7 +2,8 @@
 
 - Author: architect (combined design/build planning org turn)
 - Date: 2026-11-28
-- Status: Draft pending independent peer review
+- Status: Approved
+- Independent review: `org/reviews/design-retained-plan-week-dropdown-001.md` (source `0949173`)
 - Inputs: accepted sibling intent and sibling specification
 - Authority: local implementation after independent spec/plan approval only
 

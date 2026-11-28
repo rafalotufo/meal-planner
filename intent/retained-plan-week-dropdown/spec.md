@@ -2,7 +2,8 @@
 
 - Author: architect
 - Date: 2026-11-28
-- Status: Draft pending independent peer review
+- Status: Approved
+- Independent review: `org/reviews/design-retained-plan-week-dropdown-001.md` (source `0949173`)
 - Input: accepted sibling `intent.md` (PM commit `72584f1`)
 - Authority: local implementation only; human merge/release gates remain
 

@@ -2,10 +2,10 @@ version: 1
 agents:
   orchestrator: { status: busy, assignment: retained-plan-week-dropdown, last_report: Owner-approved ingredient gate local main fast-forward complete; unrelated main edits preserved; no remote/database/release operation }
   product-manager: { status: idle, assignment: null, last_report: "Accepted retained plan week dropdown intent; all family stored weeks, separate available-week data, no owner clarification" }
-  architect: { status: idle, assignment: null, last_report: Retained week dropdown spec/plan drafted; independent peer approval required }
+  architect: { status: busy, assignment: intent/retained-plan-week-dropdown/plan.md, last_report: Retained week dropdown spec/plan drafted; independent peer approval required }
   senior-developer: { status: idle, assignment: null, last_report: Implementation1d291d7 verified91a9448 and independently approved9bfa12e }
   security-researcher: { status: idle, assignment: null, last_report: Approved992939b; mutation regression catches weakened guard; no findings }
-  reviewer: { status: idle, assignment: null, last_report: "review code-recipe-search-ingredient-gate-001: approved" }
+  reviewer: { status: idle, assignment: null, last_report: Approved retained plan week dropdown spec/plan0949173; independent evidence recorded }
   memory-keeper: { status: idle, assignment: null, last_report: null }
 review_queue:
   - { id: spec-home-page-001, artifact: spec.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
@@ -148,3 +148,4 @@ review_queue:
   - { id: code-weekly-plan-ingredients-001, artifact: weekly-plan-ingredients-implementation, writer: senior-developer, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
   - { id: design-recipe-search-ingredient-gate-001, artifact: intent/recipe-search-ingredient-gate/plan.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
   - { id: code-recipe-search-ingredient-gate-001, artifact: recipe-search-ingredient-gate-implementation, writer: senior-developer, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
+  - { id: design-retained-plan-week-dropdown-001, artifact: intent/retained-plan-week-dropdown/plan.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
