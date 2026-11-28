@@ -9,8 +9,8 @@ intent/recipe-discovery/intent.md
 ## Loop
 
 - status: in_progress
-- turn: 0
-- phase: intent
+- turn: 1
+- phase: design
 - stop_reason: None
 
 ## Agents
@@ -139,6 +139,7 @@ intent/recipe-discovery/intent.md
 - product-manager-0015 product-manager -> orchestrator decision: Shared layout intent accepted
 - product-manager-0018 product-manager -> orchestrator decision: Searchable swap picker intent accepted
 - product-manager-0023 product-manager -> orchestrator decision: Local Brave scope met with disclosed broad recall limitation
+- product-manager-0026 product-manager -> orchestrator decision: Recipe discovery intent accepted for Design
 - reviewer-0040 reviewer -> senior-developer answer: Re: Approve scroll-aware browser click helper amendment
 - reviewer-0058 reviewer -> orchestrator review: Approve verified login expiration implementation
 - reviewer-0059 reviewer -> orchestrator review: Request one source-parser correction in Brave implementation
@@ -153,11 +154,11 @@ intent/recipe-discovery/intent.md
 
 ## Recent decisions
 
-- mem-0205 reviewer: Independent review2a44845 approved ingredient design d0adba0 with no blocking findings, including serialized worst-case save14934bytes under16KiB. Implementation dispatched under approved plan; no existing-database effects. (org/reviews/design-weekly-plan-ingredients-001.md)
 - mem-0206 reviewer: Actual5URL curation42501 failures exposed incorrect broad-grant design assumption. Architect40db2a7 and reviewer315cdcb approve only newest ten-identity ingredient_list UPDATE privilege, historical grants unchanged, positive/negative restricted-role tests required. Existing DB execution remains gated. (org/reviews/design-weekly-plan-ingredients-grants-001.md)
 - mem-0208 security-researcher: Independent security bf63939 approved application ba65da4/test de8b92b, evidence27c012d, no blocking findings.47 focused tests pass; historical migration/grant profiles preserved and exactly new ingredient column UPDATE added. Final independent code review dispatched; existing database and release gates unchanged. (org/reviews/security-weekly-plan-ingredients-001.md)
 - mem-0209 reviewer: Ingredients code bd4074b approved;23 focused tests and isolated boundary mutation corroborated. Security bf63939 clear. Full454Node/7Python/3Chrome evidence27c012d. Local workflow complete; human merge and exact-target migration/backfill/release remain pending. (org/reviews/code-weekly-plan-ingredients-001.md)
 - mem-0210 ceo: Owner requested merge to main for reviewed ingredients candidate 871f60e. Main 9c16d52 is an ancestor; preserve its unrelated staged removals and unstaged gitignore edits exactly. Authority is local fast-forward plus approval/audit records only. (intent/weekly-plan-ingredients/merge-approval.md)
+- mem-0212 product-manager: Accepted recipe discovery intent bc55011 from owner implementation request: explicit Menu selection, count/actions below instructions, recipe knowledge preserving distinct tastes, existing search results/save, bounded server-authoritative inference/retrieval design; no new hosted/merge/release authority. (org/reviews/intent-recipe-discovery-001.md)
 
 ## Constraints
 
@@ -165,15 +166,15 @@ intent/recipe-discovery/intent.md
 
 ## Artifacts
 
-(none)
+- intent/recipe-discovery/intent.md (523050bb54a13c095cb12e08b38caba47fc2b99e828cb8ef90adadc28419e07b)
 
 ## Next action
 
-(run org_loop.py next)
+product-manager:accept_intent
 
 ## Last digest source
 
-- mem-0211 from intent/weekly-plan-ingredients/merge-approval.md
+- mem-0212 from org/reviews/intent-recipe-discovery-001.md
 
 <!-- machine:end -->
 

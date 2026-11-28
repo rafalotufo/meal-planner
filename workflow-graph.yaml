@@ -6,7 +6,7 @@ nodes:
     stage: plan
     artifact: intent/recipe-discovery/intent.md
     gate: product_manager_review
-    status: draft
+    status: accepted
     done_status: accepted
   spec:
     stage: design

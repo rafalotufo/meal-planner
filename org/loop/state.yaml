@@ -1,13 +1,13 @@
 version: 1
 work_item: intent/recipe-discovery/intent.md
 base_commit: a39fea1711c6aa4ca12e9a2b87bafdee7a76f509
-turn: 0
+turn: 1
 no_progress: 0
-phase: intent
+phase: design
 status: in_progress
-last_input_hash: null
+last_input_hash: e571319f43f445f7cce8df4746da60dbe0abc26e5f1fc2d7776c6c6dacf02fac
 stop_reason: null
-last_action: null
-artifacts: []
-acceptance: []
-updated_at: "2026-11-28T19:12:56Z"
+last_action: "product-manager:accept_intent"
+artifacts: [{"path": "intent/recipe-discovery/intent.md", "sha256": "523050bb54a13c095cb12e08b38caba47fc2b99e828cb8ef90adadc28419e07b"}]
+acceptance: [{"command": "git diff --check", "exit": 0, "pass": true}]
+updated_at: "2026-11-28T19:14:56Z"
