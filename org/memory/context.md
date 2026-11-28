@@ -4,20 +4,20 @@
 
 ## Goal
 
-intent/recipe-search-ingredient-gate/intent.md
+intent/retained-plan-week-dropdown/intent.md
 
 ## Loop
 
-- status: solved
-- turn: 6
-- phase: done
-- stop_reason: solved
+- status: in_progress
+- turn: 1
+- phase: design
+- stop_reason: None
 
 ## Agents
 
 - architect: idle (unassigned)
 - memory-keeper: idle (unassigned)
-- orchestrator: idle (unassigned)
+- orchestrator: busy (retained-plan-week-dropdown)
 - product-manager: idle (unassigned)
 - reviewer: idle (unassigned)
 - security-researcher: idle (unassigned)
@@ -138,6 +138,7 @@ intent/recipe-search-ingredient-gate/intent.md
 - product-manager-0015 product-manager -> orchestrator decision: Shared layout intent accepted
 - product-manager-0018 product-manager -> orchestrator decision: Searchable swap picker intent accepted
 - product-manager-0023 product-manager -> orchestrator decision: Local Brave scope met with disclosed broad recall limitation
+- product-manager-0027 product-manager -> orchestrator handoff: Accepted retained plan week dropdown for Design
 - reviewer-0040 reviewer -> senior-developer answer: Re: Approve scroll-aware browser click helper amendment
 - reviewer-0058 reviewer -> orchestrator review: Approve verified login expiration implementation
 - reviewer-0059 reviewer -> orchestrator review: Request one source-parser correction in Brave implementation
@@ -152,11 +153,11 @@ intent/recipe-search-ingredient-gate/intent.md
 
 ## Recent decisions
 
-- mem-0209 reviewer: Ingredients code bd4074b approved;23 focused tests and isolated boundary mutation corroborated. Security bf63939 clear. Full454Node/7Python/3Chrome evidence27c012d. Local workflow complete; human merge and exact-target migration/backfill/release remain pending. (org/reviews/code-weekly-plan-ingredients-001.md)
 - mem-0210 ceo: Owner requested merge to main for reviewed ingredients candidate 871f60e. Main 9c16d52 is an ancestor; preserve its unrelated staged removals and unstaged gitignore edits exactly. Authority is local fast-forward plus approval/audit records only. (intent/weekly-plan-ingredients/merge-approval.md)
 - mem-0212 orchestrator: Owner requested recipe search ingredient save gate via org workflow. Prior solved loop archived; no merge or release authority. (intent/recipe-search-ingredient-gate/intent.md)
 - mem-0213 orchestrator: Recipe search ingredient gate implemented1d291d7 verified91a9448:456Node7Python5Chrome plus lint/type/build pass. Independent security992939b/code9bfa12e approve. No merge/release or hosted changes; human gate pending. (org/reviews/code-recipe-search-ingredient-gate-001.md)
 - mem-0214 orchestrator: Owner authorized local main merge of reviewed recipe-search ingredient gate946f6da plus audit records. Preserve unrelated main edits; no push, database or release authority. (intent/recipe-search-ingredient-gate/merge-approval.md)
+- mem-0216 orchestrator: Start retained-plan-week-dropdown under requested org workflow; prior solved ingredient-gate state archived; local implementation only, human merge/release gates preserved. (intent/retained-plan-week-dropdown/intent.md)
 
 ## Constraints
 
@@ -164,20 +165,15 @@ intent/recipe-search-ingredient-gate/intent.md
 
 ## Artifacts
 
-- intent/recipe-search-ingredient-gate/intent.md (6a96e21eefc21a20fc36415722afcd31268ed277c99e4435e076f38424d8ca86)
-- intent/recipe-search-ingredient-gate/plan.md (9baad6f7e95a853bdf808d2875cfb38dcf03b5d343bd9f04de71540f2cee4fe2)
-- org/reviews/design-recipe-search-ingredient-gate-001.md (242052a7f97ffb70f5365504a2e289e57aa1b211edd9fdc39464ff1dc68e9cd2)
-- intent/recipe-search-ingredient-gate/verification.md (66d1f8b87051e96f7fefe2ed3ce856bce4c068b7e6f1b623ecf80b103bd18c8f)
-- org/reviews/security-recipe-search-ingredient-gate-001.md (2dddb313272b9a45ef2f2a96ac8be7f5293445f07d3e025e43cd2f5409cd9dbf)
-- org/reviews/code-recipe-search-ingredient-gate-001.md (c4f11629a0d58b1319b1c825a504cd67b124a25050c73b6dfe5b8c1da6c37525)
+- intent/retained-plan-week-dropdown/intent.md (3214fe183ff30ceb6559b86de953ce29a1d150a8f0cf5456c4051f4da924efbb)
 
 ## Next action
 
-reviewer:review
+product-manager:accept_intent
 
 ## Last digest source
 
-- mem-0215 from intent/recipe-search-ingredient-gate/merge-approval.md
+- mem-0216 from intent/retained-plan-week-dropdown/intent.md
 
 <!-- machine:end -->
 

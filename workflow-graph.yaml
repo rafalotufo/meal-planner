@@ -1,40 +1,40 @@
-# Recipe search ingredient gate under org peer-review and human merge/release gates.
-# Prior completed loop preserved in org/loop/archive/weekly-plan-ingredients-before-recipe-search-ingredient-gate/.
+# Retained plan week dropdown under org peer review and human merge/release gates.
+# Prior completed loop preserved in org/loop/archive/recipe-search-ingredient-gate-before-retained-plan-week-dropdown/.
 version: 1
 nodes:
   intent:
     stage: plan
-    artifact: intent/recipe-search-ingredient-gate/intent.md
+    artifact: intent/retained-plan-week-dropdown/intent.md
     gate: product_manager_review
     status: accepted
     done_status: accepted
   spec:
     stage: design
-    artifact: intent/recipe-search-ingredient-gate/spec.md
+    artifact: intent/retained-plan-week-dropdown/spec.md
     gate: peer_review
-    status: approved
+    status: not_started
     done_status: approved
   plan:
     stage: build
-    artifact: intent/recipe-search-ingredient-gate/plan.md
+    artifact: intent/retained-plan-week-dropdown/plan.md
     gate: peer_review
-    status: approved
+    status: not_started
     done_status: approved
   implementation:
     stage: build
-    artifact: recipe-search-ingredient-gate-implementation
+    artifact: retained-plan-week-dropdown-implementation
     gate: code_owner_approve
-    status: merged
+    status: not_started
     done_status: merged
   staging_acceptance:
     stage: deploy
-    artifact: intent/recipe-search-ingredient-gate/staging-validation.md
+    artifact: intent/retained-plan-week-dropdown/staging-validation.md
     gate: staging_acceptance
     status: not_started
     done_status: accepted
   release:
     stage: deploy
-    artifact: intent/recipe-search-ingredient-gate/release.md
+    artifact: intent/retained-plan-week-dropdown/release.md
     gate: release_authorization
     status: not_started
     done_status: done
