@@ -64,8 +64,11 @@ stage main's .gitignore/.worktreeinclude/allowlist dirt or feature next-env.d.ts
 1. Reconfirm both immutable commits, current main expected tip and clean tracked
    feature changes except its known next-env diff. Compare—not print—private root
    snapshots at `/private/tmp/recipe-discovery-main-preservation`: main staged
-   patch, unstaged patch and porcelain status must remain byte-identical. Feature
-   next-env diff SHA256 must remain
+   patch, unstaged patch and porcelain status must remain byte-identical. Also
+   compare private files.json existence/type/mode/content hashes for .gitignore,
+   .worktreeinclude and the allowlist, including ignored replacements behind
+   staged deletions. Never print this private metadata. Feature next-env **file
+   bytes** SHA256 must remain
    `0f70629890b72a0a82e91972cc032c04b658b26c265373cb711cf576bfbf8fcc`.
    Never stash/reset/restore/stage/commit unrelated dirt or use checkout -f.
 2. Before integration export immutable audit files directly from both fixed Git
@@ -175,7 +178,9 @@ worktrees' private dirt hashes match, fast-forward main to the reviewed candidat
 with `git -C /Users/rafael/projects/meal-planner merge --ff-only --no-overwrite-ignore <candidate>`.
 Do not merge unresolved/diverged source directly into the dirty main worktree.
 Recheck main HEAD, exact staged/unstaged/status snapshots and feature next-env diff
-immediately afterward. If expected tip or dirty state drifts, stop that update
+and private files.json metadata immediately afterward. The recorded next-env
+hash is its file bytes, not a hash of Git patch serialization; preserve its
+unstaged patch too. If expected tip or dirty state drifts, stop that update
 and reassess; never force refs, discard changes or silently adopt another source.
 Record result and preserved state, leave dev preview stopped, and clean only owned
 QA processes/profiles/databases. No production or hosted authority follows.
