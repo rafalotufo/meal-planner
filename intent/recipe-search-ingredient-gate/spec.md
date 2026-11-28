@@ -2,7 +2,8 @@
 
 - Author: architect
 - Date: 2026-11-28
-- Status: Approved for local implementation under org peer review
+- Status: Approved
+- Gate scope: Local implementation under org peer review; merge and release remain separate
 - Independent review: `org/reviews/design-recipe-search-ingredient-gate-001.md` (source `f767a11`)
 - Input: accepted sibling `intent.md` (PM `fa07fb2`)
 

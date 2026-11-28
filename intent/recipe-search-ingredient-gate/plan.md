@@ -2,16 +2,19 @@
 
 - Author: architect (combined design/build planning turn under org protocol)
 - Date: 2026-11-28
-- Status: Approved for local implementation under org peer review
+- Status: Approved
+- Gate scope: Local implementation under org peer review; merge and release remain separate
 - Independent review: `org/reviews/design-recipe-search-ingredient-gate-001.md` (source `f767a11`)
 - Inputs: accepted sibling intent and sibling specification
 
-## Approach and changed-file manifest
+## Approach
 
 Use the existing ingredient validator in the save-button presentation/action and
 the parsed ingredient-list result at the snapshot-save transaction entry point.
 Preserve generic historical parsing and direct URL behavior. No dependency,
 schema, extraction, provider, auth or route-policy change.
+
+## Files that change
 
 Application files:
 
@@ -23,14 +26,14 @@ or deliberately historical setup needs adjustment; retain original assertions):
 
 - `tests/menu/store.test.ts`
 - `tests/menu/http.test.ts`
-- `tests/menu/validation.test.ts` (legacy compatibility assertions if needed)
+- `tests/menu/validation.test.ts`
 - `tests/menu/isolation.test.ts`
 - `tests/menu/ingredient-backfill.test.ts`
 - `tests/menu/curation-store.test.ts`
 - `tests/menu/curation.test.ts`
-- `tests/auth/chrome.ts` (default successful search-result fixture)
+- `tests/auth/chrome.ts`
 - `tests/menu/brave-search-browser.ts`
-- `tests/menu/browser.ts` (extend existing real Chrome harness for new cases)
+- `tests/menu/browser.ts`
 - `tests/menu/curation-browser.ts`
 - `tests/plans/generate.test.ts`
 - `tests/plans/store.test.ts`
@@ -48,11 +51,21 @@ or deliberately historical setup needs adjustment; retain original assertions):
 
 Feature documentation/evidence and org tracking:
 
-- `intent/recipe-search-ingredient-gate/{intent,spec,plan,verification}.md`
-- `org/reviews/*recipe-search-ingredient-gate*` (reports and screenshots)
-- `org/messages/*.md`, `org/status.yaml`, `org/memory/{events.jsonl,context.md}`
-- `org/loop/{config.yaml,state.yaml,history.jsonl}` and new prior-loop archive
-- `workflow-graph.yaml`, `gates/ledger.jsonl`
+- `intent/recipe-search-ingredient-gate/intent.md`
+- `intent/recipe-search-ingredient-gate/spec.md`
+- `intent/recipe-search-ingredient-gate/plan.md`
+- `intent/recipe-search-ingredient-gate/verification.md`
+- `org/reviews/*recipe-search-ingredient-gate*`
+- `org/messages/*.md`
+- `org/status.yaml`
+- `org/memory/events.jsonl`
+- `org/memory/context.md`
+- `org/loop/config.yaml`
+- `org/loop/state.yaml`
+- `org/loop/history.jsonl`
+- `org/loop/archive/weekly-plan-ingredients-before-recipe-search-ingredient-gate/*`
+- `workflow-graph.yaml`
+- `gates/ledger.jsonl`
 
 If another file must change, update this manifest and obtain bounded peer review
 before expanding implementation. No blanket application/test wildcard authority.
