@@ -48,14 +48,18 @@ export async function planDiscovery(seeds:ProjectedSeed[],{apiKey,model,signal,d
   if(signal.aborted)throw signal.reason;
   const input=JSON.stringify({seeds}),overhead=Buffer.byteLength(JSON.stringify({instructions:INSTRUCTIONS,schema:SCHEMA}));
   if(Buffer.byteLength(input)>24576||overhead>8192)throw new SearchError('SEARCH_FAILED');
-  const job=deadline(signal,Math.min(deadlineAt,now()+8000),now);
+  const jobDeadline=Math.min(deadlineAt,now()+8000),job=deadline(signal,jobDeadline,now);
   try{
     const query=await pool.run(job.signal,async()=>{
+      if(now()>=jobDeadline){job.cancel();throw job.signal.reason;}
       const response=await transport('https://api.openai.com/v1/responses',{method:'POST',redirect:'error',signal:job.signal,headers:{'Content-Type':'application/json',Authorization:`Bearer ${apiKey}`},body:JSON.stringify({model,store:false,reasoning:{effort:'low'},instructions:INSTRUCTIONS,input,max_output_tokens:1200,text:{format:{type:'json_schema',name:'recipe_discovery_plan',strict:true,schema:SCHEMA}}})});
       const value=await readProviderJson(response,job.signal);
       if(job.signal.aborted)throw job.signal.reason;
-      return buildDiscoveryQuery(seeds,modelOutput(value));
+      const query=buildDiscoveryQuery(seeds,modelOutput(value));
+      if(now()>=jobDeadline){job.cancel();throw job.signal.reason;}
+      return query;
     });
+    if(now()>=jobDeadline)job.cancel();
     if(job.signal.aborted)throw job.signal.reason;
     return {query,bytes:Buffer.byteLength(input)+overhead};
   }catch(error){if(signal.aborted)throw signal.reason;if(job.signal.aborted)throw job.signal.reason;throw error instanceof SearchError?error:new SearchError('SEARCH_FAILED');}

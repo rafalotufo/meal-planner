@@ -40,3 +40,10 @@ test('planner deadline includes queue wait and queued expiry starts no transport
  const pending=planDiscovery(projectDiscoverySeeds(seeds.slice(0,1)),{apiKey:'fixture',model:'fixture',signal:new AbortController().signal,deadlineAt:Date.now()+60000,pool,transport:async()=>{calls++;throw new Error('must not start');}});
  const rejected=assert.rejects(pending,/SEARCH_TIMEOUT/);t.mock.timers.tick(8000);await rejected;release();await active;assert.equal(calls,0);
 });
+test('absolute planner deadline rejects an expired queue lease even before timer dispatch',async()=>{
+ let now=0,calls=0,release:()=>void=()=>{};const pool=new BoundedPool(1,1);
+ const active=pool.run(new AbortController().signal,()=>new Promise<void>(resolve=>{release=resolve;}));
+ const projected=projectDiscoverySeeds(seeds.slice(0,1));
+ const pending=planDiscovery(projected,{apiKey:'fixture',model:'fixture',signal:new AbortController().signal,deadlineAt:60000,pool,now:()=>now,transport:async()=>{calls++;return Response.json(response({interests:[{seedId:projected[0].id,searchTerms:'rice'}]}));}});
+ const result=assert.rejects(pending,/SEARCH_TIMEOUT/);now=8001;release();await active;await result;assert.equal(calls,0);
+});

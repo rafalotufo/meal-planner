@@ -49,5 +49,8 @@ test('real guarded discovery HTTP runs one fixture pipeline, protects all method
   const page=await(await jar.request(server.origin,'/api/menu')).json();assert.equal(page.entries.length,2,'discovery itself never saves');
   assert.equal((await post(server.origin,jar,'/api/menu',result.recommendations[0].recipe)).status,200);
   const saved=await(await jar.request(server.origin,'/api/menu')).json();assert.equal(saved.entries.length,3);assert.equal('seedId' in saved.entries[0].recipe,false);assert.equal('reason' in saved.entries[0].recipe,false);
+  const owner=await fixture.open();try{await owner.execute("DELETE FROM app_users WHERE google_subject='fixture-user'");}finally{await owner.close();}
+  assert.equal((await post(server.origin,jar,path,body)).status,403);
+  assert.deepEqual(counts,before,'lost current family admission cannot start effects');
  }finally{await server?.stop();await fixture.cleanup();await new Promise<void>((resolve,reject)=>publisher.close(error=>error?reject(error):resolve()));}
 });
