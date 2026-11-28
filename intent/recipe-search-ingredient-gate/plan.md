@@ -2,7 +2,8 @@
 
 - Author: architect (combined design/build planning turn under org protocol)
 - Date: 2026-11-28
-- Status: Proposed for independent peer review before code
+- Status: Approved for local implementation under org peer review
+- Independent review: `org/reviews/design-recipe-search-ingredient-gate-001.md` (source `f767a11`)
 - Inputs: accepted sibling intent and sibling specification
 
 ## Approach and changed-file manifest

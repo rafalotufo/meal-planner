@@ -2,7 +2,8 @@
 
 - Author: architect
 - Date: 2026-11-28
-- Status: Proposed for independent peer review
+- Status: Approved for local implementation under org peer review
+- Independent review: `org/reviews/design-recipe-search-ingredient-gate-001.md` (source `f767a11`)
 - Input: accepted sibling `intent.md` (PM `fa07fb2`)
 
 ## Outcome and contract
