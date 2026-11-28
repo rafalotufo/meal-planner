@@ -2,7 +2,8 @@
 
 - Author: architect
 - Date: 2026-11-27
-- Status: Proposed; independent approval required before implementation
+- Status: Approved
+- Independent review: `org/reviews/design-weekly-plan-ingredients-grants-001.md` (source `40db2a7`, review `315cdcb`)
 - Applies to: sibling spec V1 migration section and plan slice2
 
 The original design incorrectly assumed that existing menu grants covered UPDATE

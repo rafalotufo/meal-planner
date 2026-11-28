@@ -4,6 +4,7 @@
 - Date: 2026-11-27
 - Status: Approved
 - Independent review: `org/reviews/design-weekly-plan-ingredients-001.md` (source `d0adba0`, review `2a44845`)
+- Grant amendment review: `org/reviews/design-weekly-plan-ingredients-grants-001.md` (source `40db2a7`, review `315cdcb`)
 - Inputs: accepted sibling intent (`481700f`, backfill amendment `bd7ba94`) and sibling specification V1
 - Gate: independent approval before application/migration implementation
 
