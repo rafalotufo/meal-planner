@@ -174,6 +174,24 @@ def replace_ids(text, mapping):
     return re.sub(r'(?<![A-Za-z0-9_-])(?:' + '|'.join(re.escape(x) for x in sorted(mapping, key=len, reverse=True)) + r')(?![A-Za-z0-9_-])', lambda m: mapping[m.group()], text) if mapping else text
 
 
+
+def review_union(main_status, feature_status):
+    queue = lambda text: [line for line in text.splitlines() if line.startswith('  - { id:')]
+    main_queue, feature_queue = queue(main_status), queue(feature_status)
+    by_id = {re.search(r'id: ([^,]+)', line)[1]: line for line in main_queue}
+    additions, mapping = [], []
+    for line in feature_queue:
+        original = re.search(r'id: ([^,]+)', line)[1]
+        target = original
+        if original in by_id and by_id[original] != line:
+            target = 'import-recipe-discovery-' + original
+            fail(target not in by_id, 'review alias collision')
+        if original not in by_id or target != original:
+            additions.append(line.replace('id: ' + original + ',', 'id: ' + target + ',', 1))
+        mapping.append({'original_id': original, 'canonical_id': target})
+    return main_queue + additions, mapping
+
+
 def reconcile(root):
     base = root / BASE
     manifest = verify_archives(root, True)
@@ -240,21 +258,9 @@ def reconcile(root):
     # Status YAML has one-line queue records: preserve exact main entries, append distinct feature records.
     main_status = (base / 'main/org/status.yaml').read_text()
     feature_status = (base / 'operational-feature/org/status.yaml').read_text()
-    queue = lambda text: [line for line in text.splitlines() if line.startswith('  - { id:')]
-    main_queue, feature_queue = queue(main_status), queue(feature_status)
-    by_id = {re.search(r'id: ([^,]+)', line)[1]: line for line in main_queue}
-    additions, review_map = [], []
-    for line in feature_queue:
-        review_id = re.search(r'id: ([^,]+)', line)[1]
-        target = review_id
-        if review_id in by_id and by_id[review_id] != line:
-            target = 'import-recipe-discovery-' + review_id
-            fail(target not in by_id, 'review alias collision')
-        if review_id not in by_id or target != review_id:
-            additions.append(line.replace('id: ' + review_id + ',', 'id: ' + target + ',', 1))
-        review_map.append({'original_id': review_id, 'canonical_id': target})
+    combined_queue, review_map = review_union(main_status, feature_status)
     header = feature_status.split('review_queue:')[0]
-    (root / 'org/status.yaml').write_text(header + 'review_queue:\n' + '\n'.join(main_queue + additions) + '\n')
+    (root / 'org/status.yaml').write_text(header + 'review_queue:\n' + '\n'.join(combined_queue) + '\n')
     dump(base / 'review-map.json', review_map)
     verify(root, check_git=True)
 
@@ -301,12 +307,11 @@ def verify(root, check_git=True):
              and (root / entry['path']).read_bytes() == after, 'feature reference remap changed')
     # All captured feature reviews must remain present under their documented alias.
     status = (root / 'org/status.yaml').read_text()
-    maps = load(base / 'review-map.json')
     source_status = (base / 'operational-feature/org/status.yaml').read_text()
-    source_ids = re.findall(r'^  - \{ id: ([^,]+)', source_status, re.M)
-    fail([r['original_id'] for r in maps] == source_ids, 'review mapping incomplete')
-    for row in maps:
-        fail(f'id: {row["canonical_id"]},' in status, 'lost operational review')
+    combined_queue, expected_map = review_union((base / 'main/org/status.yaml').read_text(), source_status)
+    fail(load(base / 'review-map.json') == expected_map, 'review alias/origin mapping changed')
+    for line in combined_queue:
+        fail(line in status.splitlines(), 'lost or changed original review semantics')
     for path in (base / 'operational-feature/org/loop').glob('*'):
         if path.is_file():
             fail((root / 'org/loop' / path.name).read_bytes() == path.read_bytes(), 'completed feature loop changed')

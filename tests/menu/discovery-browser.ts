@@ -18,7 +18,8 @@ try {
   await browser.navigate(`${server.origin}/sign-in`);
   await browser.click('button');
   await browser.waitFor("location.pathname === '/' && Boolean(document.querySelector('#recipe-query'))", 'member home');
-  const recipes = ['Sloppy Joe Stuffed Peppers', 'Mushroom Risotto', 'Italian Sausage & Ricotta Stuffed Shells', 'Roasted Carrots', 'Tomato Pasta', 'Chickpea Stew', 'Garlic Bread'].map((title, index) => ({ title, sourceUrl: `https://example.test/discovery-seed-${index}`, imageUrl: null, summary: `${title} prepared for a family meal.`, time: null }));
+  const ingredientLines = [['4 bell peppers','1 pound beef','1 cup tomato sauce'],['1 cup arborio rice','1 cup mushrooms','2 cups stock'],['12 jumbo pasta shells','1 pound Italian sausage','1 cup ricotta','1 cup marinara'],['4 carrots','1 tablespoon olive oil'],['1 pound pasta','2 cups tomatoes'],['1 can chickpeas','2 cups broth'],['1 baguette','2 cloves garlic','2 tablespoons butter']];
+  const recipes = ['Sloppy Joe Stuffed Peppers', 'Mushroom Risotto', 'Italian Sausage & Ricotta Stuffed Shells', 'Roasted Carrots', 'Tomato Pasta', 'Chickpea Stew', 'Garlic Bread'].map((title, index) => ({ title, sourceUrl: `https://example.test/discovery-seed-${index}`, imageUrl: null, summary: `${title} prepared for a family meal.`, time: null, ingredientList: {lines:ingredientLines[index],yield:'4 servings'} }));
   assert.deepEqual(await browser.evaluate(`Promise.all(${JSON.stringify(recipes)}.map(async recipe => (await fetch('/api/menu',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(recipe)})).status))`), Array(7).fill(200));
   await browser.navigate(`${server.origin}/menu`);
   await browser.waitFor("document.querySelectorAll('[data-menu-entry]').length === 7", 'saved seeds');
@@ -52,13 +53,13 @@ try {
   const selected = await browser.evaluate<{id:string;title:string}[]>("Array.from(document.querySelectorAll('[data-discovery-checkbox]:checked'),input=>({id:input.value,title:input.closest('[data-menu-entry]').querySelector('h4').textContent}))");
   const orderedSeeds = ['Sloppy Joe Stuffed Peppers', 'Italian Sausage & Ricotta Stuffed Shells'].map(title => selected.find(seed => seed.title === title)!);
   const response = { seeds: orderedSeeds, recommendations: [
-    { recipe: { title: 'Beef Taco Skillet', sourceUrl: 'https://example.test/discovery-beef-tacos', imageUrl: null, summary: 'Beef, beans and warm corn tortillas.', time: {kind:'total',text:'20 minutes'} }, seedId: orderedSeeds[0].id, reason: 'Savoury beef carries over from the stuffed peppers into a different meal.' },
-    { recipe: { title: 'Sausage Pasta Skillet', sourceUrl: 'https://example.test/discovery-sausage-pasta', imageUrl: null, summary: 'Sausage and pasta with a creamy tomato sauce.', time: {kind:'total',text:'10 minutes'} }, seedId: orderedSeeds[1].id, reason: 'Rich sausage and creamy pasta offer a different preparation from stuffed shells.' },
+    { recipe: { title: 'Beef Taco Skillet', sourceUrl: 'https://example.test/discovery-beef-tacos', imageUrl: null, summary: 'Beef, beans and warm corn tortillas.', time: {kind:'total',text:'20 minutes'}, ingredientList:null }, seedId: orderedSeeds[0].id, reason: 'Savoury beef carries over from the stuffed peppers into a different meal.' },
+    { recipe: { title: 'Sausage Pasta Skillet', sourceUrl: 'https://example.test/discovery-sausage-pasta', imageUrl: null, summary: 'Sausage and pasta with a creamy tomato sauce.', time: {kind:'total',text:'10 minutes'}, ingredientList:{lines:['1 pound sausage','1 pound pasta','1 cup tomatoes','1 cup cream'],yield:'4 servings'} }, seedId: orderedSeeds[1].id, reason: 'Rich sausage and creamy pasta offer a different preparation from stuffed shells.' },
   ] };
   for (const width of [320, 1440]) {
     await browser.viewport(width);
     await browser.evaluate("document.querySelector('[data-discovery-instructions]').scrollIntoView({block:'start'})");
-    await browser.screenshot(`org/reviews/recipe-discovery-diversity-selection-${width}.png`);
+    await browser.screenshot(`org/reviews/recipe-discovery-main-integration-selection-${width}.png`);
   }
   browser.replyNext('/api/menu?discover=recipes', 200, response, 1500);
   await browser.click('[data-find-discovery]');
@@ -79,10 +80,18 @@ try {
   assert.equal(await browser.evaluate("document.body.innerText.includes('Sloppy Joe Stuffed Peppers') && document.body.innerText.includes('Italian Sausage & Ricotta Stuffed Shells')"), true, 'both selected recipe contexts remain visible');
   assert.equal(await browser.evaluate("document.querySelectorAll('[data-recommendation-reason]').length"), 2, 'result connections are shown');
   assert.equal(await browser.evaluate("Boolean(document.querySelector('select')) && Boolean(document.querySelector('button[aria-pressed]'))"), true, 'real shared filter and sort controls');
+  const missingSelector = '[data-save-recipe][aria-label="Add to menu: Beef Taco Skillet"]';
+  assert.equal(await browser.evaluate(`document.querySelector('${missingSelector}').disabled`),true,'missing ingredient result stays visible but cannot be saved');
+  assert.equal(await browser.evaluate(`document.querySelector('${missingSelector}').closest('article').innerText.includes('Ingredient list not found. This recipe cannot be added to your menu.')`),true,'unavailable save explains the missing published list');
+  const saveRequests = () => browser!.requestDetails.filter(item=>new URL(item.url).pathname==='/api/menu'&&!new URL(item.url).search&&item.postData).length;
+  const beforeDisabledClick=saveRequests();await browser.click(missingSelector);
+  assert.equal(saveRequests(),beforeDisabledClick,'disabled missing-ingredient button sends no save');
   for (const width of [320, 1440]) {
     await browser.viewport(width);
     await browser.evaluate("document.querySelector('#notebook-title').scrollIntoView({block:'start'})");
-    await browser.screenshot(`org/reviews/recipe-discovery-diversity-results-${width}.png`);
+    await browser.screenshot(`org/reviews/recipe-discovery-main-integration-results-${width}.png`);
+    await browser.evaluate(`document.querySelector('${missingSelector}').closest('article').scrollIntoView({block:'center'})`);
+    await browser.screenshot(`org/reviews/recipe-discovery-main-integration-missing-ingredients-${width}.png`);
   }
   await browser.click('button[aria-pressed="false"]');
   await browser.waitFor("document.querySelectorAll('[data-save-recipe]').length === 1", 'shared pasta filter');
@@ -119,11 +128,11 @@ try {
   await browser.waitFor("document.querySelectorAll('[data-discovery-checkbox]:checked').length === 1 && document.body.innerText.includes('Some selected recipes are no longer available')", 'refresh prunes removed seed and announces it');
   const unexpected = browser.errors.filter(error => !/Failed to load resource: the server responded with a status of (404|502)\b/.test(error));
   assert.deepEqual(unexpected, []);
-  console.log('Chrome discovery variety: distinct beef-taco/sausage-pasta cards, normal absence, activation/order/cap/cancel/focus, mixed tastes, cancellation/retry, shared results/filter/save, transient rationale,320/1440 no overflow passed.');
+  console.log('Chrome discovery variety: distinct beef-taco/sausage-pasta cards, normal absence, activation/order/cap/cancel/focus, mixed tastes, cancellation/retry, shared results/filter/save, missing-ingredient disabled explanation/no-save, transient rationale,320/1440 no overflow passed.');
 } catch (error) {
   failed = true;
   if (browser) {
-    await browser.screenshot('org/reviews/recipe-discovery-diversity-browser-failure.png');
+    await browser.screenshot('org/reviews/recipe-discovery-main-integration-browser-failure.png');
     console.error(await browser.evaluate('document.body.innerText'));
   }
   throw error;

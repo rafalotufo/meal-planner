@@ -43,15 +43,17 @@ test('real guarded discovery HTTP groups early equivalent meals, retains later d
    json({status:'completed',output:[{type:'message',content:[{type:'output_text',text:JSON.stringify(value)}]}]});return;
   }
   counts.source++;const dish=dishes[urls.indexOf('https://recipes.example.test'+path)];assert.ok(dish,'only observed publisher URLs may be loaded');
-  res.setHeader('Content-Type','text/html; charset=utf-8');res.end(`<html><head><script type="application/ld+json">${JSON.stringify({'@type':'Recipe',url:'https://recipes.example.test'+path,name:dish.title,recipeIngredient:dish.ingredients,recipeInstructions:dish.method})}</script></head><body><main><h1>${dish.title}</h1></main></body></html>`);
+  res.setHeader('Content-Type','text/html; charset=utf-8');
+  if(dish.key==='beef-potatoes'){res.end(`<html><body><main><h1>${dish.title}</h1><h2>Ingredients</h2><p>${dish.ingredients.join('. ')}</p><h2>Instructions</h2><p>${dish.method}</p></main></body></html>`);return;}
+  res.end(`<html><head><script type="application/ld+json">${JSON.stringify({'@type':'Recipe',url:'https://recipes.example.test'+path,name:dish.title,recipeIngredient:dish.ingredients,recipeInstructions:dish.method})}</script></head><body><main><h1>${dish.title}</h1></main></body></html>`);
  });
  await new Promise<void>(resolve=>publisher.listen(0,'127.0.0.1',resolve));const address=publisher.address();assert.ok(address&&typeof address!=='string');
  const fixture=await restrictedMenuDatabase();let server:Awaited<ReturnType<typeof startServer>>|undefined;
  try{
   server=await startServer({DATABASE_URL:fixture.runtimeUrl,CURATION_FIXTURE_ORIGIN:`http://127.0.0.1:${address.port}`},true,false,process.env.MENU_TEST_BUILD_DIRECTORY,[new URL('./discovery-network.ts',import.meta.url).pathname]);
   const jar=new CookieJar();await signInWithGoogle(server.origin,jar);assert.equal((await provision(server.origin,jar)).status,200);
-  const seed=(n:number)=>({title:n?'Italian Sausage & Ricotta Stuffed Shells':'Sloppy Joe Stuffed Peppers',summary:n?'Baked pasta shells filled with sausage and ricotta.':'Bell peppers filled with savoury beef and tomato sauce.',sourceUrl:`https://recipes.example.test/seed-${n}`,imageUrl:null,time:null});
-  const entries=[];for(let n=0;n<2;n++)entries.push((await(await post(server.origin,jar,'/api/menu',seed(n))).json()).entry);
+  const seed=(n:number)=>({title:n?'Italian Sausage & Ricotta Stuffed Shells':'Sloppy Joe Stuffed Peppers',summary:n?'Baked pasta shells filled with sausage and ricotta.':'Bell peppers filled with savoury beef and tomato sauce.',sourceUrl:`https://recipes.example.test/seed-${n}`,imageUrl:null,time:null,ingredientList:{lines:n?dishes[0].ingredients:['4 bell peppers','1 pound beef','1 cup tomato sauce'],yield:'4 servings'}});
+  const entries=[];for(let n=0;n<2;n++){const saved=await post(server.origin,jar,'/api/menu',seed(n));assert.equal(saved.status,200);entries.push((await saved.json()).entry);}
   const path='/api/menu?discover=recipes',body={recipeIds:entries.map(entry=>entry.id)};
   const response=await post(server.origin,jar,path,body);assert.equal(response.status,200);
   for(const [key,value]of[['x-frame-options','DENY'],['x-content-type-options','nosniff'],['referrer-policy','no-referrer']])assert.equal(response.headers.get(key),value);
@@ -62,6 +64,9 @@ test('real guarded discovery HTTP groups early equivalent meals, retains later d
   assert.ok(result.recommendations.some(item=>item.recipe.title==='Creamy Sausage Polenta'),'later relevant dishes survive the early alias pool');
   assert.ok(result.recommendations.some(item=>item.recipe.sourceUrl===urls[0]),'first observed equivalent publisher is retained');
   assert.deepEqual(counts,{planner:1,brave:1,grouping:1,curator:6,source:20});
+  const available=result.recommendations.filter(item=>item.recipe.ingredientList),missing=result.recommendations.filter(item=>!item.recipe.ingredientList);
+  assert.equal(available.length,5);assert.equal(missing.length,1,'source-evidenced recipe remains visible without a structured published ingredient list');assert.equal(missing[0].recipe.title,'Sloppy Joe Baked Potatoes');
+  for(const item of available)assert.deepEqual(item.recipe.ingredientList?.lines,dishes[urls.indexOf(item.recipe.sourceUrl)].ingredients,'save data preserves complete published source lines');
   const before={...counts};
   assert.equal((await post(server.origin,new CookieJar(),path,body)).status,401);
   assert.equal((await jar.request(server.origin,path,{method:'GET'})).status,400);
@@ -74,7 +79,9 @@ test('real guarded discovery HTTP groups early equivalent meals, retains later d
   const foreign=new CookieJar();await signInWithGoogle(server.origin,foreign,'second-member');await provision(server.origin,foreign);assert.equal((await post(server.origin,foreign,path,body)).status,400);
   assert.deepEqual(counts,before,'invalid or foreign requests never start model/source effects');
   const page=await(await jar.request(server.origin,'/api/menu')).json();assert.equal(page.entries.length,2,'discovery itself never saves');
-  assert.equal((await post(server.origin,jar,'/api/menu',result.recommendations[0].recipe)).status,200);
+  assert.equal((await post(server.origin,jar,'/api/menu',missing[0].recipe)).status,400,'forged unavailable-ingredient save is rejected');
+  assert.equal((await(await jar.request(server.origin,'/api/menu')).json()).entries.length,2,'rejected save never writes');
+  assert.equal((await post(server.origin,jar,'/api/menu',available[0].recipe)).status,200);
   const saved=await(await jar.request(server.origin,'/api/menu')).json();assert.equal(saved.entries.length,3);assert.equal('seedId' in saved.entries[0].recipe,false);assert.equal('reason' in saved.entries[0].recipe,false);
   const owner=await fixture.open();try{await owner.execute("DELETE FROM app_users WHERE google_subject='fixture-user'");}finally{await owner.close();}
   assert.equal((await post(server.origin,jar,path,body)).status,403);

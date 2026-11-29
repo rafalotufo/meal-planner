@@ -97,6 +97,16 @@ class DiscoveryMainPreservationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.verify()
 
+    def test_wrong_review_alias_rejected(self):
+        self.mutate_json('review-map.json', lambda rows: rows[-1].update(canonical_id=rows[0]['canonical_id']))
+        with self.assertRaises(ValueError):
+            self.verify()
+
+    def test_missing_reference_remap_rejected(self):
+        self.mutate_json('reference-remaps.json', lambda rows: rows.pop())
+        with self.assertRaises(ValueError):
+            self.verify()
+
     def test_valid_later_append_preserved(self):
         ledger = self.root / 'gates/ledger.jsonl'
         rows = [json.loads(x) for x in ledger.read_text().splitlines()]

@@ -2,20 +2,38 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { randomUUID } from 'node:crypto';
 import { provisionFamily } from '../../lib/family-store.ts';
-import { saveMenuRecipe, saveMenuRecipeUrl } from '../../lib/menu/store.ts';
+import { listMenuRecipes, saveMenuRecipe, saveMenuRecipeUrl } from '../../lib/menu/store.ts';
 import { resolveDiscoverySeeds, createDiscoveryHandler } from '../../lib/menu/discovery.ts';
 import { createSearchHandler } from '../../lib/recipes/search.ts';
 import { RequestBudget } from '../../lib/recipes/request-budget.ts';
 import { restrictedMenuDatabase } from './database.ts';
 const identity={googleSubject:'discovery-owner',email:'discovery.member@gmail.com',emailVerified:true as const};
 const allowed=[identity.email];
-const recipe={title:'Wings',summary:'Fry seasoned chicken.',sourceUrl:'https://example.test/wings',imageUrl:null,time:null};
+const recipe={title:'Wings',summary:'Fry seasoned chicken.',sourceUrl:'https://example.test/wings',imageUrl:null,time:null,ingredientList:{lines:['2 chicken wings','1 cup flour'],yield:'4 servings'}};
+test('discovery preserves ingredient-gated saves and readable legacy NULL snapshots',async()=>{
+ const fixture=await restrictedMenuDatabase(),db=await fixture.open();
+ try{
+  await provisionFamily(db,identity,allowed,false);
+  const ingredientList={lines:['2 chicken wings','1 cup flour'],yield:'4 servings'};
+  const saved=await saveMenuRecipe(db,identity,allowed,{...recipe,ingredientList});
+  assert.deepEqual(saved.entry.recipe.ingredientList,ingredientList);
+  const noList={title:'Unavailable ingredients',summary:'A readable recipe without a complete published list.',sourceUrl:'https://example.test/discovery-no-ingredients',imageUrl:null,time:null};
+  for(const value of [noList,{...noList,ingredientList:null},{...noList,ingredientList:{lines:[],yield:null}}])await assert.rejects(saveMenuRecipe(db,identity,allowed,value),{status:400});
+  assert.equal(Number((await db.one<{n:string}>('SELECT count(*) AS n FROM menu_recipes'))?.n),1,'forged unavailable saves never write');
+  // Represent an older readable row in this owned fixture, not a new-save bypass.
+  await db.execute('UPDATE menu_recipes SET ingredient_list=NULL WHERE id=$1',[saved.entry.id]);
+  const menu=await listMenuRecipes(db,identity,allowed);assert.equal(menu.entries.length,1);assert.equal(menu.entries[0].recipe.ingredientList,undefined);
+  const [legacy]=await resolveDiscoverySeeds(db,identity,allowed,[saved.entry.id]);assert.equal(legacy.recipe.title,recipe.title);assert.equal(legacy.recipe.ingredientList,undefined);
+  await assert.rejects(saveMenuRecipe(db,identity,allowed,{...recipe,ingredientList:null}),{status:400});
+  assert.equal(Number((await db.one<{n:string}>('SELECT count(*) AS n FROM menu_recipes'))?.n),1);
+ }finally{await db.close();await fixture.cleanup();}
+});
 test('discovery resolves only current ready same-family seeds in requested order without writes',async()=>{
  const fixture=await restrictedMenuDatabase();const db=await fixture.open();
  try{
   await provisionFamily(db,identity,allowed,false);
   const first=(await saveMenuRecipe(db,identity,allowed,recipe)).entry;
-  const second=(await saveMenuRecipe(db,identity,allowed,{...recipe,title:'Risotto',sourceUrl:'https://example.test/risotto'})).entry;
+  const second=(await saveMenuRecipe(db,identity,allowed,{...recipe,title:'Risotto',summary:'Simmer rice with mushrooms and stock.',sourceUrl:'https://example.test/risotto',ingredientList:{lines:['1 cup arborio rice','2 cups stock','1 cup mushrooms'],yield:'2 servings'}})).entry;
   assert.deepEqual((await resolveDiscoverySeeds(db,identity,allowed,[second.id,first.id])).map(seed=>seed.recipe.title),['Risotto','Wings']);
   for(const ids of [[first.id,randomUUID()],[first.id,first.id],[],['bad']])await assert.rejects(resolveDiscoverySeeds(db,identity,allowed,ids),{status:400});
   await assert.rejects(resolveDiscoverySeeds(db,identity,[],[first.id]),{status:403});
@@ -48,7 +66,7 @@ test('discovery handler resolves trusted seeds, rejects denied input before effe
  try{
   await provisionFamily(db,identity,allowed,false);const entry=(await saveMenuRecipe(db,identity,allowed,recipe)).entry;
   const origin='http://127.0.0.1:3000',budget=new RequestBudget();
-  const handler=createDiscoveryHandler({getDatabase:async()=>db,allowed,origin:()=>origin,budget,getProvider:()=>({discover:async seeds=>{calls++;assert.deepEqual(seeds,[{id:entry.id,recipe:entry.recipe}]);return [{recipe:{...recipe,title:'Karaage',sourceUrl:'https://example.test/karaage'},seedId:entry.id,reason:'Crisp savoury chicken.'}];}})});
+  const handler=createDiscoveryHandler({getDatabase:async()=>db,allowed,origin:()=>origin,budget,getProvider:()=>({discover:async seeds=>{calls++;assert.deepEqual(seeds,[{id:entry.id,recipe:entry.recipe}]);return [{recipe:{...recipe,title:'Karaage',summary:'Marinate chicken in soy sauce, coat with potato starch and fry.',sourceUrl:'https://example.test/karaage',ingredientList:{lines:['1 pound chicken thighs','2 tablespoons soy sauce','1 cup potato starch'],yield:'4 servings'}},seedId:entry.id,reason:'Crisp savoury chicken.'}];}})});
   const request=(ids:unknown)=>new Request(origin+'/api/menu?discover=recipes',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({recipeIds:ids})});
   const success=await handler(request([entry.id]),identity);assert.equal(success.status,200);assert.equal((await success.json()).recommendations[0].recipe.title,'Karaage');assert.equal(calls,1);
   for(const ids of [[],[entry.id,entry.id],[randomUUID()]])assert.equal((await handler(request(ids),identity)).status,400);
