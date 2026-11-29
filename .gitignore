@@ -36,3 +36,7 @@ local/
 
 # Generated server-only verification build policy
 .verification/
+
+.worktreeinclude
+
+lib/allowed-google-emails.json
