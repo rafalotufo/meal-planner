@@ -9,8 +9,8 @@ intent/t-rex-challenge/intent.md
 ## Loop
 
 - status: in_progress
-- turn: 2
-- phase: design_review
+- turn: 3
+- phase: implement
 - stop_reason: None
 
 ## Agents
@@ -19,7 +19,7 @@ intent/t-rex-challenge/intent.md
 - memory-keeper: idle (unassigned)
 - orchestrator: busy (recipe-discovery-main-integration)
 - product-manager: idle (unassigned)
-- reviewer: busy (intent/t-rex-challenge/plan.md)
+- reviewer: idle (unassigned)
 - security-researcher: idle (unassigned)
 - senior-developer: idle (unassigned)
 
@@ -151,6 +151,7 @@ intent/t-rex-challenge/intent.md
 - reviewer-0059 reviewer -> orchestrator review: Request one source-parser correction in Brave implementation
 - reviewer-0061 reviewer -> orchestrator review: Final Brave source e14feec approved after both corrections
 - reviewer-0075 reviewer -> orchestrator review: Recipe discovery design approved after byte reservation correction
+- reviewer-0080 reviewer -> orchestrator review: Approve T-Rex challenge design for test-first implementation
 - security-researcher-0031 security-researcher -> orchestrator review: Login session expiration local security approval
 - security-researcher-0033 security-researcher -> orchestrator status: Provider error-body cleanup checkpoint resolved
 - security-researcher-0034 security-researcher -> orchestrator status: Brave core implementation consultation complete
@@ -175,10 +176,11 @@ intent/t-rex-challenge/intent.md
 
 - intent/t-rex-challenge/intent.md (759fd138f86f7021e4244f5e59f41be311ba7561f892e5d344ed92db487a3128)
 - intent/t-rex-challenge/plan.md (fab4a9943b646165e3ca05e9422749d435052bf717cc4c305d03059cd7bb5ab0)
+- org/reviews/design-t-rex-challenge-001.md (dfeead45978b598423dcb855d4b06d9575692f7bab8759958a0b8d016a9fa492)
 
 ## Next action
 
-architect:design_and_plan
+reviewer:review_design
 
 ## Last digest source
 
