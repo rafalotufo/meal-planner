@@ -19,7 +19,7 @@ intent/recipe-discovery-diversity/intent.md
 - memory-keeper: idle (unassigned)
 - orchestrator: busy (recipe-discovery-main-integration)
 - product-manager: idle (unassigned)
-- reviewer: busy (recipe-discovery-main-integration)
+- reviewer: idle (unassigned)
 - security-researcher: idle (unassigned)
 - senior-developer: busy (recipe-discovery-main-integration)
 
@@ -145,6 +145,7 @@ intent/recipe-discovery-diversity/intent.md
 - reviewer-0059 reviewer -> orchestrator review: Request one source-parser correction in Brave implementation
 - reviewer-0061 reviewer -> orchestrator review: Final Brave source e14feec approved after both corrections
 - reviewer-0075 reviewer -> orchestrator review: Recipe discovery design approved after byte reservation correction
+- reviewer-0079 reviewer -> orchestrator review: Combined discovery main code review approved
 - security-researcher-0031 security-researcher -> orchestrator review: Login session expiration local security approval
 - security-researcher-0033 security-researcher -> orchestrator status: Provider error-body cleanup checkpoint resolved
 - security-researcher-0034 security-researcher -> orchestrator status: Brave core implementation consultation complete
@@ -155,11 +156,11 @@ intent/recipe-discovery-diversity/intent.md
 
 ## Recent decisions
 
-- mem-0234 reviewer: Variety correction a8b1146 approved after 40 independent focused tests, four screenshot inspections and old-eleven-cap mutation with six expected failures/restored sixteen passes. Correct private build identity verified; root next-env unchanged. No live paid quality or human merge/release authority. (org/reviews/code-recipe-discovery-diversity-001.md)
 - mem-0235 orchestrator: Discovery variety correction complete: app e8c4a20, security 4bb9e96, code b33b166; 350 Node, 7 Python and Chrome pass. Human merge pending; user generated-file change preserved. (intent/recipe-discovery-diversity/completion.md)
 - mem-0236 reviewer: Operational main-integration plan1d1c406 peer-approved. Preserve main exact audit prefixes, fixed and operational feature exports, current aliases and private dirt; prove combined ingredient-save gate plus discovery in a new isolated build before independent final review and expected-tip main fast-forward. No new org turn or release authority. (org/reviews/design-recipe-discovery-main-integration-001.md)
 - mem-0237 reviewer: Operational expected-main amendment1b31b2c approved:9d20309 retains reviewed dropdown and exact prior210-record ledger prefix; actual original private patches/status/files metadata unchanged. New combined build and retained-week Chrome required before final reviews/expected-tip FF. No loop extension or release authority. (org/reviews/design-recipe-discovery-main-integration-001.md)
 - mem-0238 security-researcher: Combined integration securitya7f87db clear after final evidence;46Node13Python independent proofs, private/audit preservation. Owner expected-tip/main gate separate. (org/reviews/security-recipe-discovery-main-integration-001.md)
+- mem-0239 reviewer: Approved combined source 523113a after exact 22-file runtime union, Git-backed archives, 13 preservation tests, 4 discovery/store tests and prefix mutation; consumed final 497 Node/20 Python/4 Chrome evidence. Main update still requires fresh expected-tip/private-state checks; no loop turn added. (org/reviews/code-recipe-discovery-main-integration-001.md)
 
 ## Constraints
 
@@ -179,7 +180,7 @@ reviewer:review
 
 ## Last digest source
 
-- mem-0238 from org/reviews/security-recipe-discovery-main-integration-001.md
+- mem-0239 from org/reviews/code-recipe-discovery-main-integration-001.md
 
 <!-- machine:end -->
 
