@@ -2,7 +2,7 @@ version: 1
 agents:
   orchestrator: { status: busy, assignment: recipe-discovery-main-integration, last_report: "Discovery variety correction reviewed; 350 Node, 7 Python and Chrome pass; human merge pending" }
   product-manager: { status: idle, assignment: null, last_report: Accepted T-Rex challenge intent; five changes; architect next }
-  architect: { status: busy, assignment: intent/t-rex-challenge/spec.md, last_report: Prior solved diversity loop archived; available for new T-Rex design }
+  architect: { status: idle, assignment: null, last_report: T-Rex challenge V1 spec/plan ready for independent peer review; no code }
   senior-developer: { status: idle, assignment: null, last_report: Actual main9d→d651 FF succeeded;497Node20Python4Chrome; private state exact; audit-only sync next }
   security-researcher: { status: idle, assignment: null, last_report: Combined integration approveda7f87db;46Node13Python independent checks; final evidence consumed; no blocking findings }
   reviewer: { status: idle, assignment: null, last_report: org/reviews/code-recipe-discovery-main-integration-001.md }
