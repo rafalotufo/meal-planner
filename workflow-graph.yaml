@@ -24,7 +24,7 @@ nodes:
     stage: build
     artifact: recipe-discovery-diversity-implementation
     gate: code_owner_approve
-    status: pending
+    status: merged
     done_status: merged
   staging_acceptance:
     stage: deploy

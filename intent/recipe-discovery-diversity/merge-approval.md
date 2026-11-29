@@ -67,3 +67,22 @@ the implementation node to merged using this committed owner gate; a second
 expected-tip fast-forward may carry that audit-only outcome. Preserve the solved
 six-turn loop and all unrelated local edits. This operational authorization is
 local only and supplies no release approval.
+
+## Actual local main update
+
+On2026-11-29 UTC, after committed owner record `code_owner_approve-029` was
+verified, the developer executed:
+
+`git -C /Users/rafael/projects/meal-planner merge --ff-only --no-overwrite-ignore d6513b061f8953a154ff3d840859283ec4057cff`
+
+It exited0 and actually advanced main from
+`9d20309812fe732cd11453a20d62e089706774f2` to
+`d6513b061f8953a154ff3d840859283ec4057cff`. Immediate before/after checks proved
+original staged/unstaged/NUL-status snapshots, ignored private-file
+existence/type/mode/content and feature next-env file bytes/unstaged patch exact.
+Only after this effect was the implementation node advanced to merged using that
+committed owner record. The solved loop was not advanced or reinitialized.
+
+This result commit contains audit/status/memory only and is authorized for a
+second expected-tip fast-forward from d6513b0, with the same preservation checks.
+No push, hosted operation, deployment or user preview restart occurred.

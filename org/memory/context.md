@@ -21,7 +21,7 @@ intent/recipe-discovery-diversity/intent.md
 - product-manager: idle (unassigned)
 - reviewer: idle (unassigned)
 - security-researcher: idle (unassigned)
-- senior-developer: busy (recipe-discovery-main-integration)
+- senior-developer: idle (unassigned)
 
 ## Open messages
 
@@ -179,7 +179,7 @@ reviewer:review
 
 ## Last digest source
 
-- mem-0239 from org/reviews/code-recipe-discovery-main-integration-001.md
+- mem-0240 from intent/recipe-discovery-diversity/merge-approval.md
 
 <!-- machine:end -->
 

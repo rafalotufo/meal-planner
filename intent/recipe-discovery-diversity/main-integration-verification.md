@@ -1,6 +1,6 @@
 # Recipe discovery and current main — combined verification
 
-Status: combined implementation and verification complete; independent final review commits and expected-tip main update pending.
+Status: combined verification and independent reviews complete; actual owner-approved local main fast-forward succeeded. Audit-only outcome synchronization follows.
 
 ## Fixed sources and preservation
 
@@ -111,3 +111,17 @@ Owned fixture finally blocks awaited server/profile/database cleanup and all tes
 No schema/dependency/auth/Proxy/config changes were authored beyond the exact reviewed main/feature union; no hosted operation, paid/live call, user process stop/restart, root .next generation, push, deployment or main update occurred.
 
 Fixture model grouping/curation verifies bounded wiring, source association and representative selection; this is not live-model taste or semantic-quality proof. Chrome controls recommendation responses while exercising actual authenticated save/storage/UI. No live paid quality claim is made.
+
+## Actual merge delivery
+
+Security approvala7f87db and independent code approval76ac84c cleared the
+combined source; committed owner gate `code_owner_approve-029` approved76ac84c.
+The first actual expected-tip main fast-forward9d20309→d6513b061f8953a154ff3d840859283ec4057cff
+exited0 using `--ff-only --no-overwrite-ignore`. Exact private staged/unstaged/
+NUL-status/file checks and original feature next-env bytes+patch passed immediately
+before and after. Main's unrelated edits were neither staged nor restored.
+Implementation advanced to merged through committed029 only after this success.
+This audit-only result is subsequently synchronized by a second expected-tip
+fast-forward from d6513b0, checked before and afterward; its exact resulting SHA
+is delivered to the orchestrator. No new application change/check rerun, org loop
+turn, push, deployment, hosted effect or development preview action is implied.
