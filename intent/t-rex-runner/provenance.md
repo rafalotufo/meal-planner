@@ -1,9 +1,7 @@
-# T-Rex Runner — pinned provenance and reuse proposal
+# T-Rex Runner — pinned source and license provenance
 
-- Date inspected: 2026-11-24
-- Author: senior-developer
-- Status: Verified research facts; independent license review required before vendoring
-- Research files only: `/private/tmp/trex-provenance-pn4cn5jz`; no downloaded code executed and no game files added to the application.
+This record identifies the pinned upstream source, original sprite bytes, required
+notices and adapted code used by the application.
 
 ## Selected extraction
 
@@ -14,7 +12,7 @@ downloaded from raw.githubusercontent.com at that complete SHA, not gh-pages HEA
 The pinned index.js starts with the 2014 Chromium copyright, BSD reference and
 “extract from chromium source code by @liuwayong”. Pinned index.html:22–24
 references the two original sprite paths below. Its audio, HTML and scripts
-will not be shipped or executed.
+are not shipped or executed.
 
 | Pinned upstream path | Actual bytes | SHA-256 |
 | --- | ---: | --- |
@@ -26,16 +24,16 @@ will not be shipped or executed.
 Base URL for each exact file:
 `https://raw.githubusercontent.com/wayou/t-rex-runner/5455bfa408ec6b707c7300ff194b7390733a766d/`.
 
-## Sprites: exact bytes and proposed local destinations
+## Sprites: exact bytes and local destinations
 
-| Upstream path after base URL | PNG dimensions | Bytes | SHA-256 | Local destination after approval |
+| Upstream path after base URL | PNG dimensions | Bytes | SHA-256 | Local destination |
 | --- | --- | ---: | --- | --- |
 | assets/default_100_percent/100-offline-sprite.png | 1233×68 | 2,645 | `e306705c996676db01f4072ed3d6f33d89089a848ab0b2a0ba07a2d866ec309f` | public/games/t-rex/100-offline-sprite.png |
 | assets/default_200_percent/200-offline-sprite.png | 2441×130 | 3,244 | `b3011fd16e43cd860b9782c4eafe77c1cc40da2e0f6e2e5ea547d98d6efac879` | public/games/t-rex/200-offline-sprite.png |
 
 Dimensions were parsed from downloaded PNG IHDR bytes; SHA-256 is over the
-entire original file. Combined original sprites total 5,889 bytes. Copy bytes
-unchanged after approval; no reskin, recompression, data-URL or CDN delivery.
+entire original file. Combined original sprites total 5,889 bytes. Keep bytes
+unchanged; no reskin, recompression, data-URL or CDN delivery.
 Render only the original dinosaur, ground and single-small-cactus regions.
 The 2× sheet is not a naive doubling of every 1× source coordinate: preserve
 the upstream LDPI/HDPI source offsets and test their bounds.
@@ -92,54 +90,57 @@ The existing authenticated/static request policy protects local game images
 and notices too; do not make new public exceptions. Verify an authenticated
 user can open the notice and both images; anonymous access remains protected.
 
-## Proposed adaptation map (selected index.js line numbers)
+## Adaptation map (selected index.js line numbers)
 
 | Upstream symbols / ranges | Target | Retained or deliberately changed |
 | --- | --- | --- |
-| Runner.spriteDefinition, 163–188 | lib/t-rex-canvas.ts | Retain LDPI/HDPI TREX, HORIZON and CACTUS_SMALL offsets; no other sprite modes. |
+| Runner.spriteDefinition, 163–188 | lib/t-rex-canvas.ts | Retain LDPI/HDPI TREX, HORIZON, CACTUS_SMALL and CACTUS_LARGE offsets; no other sprite modes. |
 | checkForCollision/createAdjustedCollisionBox/boxCompare/CollisionBox, 1141–1266 | lib/t-rex-runner.ts | Typed immutable AABB helpers and original running hitboxes; no debug drawing or duck state. |
-| Obstacle.types CACTUS_SMALL, 1468–1484 | lib/t-rex-runner.ts and canvas module | Retain 17×35 cactus and collision boxes; fix size=1, deterministic safe gaps, no clusters/birds. |
+| Obstacle.types CACTUS_SMALL, 1468–1484, and CACTUS_LARGE in the same pinned Obstacle.types | lib/t-rex-runner.ts and canvas module | Retain original small/large crops and collision boxes; repeat small members for two/three-cactus clusters with deterministic bounded gaps; no birds. |
 | Trex.config/collisionBoxes/animFrames, 1562–1643 | lib/t-rex-runner.ts and canvas module | Retain 44×47 dinosaur, RUNNING hitboxes and running/jump/crash frames; omit waiting blink/duck/speed-drop. |
 | Trex.draw, 1721–1778 | lib/t-rex-canvas.ts | Adapt source-region drawImage math to owned canvas, fixed logical world and DPR-only backing scale. |
-| Trex.startJump/updateJump, 1788–1855 | lib/t-rex-runner.ts | Adapt vertical integration/landing; constant speed, fixed jump arc, no hold/release advantage; cap delta/substep and test solvability. |
+| Trex.startJump/updateJump, 1788–1855 | lib/t-rex-runner.ts | Adapt vertical integration/landing with held/released jump control and accelerating running speed; cap delta/substep and test solvability. |
 | HorizonLine dimensions/draw/update, 2406–2518 | lib/t-rex-canvas.ts | Retain 600×12 ground at logical y=127 and wrapping source segments; injected simulation distance, no singleton/global image. |
 
 Do not reuse Runner.instance_, document-level key/touch handlers, autoplay
 bootstrap at 2748–2752, audio, full-page/arcade/night mode or storage. React
 owns mounts, scoped events and request association; the instance-owned canvas
 controller owns loading, redraw, at-most-one RAF and idempotent disposal.
-At implementation, record exact adapted exports/line ranges against this map
-and flag any additional reused symbol for independent review.
+Keep adapted exports/line ranges attributable to this map and review any
+additional reused symbols with their applicable notices.
 
-## Reuse gate
+## Implemented adaptation
 
-Research resolves pinned bytes and historical license/sprite lineage. Nothing
-has been vendored yet. Independent code/security/license review must confirm
-the proposed notices and mapping before reuse, then recheck actual shipped
-files/hashes/notice access at final review. Any missing required notice or
-unresolved origin blocks vendoring; never silently fall back to mutable main.
-
-## Implemented adaptation — 2026-11-24
-
-Following plan/reuse approval, the two exact original PNGs and both full notices
-were copied to the proposed destinations. Native asset tests verify hashes,
+The two exact original PNGs and both full notices
+are included at the listed destinations. Native asset tests verify hashes,
 dimensions, entire license texts in the shipped notice and original extraction
 credit. No upstream JavaScript, HTML, audio or bootstrap was executed or shipped.
 
 - `lib/t-rex-runner.ts`: `RUNNING_BOXES`, `CACTUS_BOXES` and `hasCollision`
   adapt the mapped collision helpers/boxes; `jumpRunner`/`tickRunner` adapt jump
-  integration and landing. Intentional constants are 240px/s, -600px/s initial
-  jump velocity and 2160px/s² gravity, with fixed-arc integration, 50ms cap and
-  <=1000/60ms substeps. A seeded local generator replaces upstream randomness;
-  300–420px empty cactus gaps are each simulated as jumpable in tests.
+  integration and landing. Running speed increases from 240 to 330px/s at
+  5px/s² over 18 active seconds. Initial jump velocity is -600px/s with
+  2160px/s² gravity, an 80ms minimum press before release cutoff, a 50ms frame
+  cap and <=1000/60ms substeps. A seeded local generator replaces upstream
+  randomness, rotates opening variants between rounds and chooses 210–260px
+  tight gaps or 320–400px breathing gaps. Tests simulate catalog clearance,
+  discrete jump inputs and gap endpoints across the supported speeds.
 - `lib/t-rex-canvas.ts`: `SPRITE_LAYOUT` retains original LDPI/HDPI offsets;
-  `draw` uses mapped Trex frames (0/88/132/220), small cactus and HorizonLine
-  source regions/wrapping. `mountRunnerCanvas` replaces global singleton,
+  `draw` uses mapped Trex frames (0/88/132/220), small/large cactus and HorizonLine
+  source regions/wrapping; cluster members repeat the small crop without stretching.
+  `mountRunnerCanvas` replaces global singleton,
   listeners and images with one disposable instance. CSS fills available width
-  per Rafael's amendment; logical world and collision stay 600×150.
+  while logical world and collision stay 600×150.
 - `lib/t-rex-session.ts` and `app/t-rex-runner.tsx` contain new request/state and
   React integration rather than copied upstream lifecycle or page code.
 
+The large cactus uses the original pinned `spriteDefinition`/`Obstacle.types`
+crop at 1× (332,2,25,50) and 2× (652,2,50,100), with original collision boxes
+(0,12,7,38), (8,0,7,49) and (13,10,10,38). Small clusters repeat the existing
+17×35 crop and its boxes at 17px offsets. Acceleration, bounded gap selection,
+round mixing, minimum press/release cutoff and scoped input ownership are local
+adaptations. The sprite files, source pins and full BSD notices remain unchanged.
+
 Both adapted upstream-derived modules retain the original four-line header,
-full source pin and local full-notice reference. Final independent review must
-assess the shipped mapping/notices as well as the already-cleared proposal.
+full source pin and local full-notice reference. Changes to the adaptation must
+retain the applicable mapping, copyrights and complete notices.

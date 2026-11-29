@@ -23,4 +23,4 @@ What was run/read to reach the verdict: commands, outputs, files.
 
 Reviews feed the workflow: `approved` artifacts advance to the next gate;
 `changes` sends the artifact back to the writer. Unresolved disagreement after
-two rounds escalates to the CTO, then the CEO.
+two rounds escalates to the orchestrator, then the CEO.

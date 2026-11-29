@@ -1,13 +1,13 @@
 version: 1
-work_item: intent/t-rex-challenge/intent.md
-base_commit: a9ae79ad9fd731d3ba2082fcd32adeb296496d56
-turn: 6
-no_progress: 0
-phase: done
-status: solved
-last_input_hash: c5a4756b3ae01390a61487fa90bdcc7f31be43b7499df72c3409755815b997fe
-stop_reason: solved
-last_action: "reviewer:review"
-artifacts: [{"path": "intent/t-rex-challenge/intent.md", "sha256": "759fd138f86f7021e4244f5e59f41be311ba7561f892e5d344ed92db487a3128"}, {"path": "intent/t-rex-challenge/plan.md", "sha256": "fab4a9943b646165e3ca05e9422749d435052bf717cc4c305d03059cd7bb5ab0"}, {"path": "org/reviews/design-t-rex-challenge-001.md", "sha256": "dfeead45978b598423dcb855d4b06d9575692f7bab8759958a0b8d016a9fa492"}, {"path": "intent/t-rex-challenge/verification.md", "sha256": "c1b4a2a19a69cbbc44c3c772cdb2e3939264338ba64cd75a72caa9408963ff3b"}, {"path": "org/reviews/security-t-rex-challenge-001.md", "sha256": "663c369aa3724604b58ea592ed5f3d9d5f1aa403df096faba399a6932e6594a1"}, {"path": "org/reviews/code-t-rex-challenge-001.md", "sha256": "1fdc7fcbd9f95e452adf76f32fce6f8e35280b7ec7d5b9870cccd48bdda9f3cc"}]
-acceptance: [{"command": "git diff --check", "exit": 0, "pass": true}]
-updated_at: "2026-11-29T17:23:26Z"
+work_item: intent/application-documentation/intent.md
+base_commit: 672aec6f8b05ae6458ca4fce3af79538d5c61a8f
+turn: 3
+no_progress: 2
+phase: implement
+status: stalled
+last_input_hash: ad8a44951f51342937960fd3b334928c12297c96efe5f64c1abfd9e3e09db23e
+stop_reason: stalled
+last_action: "reviewer:review_design"
+artifacts: [{"path": "intent/application-documentation/intent.md", "sha256": "0f08e8150bda2dec28b8e96435f6dc64c8c9ae98e0e9c67d4238bd9949ebb97d"}, {"path": "intent/application-documentation/plan.md", "sha256": "6ae6d3f0fcbb921314f44d2e99630073aadaad244d2879d2cc5e0cfdd096e946"}]
+acceptance: [{"command": "git diff --check", "exit": 2, "pass": false}]
+updated_at: "2026-11-27T19:58:54Z"

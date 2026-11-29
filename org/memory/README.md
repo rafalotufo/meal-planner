@@ -1,16 +1,19 @@
 # Org memory
 
-`context.md` is the org's compact main context. `events.jsonl` is an
-append-only log of decisions, facts, constraints, and questions. Every event
-must cite a source (artifact, commit, or message id).
+`context.md` is the compact context for the active work item. `events.jsonl`, when
+present, is an append-only log of decisions, facts, constraints and questions.
+Every new event cites an actual artifact, commit or message; missing history does
+not imply an approval. Never fabricate events to make a gate pass.
+
+After recording a real decision, substitute its source path in this example:
 
 ```bash
 python3 scripts/org_memory.py add --kind decision --actor architect \
-  --text "Use an append-only ledger" --source intent/home-page/spec.md
+  --text '<actual decision>' --source 'intent/<feature-slug>/spec.md'
 python3 scripts/org_memory.py digest
 python3 scripts/org_memory.py check
 ```
 
-Keep `context.md` under 16 KB and 200 lines. Never store secrets or raw
-transcripts. The memory keeper curates the `## Curated notes` section; `digest`
-owns only the machine block.
+Keep context under16KB and200 lines. The memory keeper curates notes outside the
+machine block; `digest` owns that block. Never store secrets, raw transcripts or
+unsupported operational assertions. See [org protocol](../protocol.md).

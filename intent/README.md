@@ -5,7 +5,7 @@ lowercase kebab-case slug. Keep its intent and all specifications together:
 
 ```text
 intent/
-  home-page/
+  example-feature/
     intent.md
     spec.md
     plan.md
