@@ -1,40 +1,40 @@
-# Recipe discovery diversity correction under org peer-review and human merge/release gates.
-# Prior completed loop preserved in org/loop/archive/recipe-discovery-before-diversity-correction/.
+# T-Rex challenge under org peer-review and human merge/release gates.
+# Prior completed loop preserved in org/loop/archive/recipe-discovery-diversity-before-t-rex-challenge/.
 version: 1
 nodes:
   intent:
     stage: plan
-    artifact: intent/recipe-discovery-diversity/intent.md
+    artifact: intent/t-rex-challenge/intent.md
     gate: product_manager_review
     status: accepted
     done_status: accepted
   spec:
     stage: design
-    artifact: intent/recipe-discovery-diversity/spec.md
+    artifact: intent/t-rex-challenge/spec.md
     gate: peer_review
-    status: approved
+    status: not_started
     done_status: approved
   plan:
     stage: build
-    artifact: intent/recipe-discovery-diversity/plan.md
+    artifact: intent/t-rex-challenge/plan.md
     gate: peer_review
-    status: approved
+    status: not_started
     done_status: approved
   implementation:
     stage: build
-    artifact: recipe-discovery-diversity-implementation
+    artifact: t-rex-challenge-implementation
     gate: code_owner_approve
-    status: merged
+    status: not_started
     done_status: merged
   staging_acceptance:
     stage: deploy
-    artifact: intent/recipe-discovery-diversity/staging-validation.md
+    artifact: intent/t-rex-challenge/staging-validation.md
     gate: staging_acceptance
     status: not_started
     done_status: accepted
   release:
     stage: deploy
-    artifact: intent/recipe-discovery-diversity/release.md
+    artifact: intent/t-rex-challenge/release.md
     gate: release_authorization
     status: not_started
     done_status: done
