@@ -1,0 +1,13 @@
+version: 1
+work_item: intent/application-documentation/intent.md
+base_commit: 672aec6f8b05ae6458ca4fce3af79538d5c61a8f
+turn: 3
+no_progress: 2
+phase: implement
+status: stalled
+last_input_hash: ad8a44951f51342937960fd3b334928c12297c96efe5f64c1abfd9e3e09db23e
+stop_reason: stalled
+last_action: "reviewer:review_design"
+artifacts: [{"path": "intent/application-documentation/intent.md", "sha256": "0f08e8150bda2dec28b8e96435f6dc64c8c9ae98e0e9c67d4238bd9949ebb97d"}, {"path": "intent/application-documentation/plan.md", "sha256": "6ae6d3f0fcbb921314f44d2e99630073aadaad244d2879d2cc5e0cfdd096e946"}]
+acceptance: [{"command": "git diff --check", "exit": 2, "pass": false}]
+updated_at: "2026-11-27T19:58:54Z"
