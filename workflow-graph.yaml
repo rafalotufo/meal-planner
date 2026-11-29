@@ -1,5 +1,5 @@
 # Recipe card source links under org peer-review and human merge/release gates.
-# Prior completed loop preserved in org/loop/archive/recipe-discovery-before-diversity-correction/.
+# Prior completed loop preserved in org/loop/archive/recipe-discovery-diversity-before-card-links/.
 version: 1
 nodes:
   intent:
@@ -24,7 +24,7 @@ nodes:
     stage: build
     artifact: recipe-card-links-implementation
     gate: code_owner_approve
-    status: not_started
+    status: in_review
     done_status: merged
   staging_acceptance:
     stage: deploy

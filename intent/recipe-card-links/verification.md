@@ -57,3 +57,10 @@ archive and mixed-location rejection. No prior tests or audit proofs removed.
 
 Independent security and code review reports live under org/reviews/. This local
 change stops before human merge/release. No paid call or hosted action occurred.
+
+Implementation source:9c604a2. Independent security review approved with17 focused
+Python tests passing. Independent code review approved, confirmed3/3 killed
+mutants and repeated17 focused Python tests successfully. All owned processes
+settled. Reviews: org/reviews/security-recipe-card-links-001.md and
+org/reviews/code-recipe-card-links-001.md. Six-turn local loop solved; graph
+implementation remains in_review at the human code-owner merge gate.
