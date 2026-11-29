@@ -9,6 +9,8 @@
 
 - app/recipe-card.tsx
 - tests/menu/recipe-card-links-browser.ts
+- org/merge/recipe-discovery-main-2026-11-28/reconcile.py
+- tests/test_recipe_discovery_main_merge.py
 - intent/recipe-card-links/intent.md
 - intent/recipe-card-links/spec.md
 - intent/recipe-card-links/plan.md
@@ -42,3 +44,28 @@ change, push, merge or deployment. Temporary owned fixtures only; cleanup requir
 
 Local Next image and accessibility guides in node_modules/next/dist/docs were
 read before implementation. Existing native external anchors are retained.
+
+## Verification-driven historical-loop amendment
+
+Python workflow regression found the historical discovery merge verifier assumes
+its completed loop will remain at the live `org/loop/` paths forever. Starting
+this authorized feature correctly preserves that loop in
+`org/loop/archive/recipe-discovery-diversity-before-card-links/`, then initializes
+a new loop; the historical verifier must accept this exact relocation.
+
+Before changing the verifier, add regression coverage for a valid complete
+archived loop and preserve failing baseline evidence. Compare all expected direct
+files from the immutable captured operational-feature loop against one complete
+location: either live `org/loop/` or the exact archive above. Every required file,
+including README.md, must exist and match bytes in that one location. Do not
+combine matching files across locations, search arbitrary archives, change origin
+hashes/manifests or relax any other preservation check. Copy the unchanged live
+README into the archive only after confirming it matches the captured origin.
+
+Verify valid live and archived layouts pass; missing and tampered archived files
+fail when the live loop no longer matches; a split/mixed layout fails. Retain all
+existing mutation tests and rerun the complete Python workflow suite. Record the
+actual baseline failures and corrected results in verification.md. This is a local
+workflow-verification compatibility correction, with no application scope or
+hosted authority expansion. Independent design addendum:
+`org/reviews/design-recipe-card-links-001.md`.

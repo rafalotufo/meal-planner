@@ -30,3 +30,29 @@ unresolved product decision was found.
 Validation: read the listed artifacts, `org/protocol.md`, reviewer role and
 `REVIEW.md`; inspected numbered current source and design. No implementation,
 application test pass, live browser result, merge or release approval is claimed.
+
+## Approved amendment — historical completed-loop relocation
+
+Independent review of the verification failure approves the narrow plan amendment
+before implementation. `reconcile.py:315–317` compares every direct file in its
+immutable captured loop only to live `org/loop/`; a new authorized loop therefore
+causes the two positive preservation regressions to fail despite preserved bytes.
+
+The approved correction compares the complete captured direct-file set at one of
+two exact locations: original live loop or this feature's named preserved archive.
+A location qualifies only when every required file exists and matches origin
+bytes. Never compose success from partial matches across locations. All archive
+integrity, stream/import, message/reference and review checks remain unchanged.
+
+Inspection found four required direct files: README.md, config.yaml, history.jsonl
+and state.yaml. Config/history/state currently match the named archive exactly;
+README is missing there. Preserve its matching original bytes in the archive too
+before claiming complete archival. The extra archived workflow graph does not
+replace any expected loop file. Reject missing/tampered archive and mixed layouts;
+explicitly verify both legitimate complete live and archived layouts. Retain and
+run all existing mutation regressions and the full Python suite.
+
+This fixes a hard-coded historical location assumption without lowering the
+preservation bar. No blocking finding remains in the proposed design. Approval
+covers only the two named verifier/test files, required historical README copy
+and associated plan/evidence update; it grants no merge/release authority.
