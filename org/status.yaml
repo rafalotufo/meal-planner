@@ -5,7 +5,7 @@ agents:
   architect: { status: busy, assignment: intent/t-rex-challenge/plan.md, last_report: T-Rex challenge V1 spec/plan ready for independent peer review; no code }
   senior-developer: { status: busy, assignment: t-rex-challenge-implementation, last_report: Verified T-Rex source7a534ea;362Node25Python plus5widthChrome and strict checks pass; independent security/code reviews next }
   security-researcher: { status: idle, assignment: null, last_report: Approved fixed T-Rex source7a534ea;26independent tests and2private mutations; unchanged server/dependency boundaries; no blocking findings }
-  reviewer: { status: busy, assignment: t-rex-challenge-implementation, last_report: Approved T-Rex challenge design; numeric clearance and exact historical archive verified }
+  reviewer: { status: idle, assignment: null, last_report: Approved fixed T-Rex source7a534ea;26focused18historical independentpass; mutation2fail; both images inspected }
   memory-keeper: { status: idle, assignment: null, last_report: null }
 review_queue:
   - { id: spec-home-page-001, artifact: spec.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
@@ -157,4 +157,4 @@ review_queue:
   - { id: design-recipe-discovery-main-integration-001, artifact: intent/recipe-discovery-diversity/main-integration.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
   - { id: code-recipe-discovery-main-integration-001, artifact: recipe-discovery-main-integration, writer: senior-developer, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
   - { id: design-t-rex-challenge-001, artifact: intent/t-rex-challenge/plan.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
-  - { id: code-t-rex-challenge-001, artifact: t-rex-challenge-implementation, writer: senior-developer, reviewer: reviewer, rounds: 0, verdict: null, status: assigned }
+  - { id: code-t-rex-challenge-001, artifact: t-rex-challenge-implementation, writer: senior-developer, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
