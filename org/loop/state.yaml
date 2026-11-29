@@ -1,13 +1,13 @@
 version: 1
-work_item: intent/application-documentation/intent.md
-base_commit: 672aec6f8b05ae6458ca4fce3af79538d5c61a8f
-turn: 3
-no_progress: 2
-phase: implement
-status: stalled
-last_input_hash: ad8a44951f51342937960fd3b334928c12297c96efe5f64c1abfd9e3e09db23e
-stop_reason: stalled
-last_action: "reviewer:review_design"
-artifacts: [{"path": "intent/application-documentation/intent.md", "sha256": "0f08e8150bda2dec28b8e96435f6dc64c8c9ae98e0e9c67d4238bd9949ebb97d"}, {"path": "intent/application-documentation/plan.md", "sha256": "6ae6d3f0fcbb921314f44d2e99630073aadaad244d2879d2cc5e0cfdd096e946"}]
-acceptance: [{"command": "git diff --check", "exit": 2, "pass": false}]
-updated_at: "2026-11-27T19:58:54Z"
+work_item: intent/recipe-card-links/intent.md
+base_commit: c53314cd9560e98570e4c6e160dab09626a7cff0
+turn: 1
+no_progress: 0
+phase: design
+status: in_progress
+last_input_hash: 0e5e5b482971f93a02e939a8eb61dc1bec85cf17a647eb48ab27a57379689495
+stop_reason: null
+last_action: "product-manager:accept_intent"
+artifacts: [{"path": "intent/recipe-card-links/intent.md", "sha256": "2ea654b6209b0edc208eec29464877e20a3bbfe866b1253d92b029315f258424"}]
+acceptance: [{"command": "git diff --check", "exit": 0, "pass": true}]
+updated_at: "2026-11-29T17:35:36Z"

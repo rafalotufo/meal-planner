@@ -1,0 +1,46 @@
+# Recipe discovery diversity correction under org peer-review and human merge/release gates.
+# Prior completed loop preserved in org/loop/archive/recipe-discovery-before-diversity-correction/.
+version: 1
+nodes:
+  intent:
+    stage: plan
+    artifact: intent/recipe-discovery-diversity/intent.md
+    gate: product_manager_review
+    status: accepted
+    done_status: accepted
+  spec:
+    stage: design
+    artifact: intent/recipe-discovery-diversity/spec.md
+    gate: peer_review
+    status: approved
+    done_status: approved
+  plan:
+    stage: build
+    artifact: intent/recipe-discovery-diversity/plan.md
+    gate: peer_review
+    status: approved
+    done_status: approved
+  implementation:
+    stage: build
+    artifact: recipe-discovery-diversity-implementation
+    gate: code_owner_approve
+    status: merged
+    done_status: merged
+  staging_acceptance:
+    stage: deploy
+    artifact: intent/recipe-discovery-diversity/staging-validation.md
+    gate: staging_acceptance
+    status: not_started
+    done_status: accepted
+  release:
+    stage: deploy
+    artifact: intent/recipe-discovery-diversity/release.md
+    gate: release_authorization
+    status: not_started
+    done_status: done
+edges:
+  - {from: intent, to: spec, trigger: acceptance}
+  - {from: spec, to: plan, trigger: approval}
+  - {from: plan, to: implementation, trigger: plan_accepted}
+  - {from: implementation, to: staging_acceptance, trigger: merge}
+  - {from: staging_acceptance, to: release, trigger: acceptance}
