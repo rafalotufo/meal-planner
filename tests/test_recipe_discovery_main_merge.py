@@ -8,6 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = Path('org/merge/recipe-discovery-main-2026-11-28')
+LOOP_ARCHIVE = Path('org/loop/archive/recipe-discovery-diversity-before-t-rex-challenge')
 
 
 class DiscoveryMainPreservationTests(unittest.TestCase):
@@ -29,7 +30,29 @@ class DiscoveryMainPreservationTests(unittest.TestCase):
                 shutil.copy2(source, self.root / path)
 
     def verify(self):
-        self.module.verify(self.root, check_git=False)
+        # The historical verifier pins its completed loop. Validate its preserved
+        # snapshot, reconstruct only this temporary fixture, and restore the new
+        # active loop even when a historical mutation is rejected.
+        archive = self.root / LOOP_ARCHIVE
+        original = self.root / BASE / 'operational-feature/org/loop'
+        expected = {path.name for path in original.iterdir() if path.is_file()}
+        if not archive.is_dir() or archive.is_symlink():
+            raise ValueError('missing historical loop archive')
+        if {path.name for path in archive.iterdir()} != expected:
+            raise ValueError('historical loop archive file set changed')
+        for name in expected:
+            path = archive / name
+            if path.is_symlink() or not path.is_file() or path.read_bytes() != (original / name).read_bytes():
+                raise ValueError('historical loop archive bytes changed')
+        active = self.root / 'org/loop'
+        saved = {name: (active / name).read_bytes() for name in expected}
+        try:
+            for name in expected:
+                shutil.copyfile(archive / name, active / name)
+            self.module.verify(self.root, check_git=False)
+        finally:
+            for name, content in saved.items():
+                (active / name).write_bytes(content)
 
     def mutate_json(self, name, transform):
         path = self.root / BASE / name
@@ -39,6 +62,33 @@ class DiscoveryMainPreservationTests(unittest.TestCase):
 
     def test_original_archives_and_live_proofs(self):
         self.verify()
+
+    def test_missing_loop_archive_rejected(self):
+        shutil.rmtree(self.root / LOOP_ARCHIVE)
+        with self.assertRaises(ValueError):
+            self.verify()
+
+    def test_missing_archived_loop_file_rejected(self):
+        (self.root / LOOP_ARCHIVE / 'state.yaml').unlink()
+        with self.assertRaises(ValueError):
+            self.verify()
+
+    def test_extra_archived_loop_file_rejected(self):
+        (self.root / LOOP_ARCHIVE / 'unexpected').write_text('extra')
+        with self.assertRaises(ValueError):
+            self.verify()
+
+    def test_tampered_archived_loop_rejected(self):
+        path = self.root / LOOP_ARCHIVE / 'history.jsonl'
+        path.write_bytes(path.read_bytes() + b'changed')
+        with self.assertRaises(ValueError):
+            self.verify()
+
+    def test_later_live_loop_keeps_history_and_live_bytes(self):
+        path = self.root / 'org/loop/state.yaml'
+        path.write_text('new live loop must stay untouched\n')
+        self.verify()
+        self.assertEqual(path.read_text(), 'new live loop must stay untouched\n')
 
     def test_main_prefix_tamper_rejected(self):
         path = self.root / 'gates/ledger.jsonl'
