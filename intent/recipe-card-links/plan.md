@@ -1,11 +1,12 @@
 # Recipe card source links — implementation plan
 
 - Author: architect; date: 2026-11-29
-- Status: Approved for local implementation
+- Status: Approved
+- Scope: local implementation only; human merge/release gates remain
 - Independent review: `org/reviews/design-recipe-card-links-001.md`
 - Base: c53314cd9560e98570e4c6e160dab09626a7cff0
 
-## File manifest
+## Files that change
 
 - app/recipe-card.tsx
 - tests/menu/recipe-card-links-browser.ts

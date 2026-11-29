@@ -4,14 +4,14 @@
 
 ## Goal
 
-intent/application-documentation/intent.md
+intent/recipe-card-links/intent.md
 
 ## Loop
 
-- status: stalled
-- turn: 3
-- phase: implement
-- stop_reason: stalled
+- status: in_progress
+- turn: 4
+- phase: security
+- stop_reason: None
 
 ## Agents
 
@@ -25,11 +25,13 @@ intent/application-documentation/intent.md
 
 ## Open messages
 
-(none)
+- orchestrator-0228 orchestrator -> security-researcher handoff: Review recipe card source links
+- orchestrator-0229 orchestrator -> reviewer handoff: Review recipe card source link implementation
+- product-manager-0030 product-manager -> orchestrator decision: Accept recipe card source links
 
 ## Recent decisions
 
-(none)
+- mem-0241 orchestrator: Started recipe card source-link feature from owner request. Preserved solved discovery-diversity loop and graph in named archive; independent PM acceptance and peer design/audit amendment approval precede local implementation. Human merge and release gates remain. (intent/recipe-card-links/plan.md)
 
 ## Constraints
 
@@ -37,16 +39,18 @@ intent/application-documentation/intent.md
 
 ## Artifacts
 
-- intent/application-documentation/intent.md (0f08e8150bda2dec28b8e96435f6dc64c8c9ae98e0e9c67d4238bd9949ebb97d)
-- intent/application-documentation/plan.md (6ae6d3f0fcbb921314f44d2e99630073aadaad244d2879d2cc5e0cfdd096e946)
+- intent/recipe-card-links/intent.md (2ea654b6209b0edc208eec29464877e20a3bbfe866b1253d92b029315f258424)
+- intent/recipe-card-links/plan.md (21c5282699e6579fad8f739ff7019ef123a901e34c76fd5b746297e9a663915f)
+- org/reviews/design-recipe-card-links-001.md (5f248f4da7943f2b3d4cc832499ab7e17b36cea63240de803c4904af0c4c01ee)
+- intent/recipe-card-links/verification.md (34a46b93db22ddf2d1580748cd2b9ab7dd4bd87e81575d86af63c3cc3440cb91)
 
 ## Next action
 
-reviewer:review_design
+senior-developer:implement_and_verify
 
 ## Last digest source
 
-(no recorded events)
+- mem-0241 from intent/recipe-card-links/plan.md
 
 <!-- machine:end -->
 
