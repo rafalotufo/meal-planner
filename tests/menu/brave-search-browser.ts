@@ -26,7 +26,7 @@ try{
  await browser.waitFor(`${buttons}[6]?.textContent.trim()==='Added to menu'`,'seventh recipe saved');
  await browser.click('article:nth-child(12) [data-save-recipe]');
  await browser.waitFor(`${buttons}[11]?.textContent.trim()==='Added to menu'`,'twelfth recipe saved');
- for(const width of [390,1440]){await browser.viewport(width);await browser.screenshot(`org/reviews/brave-parallel-search-${width}.png`);}
+ for(const width of [320,390,1440]){await browser.viewport(width);assert.equal(await browser.evaluate('document.documentElement.scrollWidth<=innerWidth'),true,'search results fit viewport');await browser.screenshot(`org/reviews/brave-parallel-search-${width}.png`);}
  // An out-of-chunk source must not mark any unknown second-chunk member available.
  browser.replyNext('/api/menu?lookup=saved',200,{savedSourceUrls:[recipes[0].sourceUrl]},100,1);
  await browser.click('#search-heading-1');await browser.click('#search-heading-1');
