@@ -4,18 +4,18 @@
 
 ## Goal
 
-intent/recipe-discovery-diversity/intent.md
+intent/t-rex-challenge/intent.md
 
 ## Loop
 
-- status: solved
-- turn: 6
-- phase: done
-- stop_reason: solved
+- status: in_progress
+- turn: 1
+- phase: design
+- stop_reason: None
 
 ## Agents
 
-- architect: busy (intent/recipe-discovery-diversity/main-integration.md)
+- architect: idle (unassigned)
 - memory-keeper: idle (unassigned)
 - orchestrator: busy (recipe-discovery-main-integration)
 - product-manager: idle (unassigned)
@@ -126,6 +126,7 @@ intent/recipe-discovery-diversity/intent.md
 - orchestrator-0179 orchestrator -> ceo handoff: Corrected hostname release ready after safe rollback and both-origin validation
 - orchestrator-0187 orchestrator -> ceo handoff: Plan recipe thumbnails ready for human merge review
 - orchestrator-0220 orchestrator -> senior-developer handoff: Integrate approved discovery branch with fixed current main
+- orchestrator-0228 orchestrator -> product-manager handoff: Capture and accept harder T-Rex intent
 - product-manager-0002 product-manager -> orchestrator decision: Accepted pnpm migration intent
 - product-manager-0003 product-manager -> orchestrator decision: Accepted authenticated-access intent with Google sign-in
 - product-manager-0004 product-manager -> orchestrator decision: Accepted server-side Gmail allowlist amendment
@@ -140,6 +141,7 @@ intent/recipe-discovery-diversity/intent.md
 - product-manager-0018 product-manager -> orchestrator decision: Searchable swap picker intent accepted
 - product-manager-0023 product-manager -> orchestrator decision: Local Brave scope met with disclosed broad recall limitation
 - product-manager-0028 product-manager -> orchestrator decision: Recipe discovery intent accepted for Design
+- product-manager-0030 product-manager -> orchestrator decision: T-Rex challenge intent accepted for Design
 - reviewer-0040 reviewer -> senior-developer answer: Re: Approve scroll-aware browser click helper amendment
 - reviewer-0058 reviewer -> orchestrator review: Approve verified login expiration implementation
 - reviewer-0059 reviewer -> orchestrator review: Request one source-parser correction in Brave implementation
@@ -155,11 +157,11 @@ intent/recipe-discovery-diversity/intent.md
 
 ## Recent decisions
 
-- mem-0235 orchestrator: Discovery variety correction complete: app e8c4a20, security 4bb9e96, code b33b166; 350 Node, 7 Python and Chrome pass. Human merge pending; user generated-file change preserved. (intent/recipe-discovery-diversity/completion.md)
 - mem-0236 reviewer: Operational main-integration plan1d1c406 peer-approved. Preserve main exact audit prefixes, fixed and operational feature exports, current aliases and private dirt; prove combined ingredient-save gate plus discovery in a new isolated build before independent final review and expected-tip main fast-forward. No new org turn or release authority. (org/reviews/design-recipe-discovery-main-integration-001.md)
 - mem-0237 reviewer: Operational expected-main amendment1b31b2c approved:9d20309 retains reviewed dropdown and exact prior210-record ledger prefix; actual original private patches/status/files metadata unchanged. New combined build and retained-week Chrome required before final reviews/expected-tip FF. No loop extension or release authority. (org/reviews/design-recipe-discovery-main-integration-001.md)
 - mem-0238 security-researcher: Combined integration securitya7f87db clear after final evidence;46Node13Python independent proofs, private/audit preservation. Owner expected-tip/main gate separate. (org/reviews/security-recipe-discovery-main-integration-001.md)
 - mem-0239 reviewer: Approved combined source 523113a after exact 22-file runtime union, Git-backed archives, 13 preservation tests, 4 discovery/store tests and prefix mutation; consumed final 497 Node/20 Python/4 Chrome evidence. Main update still requires fresh expected-tip/private-state checks; no loop turn added. (org/reviews/code-recipe-discovery-main-integration-001.md)
+- mem-0241 orchestrator: Owner requested all five T-Rex challenge changes using org workflow. Prior solved diversity state/history/config/graph/status archived; new six-turn loop, human merge/release gates preserved. (intent/t-rex-challenge/intent.md)
 
 ## Constraints
 
@@ -167,19 +169,15 @@ intent/recipe-discovery-diversity/intent.md
 
 ## Artifacts
 
-- intent/recipe-discovery-diversity/intent.md (2235dbafefc4542d7bbbb60af873044b6f1052ef1f74ad2597d798f961d15c2d)
-- intent/recipe-discovery-diversity/plan.md (cd1e76a45796724c9671e8b9916cd6badfd75cefe821a5bfdcc10a56b0d33dc1)
-- intent/recipe-discovery-diversity/verification.md (fca452edfd7f6d28d59f7c674841616adc5c7f7080e4b18b2ae99e142af25259)
-- org/reviews/security-recipe-discovery-diversity-001.md (269df2f4efee11952b7364f0d0d7dd33932e4ed45d58498fb2324d2c64263232)
-- org/reviews/code-recipe-discovery-diversity-001.md (ba4e33deb38345df6376bfe4f8a58bba098cc1cd8d7e33a949067e0d44b6f03c)
+- intent/t-rex-challenge/intent.md (759fd138f86f7021e4244f5e59f41be311ba7561f892e5d344ed92db487a3128)
 
 ## Next action
 
-reviewer:review
+product-manager:accept_intent
 
 ## Last digest source
 
-- mem-0240 from intent/recipe-discovery-diversity/merge-approval.md
+- mem-0241 from intent/t-rex-challenge/intent.md
 
 <!-- machine:end -->
 
