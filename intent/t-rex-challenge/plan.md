@@ -1,7 +1,8 @@
 # T-Rex challenge — implementation plan
 
 - Author: architect; date: 2026-11-29
-- Status: Draft; independent org reviewer must approve sibling spec/plan before code.
+- Status: Approved by independent org peer review; test-first implementation may proceed.
+- Independent review: `org/reviews/design-t-rex-challenge-001.md` (architect source35855f1/1a6a4e4; archive correction010d3d4).
 - Input: accepted sibling intent a9ae79a and sibling spec V1.
 
 ## Files that change
