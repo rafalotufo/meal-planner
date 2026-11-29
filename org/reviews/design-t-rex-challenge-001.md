@@ -67,3 +67,12 @@ The most consequential improvement is executable clearance and input lifecycle
 proof, already specified as acceptance work. No open product question blocks
 implementation. Senior developer must report red→green evidence and actual final
 commands; later independent code/security reviews decide implementation readiness.
+
+## Mechanical approval marker normalization
+
+During implementation, the plan-sync parser correctly rejected the prose added
+to the Status value: its contract requires the exact `- Status: Approved` marker.
+The reviewer normalized both sibling markers to that exact value and retained
+the separate independent-review references. No scope, design, manifest, test,
+implementation requirement or review verdict changed. Existing peer-review
+ledger approvals remain valid; this is format normalization, not a new gate.

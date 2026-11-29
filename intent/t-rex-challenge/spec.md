@@ -1,7 +1,7 @@
 # T-Rex challenge — specification V1
 
 - Author: architect; date: 2026-11-29
-- Status: Approved by independent org peer review; test-first implementation may proceed.
+- Status: Approved
 - Independent review: `org/reviews/design-t-rex-challenge-001.md` (architect source35855f1/1a6a4e4; archive correction010d3d4).
 - Input: accepted sibling intent at a9ae79a and PM review.
 
