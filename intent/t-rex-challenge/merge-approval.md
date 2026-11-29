@@ -13,3 +13,11 @@ After incorporating current main, the application, tests, README, assets and dep
 Main has unrelated local edits and staged deletions. Private status and patch fingerprints were captured without disclosing their contents; the exact fingerprints must match after the fast-forward. The merge must fail if main changes from the expected tip. No stash, reset, clean, private configuration edit, push, deployment or hosted operation is authorized.
 
 Actual main-update result is recorded below after execution.
+
+## Actual result
+
+The main checkout was fast-forwarded from exact expected `51fa66c` to approved candidate `0e4d9fb8a78864520efde4ea292d767def9ac157`. Before and after the update, its porcelain status and SHA-256 fingerprints of both unstaged and staged binary patches matched exactly. All unrelated local edits/staged deletions were preserved.
+
+The application/test source remains byte-identical to independently reviewed `7a534ea`; current main's separate project skill is retained. This final audit-only update records the graph as merged and will itself be fast-forwarded into main after the same private-state checks. The solved six-turn loop is unchanged. No push, deployment, schema/data or private configuration change occurred.
+
+Final integration plan-sync uses actual pre-merge main `51fa66c` as its base and passes. The earlier feature base `ba8ddef` includes main's independently added project skill and therefore correctly reports it as outside the T-Rex manifest; that main-owned file was retained without adding it to the feature scope.

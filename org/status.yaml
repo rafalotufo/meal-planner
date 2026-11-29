@@ -1,6 +1,6 @@
 version: 1
 agents:
-  orchestrator: { status: idle, assignment: null, last_report: T-Rex challenge six-turn loop solved; fixed source7a534ea reviewed; human merge pending }
+  orchestrator: { status: idle, assignment: null, last_report: Owner-approved T-Rex challenge merged into local main; local changes preserved; no push or deployment }
   product-manager: { status: idle, assignment: null, last_report: Accepted T-Rex challenge intent; five changes; architect next }
   architect: { status: idle, assignment: null, last_report: T-Rex challenge design approved; implementation verified and independently reviewed }
   senior-developer: { status: idle, assignment: null, last_report: Verified source7a534ea approved by security/code;362Node25Python and Chrome5widths pass }

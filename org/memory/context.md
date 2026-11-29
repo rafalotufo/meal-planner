@@ -63,7 +63,6 @@ intent/t-rex-challenge/intent.md
 - ceo-0071 ceo -> orchestrator decision: Approve login expiration merge to local main
 - ceo-0073 ceo -> orchestrator decision: Fix weekly scheduler and validate staging before Production approval
 - ceo-0074 ceo -> orchestrator answer: Select Wednesday Hobby cron with one-hour delay accepted
-- ceo-0082 ceo -> orchestrator decision: Approve reviewed T-Rex challenge local main merge
 - orchestrator-0014 orchestrator -> ceo status: Vercel project configured; credential and Google prerequisites pending
 - orchestrator-0015 orchestrator -> ceo handoff: Family membership ready for human merge review
 - orchestrator-0020 orchestrator -> ceo status: Recipe search notebook implemented and verified locally
@@ -156,11 +155,11 @@ intent/t-rex-challenge/intent.md
 
 ## Recent decisions
 
-- mem-0238 security-researcher: Combined integration securitya7f87db clear after final evidence;46Node13Python independent proofs, private/audit preservation. Owner expected-tip/main gate separate. (org/reviews/security-recipe-discovery-main-integration-001.md)
 - mem-0239 reviewer: Approved combined source 523113a after exact 22-file runtime union, Git-backed archives, 13 preservation tests, 4 discovery/store tests and prefix mutation; consumed final 497 Node/20 Python/4 Chrome evidence. Main update still requires fresh expected-tip/private-state checks; no loop turn added. (org/reviews/code-recipe-discovery-main-integration-001.md)
 - mem-0241 orchestrator: Owner requested all five T-Rex challenge changes using org workflow. Prior solved diversity state/history/config/graph/status archived; new six-turn loop, human merge/release gates preserved. (intent/t-rex-challenge/intent.md)
 - mem-0242 orchestrator: Independent design review found loop archive file-set mismatch. Preserved graph/status snapshots in separate sibling context archive and added byte-identical README; loop archive now exactly matches all four immutable completed-loop files. (org/loop/archive/recipe-discovery-diversity-before-t-rex-challenge/README.md)
 - mem-0243 orchestrator: T-Rex challenge completed six-turn org loop: fixed verified application7a534ea,362Node25Python and real Chrome5widths pass; securitybd78557/code0a9a537 approved no findings. Human merge pending; no push, merge or release. (org/reviews/code-t-rex-challenge-001.md)
+- mem-0244 orchestrator: Owner-approved T-Rex challenge merged into local main from expected51fa66c through0e4d9fb. Reviewed application7a534ea unchanged;26focused tests pass; main private status/patch fingerprints exactly preserved. Audit-only completion follows; no push/release. (intent/t-rex-challenge/merge-approval.md)
 
 ## Constraints
 
@@ -181,7 +180,7 @@ reviewer:review
 
 ## Last digest source
 
-- mem-0243 from org/reviews/code-t-rex-challenge-001.md
+- mem-0244 from intent/t-rex-challenge/merge-approval.md
 
 <!-- machine:end -->
 
