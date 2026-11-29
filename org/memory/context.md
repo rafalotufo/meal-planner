@@ -25,11 +25,7 @@ intent/recipe-card-links/intent.md
 
 ## Open messages
 
-- orchestrator-0228 orchestrator -> security-researcher handoff: Review recipe card source links
-- orchestrator-0229 orchestrator -> reviewer handoff: Review recipe card source link implementation
-- product-manager-0030 product-manager -> orchestrator decision: Accept recipe card source links
-- reviewer-0080 reviewer -> orchestrator review: Recipe card source-link implementation approved
-- security-researcher-0045 security-researcher -> orchestrator review: Recipe card source-link security approved
+(none)
 
 ## Recent decisions
 
