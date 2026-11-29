@@ -10,6 +10,7 @@ test('source extraction binds single recipe identity, title, ingredients, method
   if(parsed.kind!=='recipe')return;
   assert.deepEqual(parsed.recipe.titles,['Crispy chicken']);
   assert.ok(parsed.recipe.ingredients.includes('2 chicken breasts'));
+  assert.deepEqual(parsed.recipe.ingredientList,{lines:['2 chicken breasts','1 cup breadcrumbs'],yield:null});
   assert.ok(parsed.recipe.method.includes('Coat chicken'));
   assert.deepEqual(parsed.recipe.time,{kind:'total',text:'30 minutes'});
   assert.equal(parsed.recipe.imageUrl,'https://images.example.com/chicken.jpg');
@@ -60,3 +61,10 @@ test('Recipe instruction ItemList remains extractable and curatable while page I
  assert.equal(collection.kind,'collection');
  if(collection.kind==='collection')assert.deepEqual(collection.links,['https://recipes.example.com/recipe/other']);
 });
+
+ test('full ingredient data never comes from clipped curation evidence or HTML-only fallback',()=>{
+ const excessive=sourceHtml().replace('["2 chicken breasts","1 cup breadcrumbs"]',JSON.stringify(Array(101).fill('1 cup rice')));
+ const parsed=parseRecipeSource(excessive,url);assert.equal(parsed.kind,'recipe');if(parsed.kind==='recipe')assert.equal(parsed.recipe.ingredientList,null);
+ const htmlOnly=sourceHtml().replace(/<script type="application\/ld\+json">.*?<\/script>/,'');
+ const fallback=parseRecipeSource(htmlOnly,url);assert.equal(fallback.kind,'recipe');if(fallback.kind==='recipe')assert.equal(fallback.recipe.ingredientList,null);
+ });

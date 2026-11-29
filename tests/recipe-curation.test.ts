@@ -10,7 +10,7 @@ test('curator uses strict tool-free source-bound output and preserves full query
  let calls=0;
  const transport:typeof fetch=async(url,init)=>{calls++;assert.equal(String(url),'https://api.openai.com/v1/responses');assert.equal(init?.redirect,'error');const body=JSON.parse(String(init?.body));assert.equal(body.model,'configured-model');assert.equal(body.store,false);assert.equal(body.tools,undefined);assert.equal(body.max_output_tokens,1200);assert.equal(JSON.parse(body.input).query,query);assert.equal(body.text.format.strict,true);return Response.json(response(curated()));};
  const card=await curateRecipe(source(),prepared!,{apiKey:'test-only-key',signal:new AbortController().signal,transport});
- assert.equal(card?.sourceUrl,source().sourceUrl);assert.deepEqual(card?.time,{kind:'total',text:'30 minutes'});assert.equal(calls,1);
+ assert.deepEqual(card?.ingredientList,{lines:['2 chicken breasts','1 cup breadcrumbs'],yield:null});assert.equal(card?.sourceUrl,source().sourceUrl);assert.deepEqual(card?.time,{kind:'total',text:'30 minutes'});assert.equal(calls,1);
 });
 test('category is required in the strict response schema and uses only the existing source response', async () => {
  const prepared=prepareCuration(source(),'vegetarian main dish','model')!;

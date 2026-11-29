@@ -11,7 +11,7 @@ function setup(count=12){
  const transport:typeof fetch=async(url,init)=>{
   if(String(url).includes('search.brave.com')){braveCalls++;return Response.json({web:{results:hits}});}
   modelCalls++;maxActive=Math.max(maxActive,++active);await turn();active--;
-  const input=JSON.parse(JSON.parse(String(init?.body)).input);const title=input.source.titles[0];
+  const body=JSON.parse(String(init?.body));assert.equal(body.text.format.name,'recipe_page_curation','ordinary search never plans or groups dishes');const input=JSON.parse(body.input);const title=input.source.titles[0];
   return Response.json(response(curated({title})));
  };
  const loadHtml=async(url:string)=>{sourceCalls++;return sourceHtml(url,hits.find(x=>x.url===url)?.title??'Child recipe');};

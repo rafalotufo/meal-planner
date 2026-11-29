@@ -15,7 +15,7 @@ interface Props {
 const action = 'min-h-11 rounded-lg border border-stone-300 px-4 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 disabled:cursor-wait disabled:opacity-50';
 class LoadError extends Error { constructor(readonly status: number) { super('Saved menu unavailable'); } }
 async function readPage(response: Response, signal: AbortSignal): Promise<MenuPage> {
-  const limit = 512 * 1024;
+  const limit = 1024 * 1024;
   if (Number(response.headers.get('content-length')) > limit) { await response.body?.cancel(); throw new LoadError(503); }
   const reader = response.body?.getReader();
   if (!reader) throw new LoadError(503);

@@ -11,6 +11,8 @@
 - .gitignore
 - lib/verification/build-manifest.ts
 - tests/verification/build-manifest-permissions.test.ts
+- tests/audit_merge_proof.py
+- tests/test_recipe_discovery_main_merge.py
 - README.md
 - AGENTS.md
 - CLAUDE.md
@@ -60,6 +62,17 @@ feature plan's amendment before that old plan is removed. No other source/test/
 package/migration/deployment configuration is changed by this cleanup.
 
 ## Ordered implementation
+
+### Main synchronization follow-up
+
+When merging newer application changes, retain this documentation boundary and
+the generated-policy permission hardening. Application changes from main merge
+without manual runtime edits. The audit-integration regression uses a generic
+verification helper and independently constructed temporary fixtures, preserving
+its archive, append-only stream, alias, review and completed-loop tamper checks
+without requiring historical installation records in the application tree.
+Validate the integration with lint, typecheck, build, recipe tests, workflow
+regressions and independent review before committing the requested merge.
 
 1. Obtain PM scope acceptance and independent design review. Confirm the complete
    latest committed tree and staged content have been preserved before deletion,

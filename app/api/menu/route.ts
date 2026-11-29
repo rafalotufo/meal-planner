@@ -9,8 +9,10 @@ import { readMenuBody } from '../../../lib/menu/body';
 import { listMenuRecipes, saveMenuRecipe, lookupMenuRecipes, saveMenuRecipeUrl, retryMenuRecipeCuration, updateMenuRecipeCategory } from '../../../lib/menu/store';
 import { registerMenuCuration } from '../../../lib/menu/curation';
 import allowed from '../../../lib/allowed-google-emails.json';
+import { discoverMenuRecipes } from '../../../lib/menu/discovery-server';
 
 export const runtime = 'nodejs';
+export const maxDuration = 90;
 const methods = ['GET', 'HEAD', 'POST'];
 
 async function scheduleCuration(entryId: string, generation: string) {
@@ -32,6 +34,7 @@ export async function POST(request: NextRequest) {
     await requireFamilyContext(request.headers);
     const session = await requireIdentity(request.headers);
     const query = request.nextUrl.searchParams;
+    if(query.size===1&&query.get('discover')==='recipes')return discoverMenuRecipes(request,session.identity);
     if (query.size === 1 && query.get('category') === 'update') {
       const body = await readMenuBody(request, authConfiguration().origin, 'category');
       return updateMenuRecipeCategory(await getDatabase(), session.identity, allowed, body.id, body.category);

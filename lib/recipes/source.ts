@@ -1,9 +1,10 @@
+import { extractIngredientList, type IngredientList } from './ingredients';
 import { Parser } from 'htmlparser2';
 import { selectRecipePhoto } from './photo-metadata';
 import { boundedText, isRecord, safeRecipeUrl } from './validation';
 import type { RecipeTime } from './types';
 
-export type SourceRecipe = { sourceUrl: string; titles: string[]; ingredients: string; method: string; context: string; time: RecipeTime | null; imageUrl: string | null };
+export type SourceRecipe = { ingredientList?: IngredientList | null; sourceUrl: string; titles: string[]; ingredients: string; method: string; context: string; time: RecipeTime | null; imageUrl: string | null };
 export type ParsedSource = { kind: 'recipe'; recipe: SourceRecipe } | { kind: 'collection'; links: string[] } | { kind: 'unsupported' };
 const unsupported: ParsedSource = { kind: 'unsupported' };
 export function normalizedText(value: string): string { return value.replace(/\s+/gu, ' ').trim(); }
@@ -144,5 +145,5 @@ export function parseRecipeSource(html: string, sourceUrl: string): ParsedSource
     time = total ? { kind: 'total', text: total } : cook ? { kind: 'cook', text: cook } : null;
   } else { ingredients = normalizedText(ingredientBody); method = normalizedText(methodBody); }
   if (!ingredients.trim() || !method.trim()) return unsupported;
-  return { kind: 'recipe', recipe: { sourceUrl: source, titles, ingredients: normalizedText(ingredients).slice(0, 6000), method: normalizedText(method).slice(0, 12000), context: normalizedText(body).slice(0, 4000), time, imageUrl: selectRecipePhoto(html, { sourceUrl: source, title: titles[0] })?.imageUrl ?? null } };
+  return { kind: 'recipe', recipe: { ingredientList: node ? extractIngredientList(node) : null, sourceUrl: source, titles, ingredients: normalizedText(ingredients).slice(0, 6000), method: normalizedText(method).slice(0, 12000), context: normalizedText(body).slice(0, 4000), time, imageUrl: selectRecipePhoto(html, { sourceUrl: source, title: titles[0] })?.imageUrl ?? null } };
 }

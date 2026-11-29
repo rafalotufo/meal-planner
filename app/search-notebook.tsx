@@ -16,9 +16,13 @@ type Props = {
   onSelect: (id: number) => void;
   onFilter: (id: number, filter: RecipeFilter) => void;
   onSort: (id: number, sort: RecipeSort) => void;
+  heading?: string;
+  description?: string;
+  emptyDescription?: string;
+  annotations?: Record<string, { seedTitle: string; reason: string }>;
 };
 
-export default function SearchNotebook({ entries, selectedId, onSelect, onFilter, onSort }: Props) {
+export default function SearchNotebook({ entries, selectedId, onSelect, onFilter, onSort, heading = 'Your searches', description = 'Kept here until you refresh.', emptyDescription = 'Try a different ingredient or a broader description in a new search.', annotations }: Props) {
   const active = entries.find(entry => entry.id === selectedId);
   const chunks = active ? searchSourceChunks(active.recipes.map(recipe => recipe.sourceUrl)) : null;
   const sources = chunks?.flat() ?? null;
@@ -78,8 +82,8 @@ export default function SearchNotebook({ entries, selectedId, onSelect, onFilter
   return (
     <section aria-labelledby="notebook-title" className="mt-6 sm:mt-10">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
-        <h2 id="notebook-title" className="text-2xl font-semibold tracking-tight text-stone-900">Your searches</h2>
-        <p className="text-sm text-stone-600">Kept here until you refresh.</p>
+        <h2 id="notebook-title" tabIndex={annotations ? -1 : undefined} className="text-2xl font-semibold tracking-tight text-stone-900">{heading}</h2>
+        <p className="text-sm text-stone-600">{description}</p>
       </div>
       <div className="divide-y divide-stone-200 border-y border-stone-200">
         {entries.map((entry, index) => {
@@ -97,7 +101,7 @@ export default function SearchNotebook({ entries, selectedId, onSelect, onFilter
                     <span className="block text-base leading-relaxed font-semibold break-words text-stone-900 sm:text-lg">{entry.query}</span>
                     <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-normal text-stone-600">
                       <span>{entry.recipes.length} {entry.recipes.length === 1 ? "recipe" : "recipes"}</span>
-                      {index === 0 ? <span className="text-emerald-800">Latest search</span> : null}
+                      {index === 0 && !annotations ? <span className="text-emerald-800">Latest search</span> : null}
                     </span>
                   </span>
                   <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full border border-stone-200 bg-white text-xl text-emerald-900">{open ? "−" : "+"}</span>
@@ -132,11 +136,11 @@ export default function SearchNotebook({ entries, selectedId, onSelect, onFilter
                       </label>
                     </div>
                     {visible.length ? <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                      {visible.map(recipe => <RecipeCard key={recipe.sourceUrl} recipe={recipe}><SaveRecipeButton recipe={recipe} status={status(recipe.sourceUrl)} onSaved={() => didSave(recipe.sourceUrl)} onRetryCheck={() => setRetry(value => value + 1)} /></RecipeCard>)}
+                      {visible.map(recipe => <RecipeCard key={recipe.sourceUrl} recipe={recipe}>{annotations?.[recipe.sourceUrl] ? <div data-recommendation-reason className="mt-3 border-t border-stone-200 pt-3 text-sm leading-relaxed break-words"><p className="font-semibold text-emerald-900">Inspired by {annotations[recipe.sourceUrl].seedTitle}</p><p className="mt-1 text-stone-600">{annotations[recipe.sourceUrl].reason}</p></div> : null}<SaveRecipeButton recipe={recipe} status={status(recipe.sourceUrl)} onSaved={() => didSave(recipe.sourceUrl)} onRetryCheck={() => setRetry(value => value + 1)} /></RecipeCard>)}
                     </div> : <p className="rounded-lg bg-white p-5 text-sm text-stone-600">No recipes match this filter. Choose All recipes to see this search again.</p>}
                   </> : <div className="rounded-lg border border-dashed border-stone-300 bg-white px-5 py-8 text-center">
                     <p className="font-medium text-stone-900">No matching recipes found.</p>
-                    <p className="mt-2 text-sm text-stone-600">Try a different ingredient or a broader description in a new search.</p>
+                    <p className="mt-2 text-sm text-stone-600">{emptyDescription}</p>
                   </div>}
                 </div> : null}
               </div>

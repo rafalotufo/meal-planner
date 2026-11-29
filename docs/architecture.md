@@ -93,13 +93,51 @@ byte/time/encoding bounds protect source fetching. Shared pools cap active sourc
 work at2 and model work at12 across provider instances, with bounded queues and
 body-spanning leases. Parent cancellation is never swallowed; started work must
 settle before releasing its lease. Search has a60-second application deadline and
-90-second route budget. Provider keys, queries, source evidence and raw provider
-errors are never logged or persisted. See [exact configuration limits](configuration.md#recipe-search).
+90-second route budget. Provider keys, search queries, raw fetched pages, model
+verification excerpts and raw provider errors are never logged or persisted. See [exact configuration limits](configuration.md#recipe-search).
+
+The complete ingredient list is extracted deterministically from the same associated
+structured Recipe node, separately from bounded model evidence excerpts. Validation
+accepts 1–100 nonblank lines, at most 500 code units per line, an optional published
+yield of at most 160 code units and at most 8192 serialized UTF-8 bytes. Invalid or
+oversized lists are unavailable as a whole; never truncate them into a claimed
+complete list. Preserve published order, repetitions, quantities and units without
+inference or scaling. Search results can remain visible without ingredients, but
+the browser and snapshot-save server effect both require a valid nonnull list before
+an unsaved result can be added. Historical readers and separate URL curation still
+accept missing lists. This validates the existing client-submitted snapshot contract,
+not cryptographic provenance or fresh server verification of the remote page.
 
 Saved URL curation uses a guarded family-owned workflow, distinct from general
 recipe CRUD. Pending/failed saves remain distinguishable; only ready eligible
 recipes enter plans and suggestions. Images are attributed direct publisher URLs,
 not archived copies or another server-side photo-fetch pass.
+
+### Menu-based discovery
+
+Discovery accepts 1–6 unique saved recipe IDs through the exact guarded Menu POST
+mode. It requires a Google principal and resolves every ready seed within the
+server-derived family before provider effects; browser-supplied URLs, snapshots
+and family IDs are not seed authority. It does not refetch selected recipes, write
+preferences or auto-save results.
+
+One tool-free planner infers two separate culinary directions per seed. Validated
+plain terms become application-composed OR branches for one Brave request, with
+no model URLs or operators accepted. The request observes up to 24 eligible source
+candidates within the same 24-fetch/20-second source budget. One tool-free grouping
+call partitions observed dishes; the server chooses the earliest source in each
+group and curates at most ten representatives. Invalid grouping fails closed;
+there is no retry or URL-only fallback. Ordinary text search has no grouping step
+and retains its twelve-curator/card limit.
+
+Discovery redistributes twelve model calls across planner1, grouping1 and at most
+ten final curators, within the existing shared pools and aggregate input budget.
+Final curation checks source title/ingredient/method quotes and a quote tied to at
+least one seed. Temporary explanations are cautious culinary inferences, not
+other-user ratings or dietary evidence. Results exclude selected sources and
+interleave by matching seed without promising equal coverage. Seed projections
+and grouping samples are incomplete; absence cannot establish ingredient absence.
+All stages share one 55-second provider deadline under the 60-second request bound.
 
 ## Menu and weekly plans
 
@@ -121,6 +159,20 @@ source uniqueness, plan revision and category. A categorized slot can accept onl
 a same-category replacement; legacy unclassified snapshots retain their supported
 behavior. Approval/finalization and other-slot suggestions preserve the existing
 revision and conflict boundaries. These are weekly choices, not daily assignments.
+
+Saved recipes and plan snapshots can carry complete published ingredient lists.
+Generation and swaps copy stored lists. Finalization fills only missing snapshot
+lists from ready same-family saved recipes with matching source URLs, within its
+existing locked database transaction; it makes no network or model call and does
+not replace existing snapshot lists. Confirmed plans render ingredients by recipe
+with unscaled published quantities/yield and an honest unavailable fallback. An
+explicit bounded, target-checked operator backfill can enrich older saved recipes;
+reads and confirmation do not run it automatically.
+
+Plan reads separately obtain recent finalized history and all retained week keys
+for the current family. The dropdown uses the latter without scanning other families
+or creating missing plans. Selecting a week is a read-only GET; past drafts and
+finalized plans retain their existing edit/finalization restrictions.
 
 ## Plan generation and scheduling
 

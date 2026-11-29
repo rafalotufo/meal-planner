@@ -6,7 +6,7 @@ import { FamilyError, requireMember, verifiedIdentity, requireGoogleIdentity, ty
 import type { MenuPage, MenuRecipe } from './types';
 import { encodeMenuCursor, menuEntryFromRow, parseMenuCursor, parseMenuId, parseMenuRecipe, parseMenuSourceUrl, parseMenuSourceUrls, parseMenuSearch } from './validation';
 
-const columns = 'm.id, m.family_id AS "familyId", m.source_url AS "sourceUrl", m.image_url AS "imageUrl", m.title, m.summary, m.category, m.time_kind AS "timeKind", m.time_text AS "timeText", m.saved_at AS "savedAt", c.state AS "curationState", c.expires_at AS "curationExpiresAt"';
+const columns = 'm.id, m.family_id AS "familyId", m.source_url AS "sourceUrl", m.image_url AS "imageUrl", m.title, m.summary, m.category,m.ingredient_list AS "ingredientList", m.time_kind AS "timeKind", m.time_text AS "timeText", m.saved_at AS "savedAt", c.state AS "curationState", c.expires_at AS "curationExpiresAt"';
 const relation = 'menu_recipes m LEFT JOIN menu_recipe_curations c ON c.entry_id=m.id';
 const invalid = () => new FamilyError(400, 'Invalid request');
 async function entryById(db: FamilyDatabase, id: string) {
@@ -38,12 +38,12 @@ async function existingEntry(db: FamilyDatabase, familyId: string, source: strin
 }
 async function insertRecipe(db: FamilyDatabase, familyId: string, recipe: MenuRecipe) {
   const id = randomUUID();
-  await db.execute('INSERT INTO menu_recipes (id,family_id,source_url,image_url,title,summary,time_kind,time_text,saved_at,category) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)', [id, familyId, recipe.sourceUrl, recipe.imageUrl, recipe.title, recipe.summary, recipe.time?.kind ?? null, recipe.time?.text ?? null, Date.now(), recipe.category ?? null]);
+  await db.execute('INSERT INTO menu_recipes (id,family_id,source_url,image_url,title,summary,time_kind,time_text,saved_at,category,ingredient_list) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)', [id, familyId, recipe.sourceUrl, recipe.imageUrl, recipe.title, recipe.summary, recipe.time?.kind ?? null, recipe.time?.text ?? null, Date.now(), recipe.category ?? null, recipe.ingredientList ? JSON.stringify(recipe.ingredientList) : null]);
   return id;
 }
 export async function saveMenuRecipe(db: FamilyDatabase, identity: Principal, allowedEmails: unknown, value: unknown) {
   const recipe = parseMenuRecipe(value);
-  if (!recipe) throw invalid();
+  if (!recipe?.ingredientList) throw invalid();
   return db.transaction(async tx => {
     const user = await requireMember(tx, identity, allowedEmails);
     const existing = await existingEntry(tx, user.familyId, recipe.sourceUrl);
@@ -135,7 +135,7 @@ export async function completeMenuRecipeCuration(db: FamilyDatabase, job: Curati
     const row = await task(tx, job.entryId, job.generation);
     if (!row || row.state !== 'processing' || row.lease !== job.lease) return false;
     if (recipe.sourceUrl !== row.sourceUrl || !await authorizedTask(tx, row, allowedEmails)) { await failTask(tx, row.entryId, row.generation, row.lease); return false; }
-    await tx.execute('UPDATE menu_recipes SET title=$2,summary=$3,image_url=$4,time_kind=$5,time_text=$6,category=CASE WHEN category_overridden THEN category ELSE $7 END WHERE id=$1', [row.entryId, recipe.title, recipe.summary, recipe.imageUrl, recipe.time?.kind ?? null, recipe.time?.text ?? null, recipe.category ?? null]);
+    await tx.execute('UPDATE menu_recipes SET title=$2,summary=$3,image_url=$4,time_kind=$5,time_text=$6,category=CASE WHEN category_overridden THEN category ELSE $7 END,ingredient_list=$8 WHERE id=$1', [row.entryId, recipe.title, recipe.summary, recipe.imageUrl, recipe.time?.kind ?? null, recipe.time?.text ?? null, recipe.category ?? null, recipe.ingredientList ? JSON.stringify(recipe.ingredientList) : null]);
     await tx.execute("UPDATE menu_recipe_curations SET state='ready',lease=NULL WHERE entry_id=$1 AND generation=$2 AND lease=$3", [row.entryId, row.generation, row.lease]);
     return true;
   });

@@ -5,6 +5,16 @@ import { readMenuBody } from '../../lib/menu/body.ts';
 
 const origin = 'http://127.0.0.1:3000';
 const snapshot = { title: 'Chickpeas', sourceUrl: 'https://example.test/recipe', imageUrl: null, summary: 'Cook chickpeas.', time: null };
+
+test('discovery body has exact small contract and parent abort cancels stalled reads', async()=>{
+ const value={recipeIds:['a53f8c90-2345-4789-9234-abcd01234567']};
+ assert.deepEqual(await readMenuBody(request(JSON.stringify(value)),origin,'discover'),value);
+ for(const body of [{...value,familyId:'forged'},{}])await assert.rejects(readMenuBody(request(JSON.stringify(body)),origin,'discover'),invalid());
+ await assert.rejects(readMenuBody(request(JSON.stringify(value).padEnd(4097,' ')),origin,'discover'),invalid());
+ const controller=new AbortController();let canceled=false;
+ const body=new ReadableStream<Uint8Array>({cancel(){canceled=true;return new Promise<void>(()=>{});}});
+ const pending=readMenuBody(request(body),origin,'discover',controller.signal);controller.abort();await assert.rejects(pending);assert.equal(canceled,true);assert.equal(body.locked,false);
+});
 function request(body: BodyInit | ReadableStream<Uint8Array> = JSON.stringify(snapshot), headers: Record<string, string> = {}) {
   return new Request(origin + '/api/menu', { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json', ...headers }, body, duplex: 'half' } as RequestInit);
 }

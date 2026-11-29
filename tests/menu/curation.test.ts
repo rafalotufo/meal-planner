@@ -70,3 +70,15 @@ test('post-commit registration failure retains the saved entry and exposes expli
     assert.deepEqual(entry.curation, { state: 'failed', retryable: true });
   } finally { await db.close(); await fixture.cleanup(); }
 });
+
+test('source curation stores complete ingredients without making missing ingredient metadata a failure',async()=>{
+ const fixture=await restrictedMenuDatabase();const db=await fixture.open();
+ try{
+  await provisionFamily(db,identity,allowed,false);
+  const ingredientList={lines:['2 cups beans','salt to taste'],yield:'4 servings'};
+  const curator=createMenuCurator({loadHtml:async source=>'<script type="application/ld+json">'+JSON.stringify({'@type':'Recipe',name:'Lemon beans',url:source,recipeIngredient:ingredientList.lines,recipeYield:ingredientList.yield})+'</script>'});
+  const saved=await saveMenuRecipeUrl(db,identity,allowed,'https://example.test/ingredients',Date.now()+60000);
+  assert.equal(await curator(db,saved.entry.id,saved.generation!,allowed),true);
+  assert.deepEqual((await listMenuRecipes(db,identity,allowed)).entries[0].recipe.ingredientList,ingredientList);
+ }finally{await db.close();await fixture.cleanup();}
+});

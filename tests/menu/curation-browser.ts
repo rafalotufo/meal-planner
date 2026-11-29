@@ -41,7 +41,7 @@ try {
     for (const width of widths) {
       await chrome.viewport(width);
       if (entryId) await chrome.evaluate(`document.querySelector('[data-menu-entry="${entryId}"]').scrollIntoView({block:'center'})`);
-      await chrome.screenshot(`org/reviews/recipe-classification-dropdown-only-url-menu-${name}-${width}.png`);
+      await chrome.screenshot(`org/reviews/weekly-plan-ingredients-url-menu-${name}-${width}.png`);
     }
   }
   await shot('empty');
@@ -196,7 +196,7 @@ try {
   failed = true;
   if (browser) {
     console.error('Curation browser failure state:', await browser.evaluate("({path:location.pathname+location.search,input:document.querySelector('#recipe-url')?.value,disabled:document.querySelector('#recipe-url')?.disabled,feedback:document.querySelector('#recipe-url-feedback')?.textContent,cards:document.querySelectorAll('article').length})").catch(() => 'page unavailable'));
-    await browser.screenshot('org/reviews/recipe-classification-dropdown-only-url-menu-browser-failure.png').catch(() => {});
+    await browser.screenshot('org/reviews/weekly-plan-ingredients-url-menu-browser-failure.png').catch(() => {});
   }
   throw error;
 }

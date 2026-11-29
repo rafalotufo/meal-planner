@@ -14,6 +14,11 @@ time and optional publisher photo. Missing/failed images show a fallback. Photos
 are direct browser-loaded publisher URLs with no-referrer behavior, not archived
 copies or server image downloads. Search failure does not remove prior groups.
 
+An unsaved result can be added to Menu only when it carries a valid complete
+published ingredient list. Cards without one remain visible with their source
+link, a disabled **Add to menu** action and an explanation. Recipes already saved
+keep their **Added to menu** state, including older saves without ingredients.
+
 Every valid pending search opens optional T-Rex Runner. Space on the focused game
 or **Jump** clears obstacles; Jump restarts after collision. **Pause / Resume** and
 **Hide game** let you stop/hide it. Reduced motion starts paused. Leaving the game,
@@ -45,6 +50,25 @@ plan generation and suggestion flows. Saved recipes have one classification: **M
 affect future selection, not old finalized snapshots. This is not general recipe
 editing or a nutritional/dietary guarantee.
 
+### Find recipes you might enjoy
+
+Choose **Find recipes I’ll enjoy** in Menu, then select one to six ready recipes
+from the current page. They can reflect different tastes. **Find recipes** explores
+related culinary directions and checks original recipe sources, returning up to
+ten recommendations with a short explanation tied to a selected recipe. The
+results reuse notebook filters, sorting, source links and Menu saving.
+
+Discovery groups observed candidates by their underlying dish before final
+curation, reducing repeated versions from different publishers. This is a bounded
+model judgment, not a guarantee of diversity, relevance, dietary suitability or
+recommendations for every selection. Selected source URLs are excluded.
+
+Selections and explanations are temporary and page-local; no rating or persistent
+preference profile is created. **Change selection**, **Try again** and **Back to
+menu** support recovery. Discovery is available to Google family members, not
+synthetic verification sessions. Saving a recommendation remains an explicit action
+and follows the same ingredient requirement as ordinary search results.
+
 ## Weekly plans
 
 Generation chooses up to **four Main dishes, two Sides and two Veggies**, distinct
@@ -60,6 +84,18 @@ planned source; server checks still apply if menu metadata changed after suggest
 Existing plans and finalized history are preserved, including a labeled group for
 legacy unclassified snapshots. Partial plans retain existing approval/finalization
 rules. Reads never regenerate or rewrite history.
+
+Confirmed plans show **Ingredients** grouped by recipe, preserving published lines,
+quantities, order and available yield. Quantities are not scaled for servings or
+combined into a shopping list. Missing older ingredient data has an explicit
+unavailable message and source link. Confirmation uses already stored ingredients;
+it does not fetch pages or invoke a model.
+
+Under **Planned meals history**, recent finalized-week links remain available.
+**Open a retained week (Sunday)** lists all retained weeks for your family, newest
+first, including old drafts and finalized plans. Choose a week and select **Open
+week**. Past drafts remain read-only and are identified as never confirmed; final
+plans remain immutable. The history records planned meals, not meals consumed.
 
 ## Families and invitations
 

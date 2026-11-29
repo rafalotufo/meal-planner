@@ -9,7 +9,7 @@ import { post } from '../family/http.ts';
 import { parseSavedMenuEntry } from '../../lib/menu/validation.ts';
 import { restrictedMenuDatabase } from './database.ts';
 
-const recipe = { title: 'Lemony chickpeas', sourceUrl: 'https://example.test/recipe#method', imageUrl: 'https://images.example.test/photo.jpg', summary: 'Warm chickpeas and add lemon.', time: { kind: 'total', text: '20 minutes' } };
+const recipe = { ingredientList:{lines:['2 cups chickpeas','1 lemon'],yield:'4 servings'}, title: 'Lemony chickpeas', sourceUrl: 'https://example.test/recipe#method', imageUrl: 'https://images.example.test/photo.jpg', summary: 'Warm chickpeas and add lemon.', time: { kind: 'total', text: '20 minutes' } };
 async function setup() {
   const fixture = await restrictedMenuDatabase();
   let server: Awaited<ReturnType<typeof startServer>> | undefined;
@@ -55,13 +55,37 @@ function securityHeaders(headers: Headers) {
   assert.match(headers.get('content-security-policy') ?? '', /frame-ancestors 'none'/);
 }
 
+test('protected snapshot POST rejects unavailable ingredients without inserting or mutating duplicate sources', async () => {
+  const s = await setup();
+  try {
+    const valid = { ...recipe, ingredientList: { lines: ['2 cups chickpeas', '1 lemon'], yield: null } };
+    assert.equal((await post(s.server.origin, s.jar, '/api/menu', valid)).status, 200);
+    const before = await s.db.all('SELECT * FROM menu_recipes ORDER BY id');
+    const { ingredientList: omitted, ...historical } = valid;
+    assert.ok(omitted);
+    for (const sourceUrl of [valid.sourceUrl, 'https://example.test/new-ingredients']) {
+      for (const value of [
+        { ...historical, sourceUrl },
+        ...[null, { lines: [], yield: null }, { lines: [42], yield: null },
+          { lines: ['x'.repeat(501)], yield: null }, { lines: Array(20).fill('x'.repeat(500)), yield: null },
+        ].map(ingredientList => ({ ...valid, title: 'Attempted replacement', sourceUrl, ingredientList })),
+      ]) {
+        const response = await post(s.server.origin, s.jar, '/api/menu', value);
+        securityHeaders(response.headers);
+        await errorResponse(response, 400, 'Invalid request');
+        assert.deepEqual(await s.db.all('SELECT * FROM menu_recipes ORDER BY id'), before);
+      }
+    }
+  } finally { await s.close(); }
+});
+
 test('real protected menu HTTP saves and lists persistent snapshots, deduplicates, and removes idempotently', async () => {
   const s = await setup();
   try {
     const created = await post(s.server.origin, s.jar, '/api/menu', recipe);
     assert.equal(created.status, 200); assert.match(created.headers.get('cache-control') ?? '', /private.*no-store/);
     const result = await created.json(); assert.equal(result.created, true); assert.ok(parseSavedMenuEntry(result.entry));
-    assert.equal(result.entry.recipe.sourceUrl, 'https://example.test/recipe'); assert.equal(result.entry.recipe.imageUrl, recipe.imageUrl);
+    assert.deepEqual(result.entry.recipe.ingredientList,recipe.ingredientList);assert.equal(result.entry.recipe.sourceUrl, 'https://example.test/recipe'); assert.equal(result.entry.recipe.imageUrl, recipe.imageUrl);
     const duplicate = await (await post(s.server.origin, s.jar, '/api/menu', { ...recipe, title: 'Replacement title', imageUrl: null })).json();
     assert.deepEqual(duplicate, { created: false, entry: result.entry });
     const page = await s.jar.request(s.server.origin, '/api/menu'); assert.equal(page.status, 200);

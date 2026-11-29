@@ -7,7 +7,7 @@ import { readPlans, actOnPlan } from '../../lib/plans/store.ts';
 import { testDatabase } from '../family/database.ts';
 
 const identity = { googleSubject: 'weekly-generator', email: 'weekly.generator@gmail.com', emailVerified: true as const };
-const recipe = (n: number) => ({ category: (n % 8 < 4 ? 'main' : n % 8 < 6 ? 'side' : 'veggie') as 'main' | 'side' | 'veggie', title: `Dinner ${n}`, summary: 'Cook dinner.', sourceUrl: `https://example.test/dinner/${n}`, imageUrl: null, time: null });
+const recipe = (n: number) => ({ ingredientList: { lines: ['2 cups rice', 'salt to taste'], yield: null }, category: (n % 8 < 4 ? 'main' : n % 8 < 6 ? 'side' : 'veggie') as 'main' | 'side' | 'veggie', title: `Dinner ${n}`, summary: 'Cook dinner.', sourceUrl: `https://example.test/dinner/${n}`, imageUrl: null, time: null });
 test('due scheduler skips empty/ineligible families, concurrent retries preserve drafts and finalized recency avoids the prior eight', async () => {
   const fixture = await testDatabase(); const db = await fixture.open(); const allowed = [identity.email];
   try {
@@ -114,4 +114,42 @@ test('category quotas leave honest shortages and ignore unclassified saves', asy
   assert.deepEqual(['main','side','veggie'].map(category=>plan.meals.filter(meal=>meal.category===category).length),[4,1,0]);
   assert.equal(plan.meals.length,5);
  } finally {await db.close();await fixture.cleanup();}
+});
+
+test('confirmation enriches only missing ingredients from stored family menu while final snapshots stay frozen',async()=>{
+ const fixture=await testDatabase();const db=await fixture.open();const allowed=[identity.email];const now=new Date('2026-11-26T14:00:00Z');
+ try{
+  await provisionFamily(db,identity,allowed,false);
+  const first=await saveMenuRecipe(db,identity,allowed,recipe(1));
+  await db.execute('UPDATE menu_recipes SET ingredient_list=NULL WHERE id=$1',[first.entry.id]);
+  const known={lines:['1 cup beans'],yield:'2 servings'};
+  const second=await saveMenuRecipe(db,identity,allowed,{...recipe(2),ingredientList:known});
+  await generateDuePlans(db,allowed,'Thursday',now);
+  const draft=(await readPlans(db,identity,allowed,{},now)).plan!;
+  assert.deepEqual(draft.meals.find(meal=>meal.sourceUrl===second.entry.recipe.sourceUrl)?.ingredientList,known);
+  const added={lines:['2 cups rice','salt to taste'],yield:'4 servings'};
+  await db.execute('UPDATE menu_recipes SET ingredient_list=$2,title=$3 WHERE id=$1',[first.entry.id,JSON.stringify(added),'Changed menu title']);
+  await db.execute('UPDATE menu_recipes SET ingredient_list=$2 WHERE id=$1',[second.entry.id,JSON.stringify(added)]);
+  assert.equal((await readPlans(db,identity,allowed,{},now)).plan!.meals.find(meal=>meal.sourceUrl===first.entry.recipe.sourceUrl)?.ingredientList,undefined,'GET never enriches');
+  await actOnPlan(db,identity,allowed,draft.id,{action:'finalize',revision:draft.revision},now);
+  const final=(await readPlans(db,identity,allowed,{},now)).plan!;
+  const enriched=final.meals.find(meal=>meal.sourceUrl===first.entry.recipe.sourceUrl)!;
+  assert.deepEqual(enriched.ingredientList,added);assert.equal(enriched.title,first.entry.recipe.title);assert.equal(final.revision,draft.revision);
+  assert.deepEqual(final.meals.find(meal=>meal.sourceUrl===second.entry.recipe.sourceUrl)?.ingredientList,known,'existing snapshot list never refreshed');
+  await removeMenuRecipe(db,identity,allowed,first.entry.id);await removeMenuRecipe(db,identity,allowed,second.entry.id);
+  assert.deepEqual((await readPlans(db,identity,allowed,{},now)).plan!.meals,final.meals);
+ }finally{await db.close();await fixture.cleanup();}
+});
+
+test('legacy draft finalization copies only ingredientList without normalizing unrelated stored JSON fields',async()=>{
+ const fixture=await testDatabase();const db=await fixture.open();const allowed=[identity.email];const now=new Date('2026-11-26T14:00:00Z');
+ try{
+  const member=await provisionFamily(db,identity,allowed,false);
+  const ingredientList={lines:['1 cup beans'],yield:null};const saved=await saveMenuRecipe(db,identity,allowed,{...recipe(1),ingredientList});
+  const raw={title:' Legacy title ',sourceUrl:saved.entry.recipe.sourceUrl,imageUrl:null,summary:' Retained summary. ',time:null};
+  const {randomUUID}=await import('node:crypto');const id=randomUUID();
+  await db.execute('INSERT INTO meal_plan_weeks(id,family_id,week_start,meals,created_at) VALUES($1,$2,$3,$4,1)',[id,member.familyId,'2026-11-29',JSON.stringify([raw])]);
+  await actOnPlan(db,identity,allowed,id,{action:'finalize',revision:1},now);
+  assert.deepEqual((await db.one<{meals:unknown}>('SELECT meals FROM meal_plan_weeks WHERE id=$1',[id]))?.meals,[{...raw,ingredientList}]);
+ }finally{await db.close();await fixture.cleanup();}
 });

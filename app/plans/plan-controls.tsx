@@ -79,6 +79,19 @@ export default function PlanControls({ view }: { view: PlanView }) {
         </div>
       </section>;
     })}
+    {plan.status === 'final' ? <section data-plan-ingredients aria-labelledby="plan-ingredients-title" className="mt-8 rounded-xl border border-stone-200 bg-white p-5 sm:p-6">
+      <h2 id="plan-ingredients-title" className="text-xl font-semibold text-stone-900">Ingredients</h2>
+      <p className="mt-2 text-sm text-stone-600">Published quantities, grouped by recipe. Quantities have not been adjusted for servings.</p>
+      <div className="mt-5 grid gap-6 sm:grid-cols-2">
+        {plan.meals.map((meal, index) => <div key={meal.sourceUrl} data-ingredient-recipe={index} className="min-w-0 wrap-anywhere">
+          <h3 className="font-semibold text-stone-900"><a href={meal.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-stone-300 underline-offset-4 hover:decoration-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">{meal.title}</a></h3>
+          {meal.ingredientList ? <>
+            {meal.ingredientList.yield ? <p className="mt-2 text-sm text-stone-600">Published yield: {meal.ingredientList.yield}</p> : null}
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-6 text-stone-700">{meal.ingredientList.lines.map((line, lineIndex) => <li key={lineIndex}>{line}</li>)}</ul>
+          </> : <p className="mt-2 text-sm leading-6 text-stone-600">Ingredients unavailable for this recipe. Open the recipe to check.</p>}
+        </div>)}
+      </div>
+    </section> : null}
     {view.editable ? <section className="mt-6 rounded-xl border border-stone-200 bg-white p-5" aria-label="Confirm planned meals">
       <p className="text-sm text-stone-600">Accepting a swap clears all approvals. Everyone must approve the new revision again.</p>
       {confirming ? <div className="mt-3"><p id="confirm-warning" className="text-sm font-medium">Confirm {plan.meals.length} planned {plan.meals.length === 1 ? 'recipe' : 'recipes'}? Later edits are unavailable. Pending suggestions will be closed. Confirmation does not require everyone’s approval.</p><div className="mt-3 flex flex-wrap gap-3"><button data-plan-confirm className={button} aria-describedby="confirm-warning" disabled={disabled} onClick={() => submit({ action: 'finalize', revision: plan.revision })}>Confirm these meals</button><button className={button} disabled={disabled} onClick={() => setConfirming(false)}>Cancel</button></div></div> : <button className={`${button} mt-3`} data-plan-finalize disabled={disabled} onClick={() => setConfirming(true)}>Confirm week</button>}

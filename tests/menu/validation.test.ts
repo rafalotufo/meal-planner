@@ -54,7 +54,7 @@ test('menu IDs and cursors are canonical, bounded positions without an ownership
 });
 
 test('persisted and public entries fail closed rather than normalizing corrupt rows or leaking owners', () => {
-  const row = { category: null, id, familyId: 'private-family', savedAt: 1795450000001, title: recipe.title, sourceUrl: recipe.sourceUrl, imageUrl: recipe.imageUrl, summary: recipe.summary, timeKind: 'total', timeText: '20 minutes' };
+  const row = { ingredientList:null, category: null, id, familyId: 'private-family', savedAt: 1795450000001, title: recipe.title, sourceUrl: recipe.sourceUrl, imageUrl: recipe.imageUrl, summary: recipe.summary, timeKind: 'total', timeText: '20 minutes' };
   const entry = { id, savedAt: row.savedAt, recipe: { ...recipe, category: null }, curation: { state: 'ready', retryable: false } };
   assert.deepEqual(menuEntryFromRow(row), entry);
   assert.deepEqual(parseSavedMenuEntry(entry), entry);
@@ -72,7 +72,7 @@ test('curation state is explicit and exact, with no private task authority in pu
 
 test('curation enum boundaries reject non-string states instead of coercing JSON values', () => {
   const entry = { id, savedAt: 1, recipe: { ...recipe, category: null }, curation: { state: 'ready', retryable: false } };
-  const row = { category: null, id, savedAt: 1, title: recipe.title, sourceUrl: recipe.sourceUrl, imageUrl: recipe.imageUrl, summary: recipe.summary, timeKind: 'total', timeText: '20 minutes', curationState: 'ready', curationExpiresAt: Date.now() + 30000 };
+  const row = { ingredientList:null, category: null, id, savedAt: 1, title: recipe.title, sourceUrl: recipe.sourceUrl, imageUrl: recipe.imageUrl, summary: recipe.summary, timeKind: 'total', timeText: '20 minutes', curationState: 'ready', curationExpiresAt: Date.now() + 30000 };
   for (const state of [['ready'], ['pending'], [], 0, 1, true, false, {}, { state: 'ready' }]) {
     assert.equal(parseSavedMenuEntry({ ...entry, curation: { state, retryable: false } }), null);
     assert.throws(() => menuEntryFromRow({ ...row, curationState: state }), /Storage unavailable/);
@@ -109,9 +109,23 @@ test('classification accepts only exact new or legacy card shapes and normalizes
 
 
 test('stored rows require an explicitly projected valid category while legacy JSON remains readable', () => {
-  const row = { id, savedAt: 1, title: recipe.title, sourceUrl: recipe.sourceUrl, imageUrl: recipe.imageUrl, summary: recipe.summary, timeKind: 'total', timeText: '20 minutes' };
+  const row = { ingredientList:null, id, savedAt: 1, title: recipe.title, sourceUrl: recipe.sourceUrl, imageUrl: recipe.imageUrl, summary: recipe.summary, timeKind: 'total', timeText: '20 minutes' };
   assert.throws(() => menuEntryFromRow(row), /Storage unavailable/);
   for (const category of [undefined, 'unknown', ['main']]) assert.throws(() => menuEntryFromRow({ ...row, category }), /Storage unavailable/);
   assert.equal(menuEntryFromRow({ ...row, category: null }).recipe.category, null);
   assert.equal(parseMenuRecipe(recipe)?.category, null);
+});
+
+test('ingredient list wire key is independently optional and exact with bounded inert published lines', () => {
+ const list={lines:['2 cups rice','salt to taste'],yield:'4 servings'};
+ for(const category of [undefined,null,'main']){
+  const value={...recipe,...(category===undefined?{}:{category}),ingredientList:list};
+  assert.deepEqual(parseMenuRecipe(value)?.ingredientList,list);
+ }
+ assert.equal(parseMenuRecipe({...recipe,ingredientList:null})?.ingredientList,null);
+ for(const ingredientList of [undefined,{},[],{lines:['salt'],yield:4},{lines:[''],yield:null},{lines:Array(101).fill('salt'),yield:null}]) assert.equal(parseMenuRecipe({...recipe,ingredientList}),null);
+ const max={...recipe,title:'米'.repeat(160),summary:'米'.repeat(600),sourceUrl:'https://example.test/'+ 'x'.repeat(2027),imageUrl:'https://images.test/'+ 'x'.repeat(2028),time:{kind:'total',text:'米'.repeat(80)},ingredientList:{lines:Array(16).fill('x'.repeat(500)),yield:null}};
+ assert.ok(Buffer.byteLength(JSON.stringify(max))<16384);
+ const entries=Array.from({length:50},(_,n)=>({id:`00000000-0000-4000-8000-${String(99-n).padStart(12,'0')}`,savedAt:99-n,recipe:{...max,sourceUrl:`https://example.test/${n}`},curation:{state:'ready',retryable:false}}));
+ assert.ok(Buffer.byteLength(JSON.stringify({entries,nextCursor:null}))<1024*1024);
 });

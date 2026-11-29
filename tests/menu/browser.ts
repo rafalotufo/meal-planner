@@ -207,9 +207,9 @@ try {
   await browser.navigate(`${server.origin}/`);
   await browser.waitFor("Boolean(document.querySelector('#recipe-query'))");
   const special = [
-    { title: 'Lemony chickpea supper', sourceUrl: 'https://example.test/lemon', imageUrl: 'https://images.recipe-fixture.test/photo.svg', summary: 'Warm chickpeas with lemon and herbs.', time: { kind: 'total' as const, text: '20 minutes' }, category: 'main' as const },
-    { title: '<b>Literal recipe title</b>', sourceUrl: 'https://example.test/literal', imageUrl: null, summary: '<script>window.menuInjected=true</script>' + 'x'.repeat(540), time: null, category: 'side' as const },
-    { title: 'Missing publisher photo', sourceUrl: 'https://example.test/missing', imageUrl: 'https://images.recipe-fixture.test/missing.svg', summary: 'The publisher image is unavailable; the recipe stays readable.', time: null, category: 'veggie' as const },
+    { ingredientList: { lines: ['2 cups chickpeas', '1 lemon'], yield: null }, title: 'Lemony chickpea supper', sourceUrl: 'https://example.test/lemon', imageUrl: 'https://images.recipe-fixture.test/photo.svg', summary: 'Warm chickpeas with lemon and herbs.', time: { kind: 'total' as const, text: '20 minutes' }, category: 'main' as const },
+    { ingredientList: { lines: ['2 cups chickpeas', '1 lemon'], yield: null }, title: '<b>Literal recipe title</b>', sourceUrl: 'https://example.test/literal', imageUrl: null, summary: '<script>window.menuInjected=true</script>' + 'x'.repeat(540), time: null, category: 'side' as const },
+    { ingredientList: { lines: ['2 cups chickpeas', '1 lemon'], yield: null }, title: 'Missing publisher photo', sourceUrl: 'https://example.test/missing', imageUrl: 'https://images.recipe-fixture.test/missing.svg', summary: 'The publisher image is unavailable; the recipe stays readable.', time: null, category: 'veggie' as const },
   ];
   await browser.recipes(server.origin, special);
   await browser.click('#recipe-query'); await browser.send('Input.insertText', { text: 'chickpea supper' }); await browser.click('button[type="submit"]');
@@ -238,9 +238,56 @@ try {
     assert.equal(await browser.evaluate("Array.from(document.querySelectorAll('[data-category-select]')).every(node=>{const box=node.getBoundingClientRect();return box.width>0&&box.left>=0&&box.right<=innerWidth})"), true);
     await browser.screenshot(`org/reviews/recipe-classification-dropdown-only-menu-photos-${width}.png`);
   }
+  // Ingredient eligibility is independent of lookup success; historical saved truth wins.
+  await owner.execute("UPDATE menu_recipes SET ingredient_list=NULL WHERE source_url='https://example.test/lemon'");
+  const base = { title: 'Ingredients unavailable', sourceUrl: 'https://example.test/no-list', imageUrl: null, summary: 'A source recipe with an unavailable complete ingredient list.', time: null };
+  const ingredientCases = [
+    base,
+    { ...base, title: 'Null ingredients', sourceUrl: 'https://example.test/null-list', ingredientList: null },
+    { ...base, title: 'Empty ingredients', sourceUrl: 'https://example.test/empty-list', ingredientList: { lines: [], yield: null } },
+    { ...base, title: 'Oversized ingredient line', sourceUrl: 'https://example.test/invalid-list', ingredientList: { lines: ['x'.repeat(501)], yield: null } },
+    { ...base, title: 'Previously saved without ingredients', sourceUrl: 'https://example.test/lemon' },
+    { ...base, title: 'Complete ingredients found', sourceUrl: 'https://example.test/complete-list', ingredientList: { lines: ['2 cups chickpeas', '1 lemon'], yield: null } },
+  ];
+  await browser.recipes(server.origin, ingredientCases);
+  await browser.navigate(`${server.origin}/`); await browser.waitFor("Boolean(document.querySelector('#recipe-query'))");
+  browser.failNext('/api/menu?lookup=saved', 503, 600);
+  const beforeIngredientChecks = saveRequests();
+  await browser.click('#recipe-query'); await browser.send('Input.insertText', { text: 'ingredient availability' }); await browser.click('button[type="submit"]');
+  const ingredientButtons = "Array.from(document.querySelectorAll('[data-save-recipe]'))";
+  await browser.waitFor(`${ingredientButtons}.length===6 && ${ingredientButtons}[5].textContent.includes('Checking menu')`, 'ingredient cards while lookup pending');
+  const unavailableCards = `Array.from(document.querySelectorAll('article')).slice(0,4)`;
+  const missingExplanation = 'Ingredient list not found. This recipe cannot be added to your menu.';
+  const unavailablePresentation = `${unavailableCards}.every(article=>{const button=article.querySelector('[data-save-recipe]');return button.disabled && button.textContent==='Add to menu' && document.getElementById(button.getAttribute('aria-describedby'))?.textContent===${JSON.stringify(missingExplanation)};})`;
+  assert.equal(await browser.evaluate(unavailablePresentation), true, 'missing and malformed ingredients stay explained during checking');
+  await browser.waitFor(`${ingredientButtons}[5].textContent==='Retry checking menu'`, 'lookup failure retains valid recipe retry');
+  assert.equal(await browser.evaluate(unavailablePresentation), true, 'lookup failure cannot enable unavailable cards');
+  for (let index = 1; index <= 4; index++) await browser.click(`article:nth-child(${index}) [data-save-recipe]`);
+  assert.equal(saveRequests(), beforeIngredientChecks, 'unavailable actions send zero snapshot POSTs');
+  await browser.click('article:nth-child(6) [data-save-recipe]');
+  await browser.waitFor(`${ingredientButtons}[4].textContent==='Added to menu' && ${ingredientButtons}[5].textContent==='Add to menu' && !${ingredientButtons}[5].disabled`, 'retry reconciles historical saved state and valid eligibility');
+  assert.equal(saveRequests(), beforeIngredientChecks, 'retry membership alone never saves');
+  assert.equal(await browser.evaluate("document.querySelector('article:nth-child(5)').textContent.includes('Ingredient list not found')"), false, 'historical saved state has priority');
+  assert.equal(await browser.evaluate("Boolean(document.querySelector('article:nth-child(5) a[href=\"/menu\"]'))"), true);
+  assert.equal(await browser.evaluate(`Array.from(document.querySelectorAll('article')).every(article=>Array.from(article.querySelectorAll('a')).some(a=>a.href.startsWith('https://example.test/')))`), true, 'source links remain available');
+  for (const width of [320, 1440]) {
+    await browser.viewport(width);
+    await browser.evaluate("document.querySelector('article').scrollIntoView({block:'start'})");
+    await browser.screenshot(`org/reviews/recipe-search-ingredient-gate-unavailable-${width}.png`);
+    await browser.evaluate("document.querySelector('article:nth-child(6)').scrollIntoView({block:'center'})");
+    await browser.screenshot(`org/reviews/recipe-search-ingredient-gate-eligible-${width}.png`);
+  }
+  await browser.click('article:nth-child(6) [data-save-recipe]');
+  await browser.waitFor(`${ingredientButtons}[5].textContent==='Added to menu'`, 'complete unknown-yield list saves through real API');
+  assert.equal(saveRequests(), beforeIngredientChecks + 1);
+  assert.equal((await owner.one<{n:number}>("SELECT count(*) AS n FROM menu_recipes WHERE source_url=ANY($1::text[])", [ingredientCases.slice(0,4).map(recipe=>recipe.sourceUrl)]))?.n, 0, 'blocked cards leave no persisted rows');
+  await key('Tab', 'Tab', 9);
+  assert.equal(await browser.evaluate("document.activeElement?.matches(':focus-visible')"), true, 'keyboard focus remains visible after ingredient guard');
+  console.log('Ingredient gate Chrome QA: missing/null/empty/oversized lists, checking/failure, zero blocked POSTs, historical saved priority, source links, valid null-yield save and320/1440 layout passed.');
   // Reset only our disposable menu, then populate through real API (no provider use).
   await owner.execute('DELETE FROM menu_recipes');
-  assert.equal(await browser.evaluate(`(async()=>{for(let i=0;i<54;i++){const recipe={title:'Saved recipe '+i,sourceUrl:'https://example.test/page/'+i,imageUrl:null,summary:'Family recipe '+i,time:null};const r=await fetch('/api/menu',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(recipe)});if(r.status!==200)return false;}return true;})()`), true);
+  assert.equal(await browser.evaluate(`(async()=>{for(let i=0;i<54;i++){const recipe={ingredientList: { lines: ['2 cups chickpeas', '1 lemon'], yield: null }, title:'Saved recipe '+i,sourceUrl:'https://example.test/page/'+i,imageUrl:null,summary:'Family recipe '+i,time:null};const r=await fetch('/api/menu',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(recipe)});if(r.status!==200)return false;}return true;})()`), true);
+  await owner.execute("UPDATE menu_recipes SET ingredient_list=NULL WHERE source_url='https://example.test/page/0'");
   await browser.navigate(`${server.origin}/menu`); await size(50);
   await browser.recipes(server.origin, [{title:'Old saved recipe', sourceUrl:'https://example.test/page/0', imageUrl:null, summary:'Previously saved family recipe.', time:null}]);
   await browser.navigate(`${server.origin}/`); await browser.waitFor("Boolean(document.querySelector('#recipe-query'))");

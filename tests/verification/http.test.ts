@@ -35,7 +35,7 @@ test('real protected category edit denies verification identity while category s
   const login=await f.request('/api/verification/session',{method:'POST',headers:{Origin:f.origin,'Content-Type':'application/x-www-form-urlencoded',Cookie:noncePair},body:new URLSearchParams({runId:f.run.runId,capability:f.run.members[0].capability,nonce}).toString()});assert.equal(login.status,303);
   const cookie=login.headers['set-cookie']?.find(value=>value.startsWith(`${VERIFICATION_COOKIE}=`))?.split(';')[0];assert.ok(cookie);
   const headers={Origin:f.origin,'Content-Type':'application/json',Cookie:cookie};
-  const saved=await f.request('/api/menu',{method:'POST',headers,body:JSON.stringify({title:'Dinner',sourceUrl:'https://example.test/synthetic-category',imageUrl:null,summary:'Cook dinner.',time:null,category:'main'})});assert.equal(saved.status,200);
+  const saved=await f.request('/api/menu',{method:'POST',headers,body:JSON.stringify({ingredientList: { lines: ['2 cups rice', 'salt to taste'], yield: null }, title:'Dinner',sourceUrl:'https://example.test/synthetic-category',imageUrl:null,summary:'Cook dinner.',time:null,category:'main'})});assert.equal(saved.status,200);
   const result=JSON.parse(saved.body);assert.equal(result.entry.recipe.category,'main');
   const denied=await f.request('/api/menu?category=update',{method:'POST',headers,body:JSON.stringify({id:result.entry.id,category:'veggie'})});
   assert.equal(denied.status,403);assert.deepEqual(JSON.parse(denied.body),{error:'Forbidden'});assert.match(denied.headers['cache-control']??'',/private.*no-store/);assert.ok(denied.headers['content-security-policy']);

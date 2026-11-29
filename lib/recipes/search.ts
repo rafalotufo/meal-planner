@@ -3,6 +3,7 @@ import { createParallelRecipeProvider } from "./parallel-search";
 import type { RecipeSearchProvider } from "./types";
 import { isRecord, validateQuery } from "./validation";
 import type { PhotoEnricher } from "./photos";
+import { RequestBudget } from './request-budget';
 
 const ERRORS: Record<SearchErrorCode, { status: number; message: string }> = {
   INVALID_REQUEST: { status: 400, message: "Enter a recipe description between 1 and 1,000 characters." },
@@ -85,28 +86,27 @@ async function readQuery(request: Request, signal: AbortSignal): Promise<string>
   }
 }
 
-export function createRecipeProvider(config: {
+export function recipeProviderOptions(config: {
   RECIPE_SEARCH_PROVIDER?: string; OPENAI_API_KEY?: string; OPENAI_RECIPE_MODEL?: string; BRAVE_SEARCH_API_KEY?: string;
-}, transport?: typeof fetch): RecipeSearchProvider {
+}, transport?: typeof fetch) {
   const provider = config.RECIPE_SEARCH_PROVIDER?.trim().toLowerCase() || "brave";
   const apiKey = config.OPENAI_API_KEY?.trim();
   const braveKey = config.BRAVE_SEARCH_API_KEY?.trim();
   if (provider !== "brave" || !apiKey || !braveKey) throw new SearchError("SEARCH_UNAVAILABLE");
-  return createParallelRecipeProvider({ apiKey, braveKey, model: config.OPENAI_RECIPE_MODEL?.trim() || undefined, transport });
+  return {apiKey,braveKey,model:config.OPENAI_RECIPE_MODEL?.trim()||undefined,transport};
 }
+export function createRecipeProvider(config:Parameters<typeof recipeProviderOptions>[0],transport?:typeof fetch):RecipeSearchProvider {return createParallelRecipeProvider(recipeProviderOptions(config,transport));}
 
-export function createSearchHandler({ getProvider, enrichPhotos, now = Date.now, timeoutMs = 60000 }: {
-  getProvider: () => RecipeSearchProvider; enrichPhotos?: PhotoEnricher; now?: () => number; timeoutMs?: number;
+export function createSearchHandler({ getProvider, enrichPhotos, now = Date.now, timeoutMs = 60000, budget = new RequestBudget(now) }: {
+  getProvider: () => RecipeSearchProvider; enrichPhotos?: PhotoEnricher; now?: () => number; timeoutMs?: number; budget?:RequestBudget;
 }) {
-  let active = 0;
-  let accepted: number[] = [];
   return async function search(request: Request): Promise<Response> {
     const deadlineAt = now() + timeoutMs;
     const controller = new AbortController();
     const abort = () => controller.abort(new SearchError("SEARCH_TIMEOUT"));
     const timer = setTimeout(abort, timeoutMs);
     request.signal.addEventListener("abort", abort, { once: true });
-    let admitted = false;
+    let release: (()=>void)|undefined;
     let rejectOnAbort: () => void = () => {};
     try {
       if (request.signal.aborted) { abort(); throw new SearchError("SEARCH_TIMEOUT"); }
@@ -118,16 +118,11 @@ export function createSearchHandler({ getProvider, enrichPhotos, now = Date.now,
       if (request.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase() !== "application/json") {
         throw new SearchError("UNSUPPORTED_MEDIA_TYPE");
       }
-      accepted = accepted.filter((time) => time > now() - 60000);
-      if (active >= 2 || accepted.length >= 20) throw new SearchError("SEARCH_BUSY");
-      active++;
-      admitted = true;
+      release=budget.acquire();
       const query = await readQuery(request, controller.signal);
       const provider = getProvider();
-      accepted = accepted.filter((time) => time > now() - 60000);
-      if (accepted.length >= 20) throw new SearchError("SEARCH_BUSY");
       if (controller.signal.aborted) throw controller.signal.reason;
-      accepted.push(now());
+      budget.accept();
       const aborted = new Promise<never>((_resolve, reject) => {
         rejectOnAbort = () => reject(controller.signal.reason);
         controller.signal.addEventListener("abort", rejectOnAbort, { once: true });
@@ -144,7 +139,7 @@ export function createSearchHandler({ getProvider, enrichPhotos, now = Date.now,
       clearTimeout(timer);
       request.signal.removeEventListener("abort", abort);
       controller.signal.removeEventListener("abort", rejectOnAbort);
-      if (admitted) active--;
+      release?.();
       if (request.body && !request.body.locked && !request.bodyUsed) {
         void request.body.cancel().catch(() => {});
       }

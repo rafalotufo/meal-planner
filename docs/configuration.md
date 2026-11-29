@@ -52,10 +52,10 @@ only are requested; no offline/refresh-token access is requested.
 | --- | --- |
 | `RECIPE_SEARCH_PROVIDER` | `brave`; retired `openai` selector is unavailable. |
 | `BRAVE_SEARCH_API_KEY` | Your Brave Web Search-plan key; Answers is not used. |
-| `OPENAI_API_KEY` | Your OpenAI project key for tool-free per-source curation. |
+| `OPENAI_API_KEY` | Your OpenAI project key for curation and Menu discovery stages. |
 | `OPENAI_RECIPE_MODEL` | `gpt-6.2-sol`; strict structured-output curation model. |
 
-Both keys are required for search. There is no automatic provider fallback, retry
+Both keys are required for ordinary search and Menu discovery. There is no automatic provider fallback, retry
 or repair call. Review provider budgets independently; per-process limits do not
 cap total multi-instance spending. Brave receives the bounded discovery query;
 OpenAI receives the full query plus bounded public-source evidence with `store:false`.
@@ -65,6 +65,7 @@ One Brave request discovers at most 20 hits. Up to24 safe source fetch attempts
 include bounded nonrecursive expansion of at most two collections; collection/
 snippet text is never recipe evidence. At most12 tool-free curation calls and12
 cards use observed title/ingredient/method evidence from their associated page.
+These are ordinary text-search bounds; Menu discovery has its own allocation below.
 Optional time/photos derive from that same page, never invented/model-fetched URLs.
 The1000-character input may use a 600-character/75-word discovery prefix, reducing
 recall for long requests. Source validation cannot independently prove every dietary
@@ -82,6 +83,37 @@ The request deadline is 60 seconds, route duration 90 seconds; there are 2 activ
 searches and 20 accepted per rolling minute per process. Platform/reverse-proxy
 limits must accommodate these bounds and disconnection/cancellation semantics.
 Menu status lookup remains six URLs per request; notebook results use chunks.
+
+A valid complete ingredient list is required to save an unsaved search/discovery
+result. The list comes from the same source-associated structured Recipe node,
+not the model excerpt. Lists contain 1–100 lines of at most500 code units each,
+optional published yield up to160 code units and at most8192 serialized UTF-8
+bytes. Whole-list rejection never silently shortens published ingredients. Missing
+lists do not hide search cards or invalidate previously saved historical recipes.
+
+### Menu discovery
+
+Discovery uses the same provider keys/model and shared request/source/model pools;
+there is no additional provider or persistent taste-profile configuration. A Google
+family member selects one to six ready saved recipes. The model receives bounded
+projections of their titles, summaries and available ingredient lines; Brave receives
+validated inferred culinary directions. Treat those provider requests as disclosure
+of selected recipe data when setting your provider/privacy policy. No other-user
+ratings or dietary profile is inferred.
+
+The provider makes one planner call, one dish-grouping call for a nonempty observed
+pool and at most ten final curation calls: at most twelve model calls total, not
+twelve curators plus planning. It observes up to24 source candidates within the
+existing24-fetch budget and returns at most ten recommendations. Model calls remain
+tool-free, `store:false`, at most1200 output tokens each and within491520 aggregate
+input bytes. The planner/grouping/curation stages share a55-second provider deadline
+under the60-second request deadline. There are no automatic retries or alternate
+publishers after a chosen representative fails. Ordinary search remains unchanged
+at up to twelve curators/cards and does not run the discovery grouping stage.
+
+Explanations and selections are transient; results are saved only through explicit
+Menu actions. Semantic grouping can reduce duplicate dishes but does not guarantee
+diversity or a match for every selected seed. See [discovery architecture](architecture.md#menu-based-discovery).
 
 ## Database
 

@@ -10,7 +10,7 @@ const identity = { googleSubject: 'weekly-store', email: 'weekly.store@gmail.com
 const other = { googleSubject: 'weekly-foreign', email: 'weekly.foreign@gmail.com', emailVerified: true as const };
 const allowed = [identity.email, other.email];
 const now = new Date('2026-11-26T14:00:00Z');
-const recipe = (n: number) => ({ category: 'main' as const, title: `Dinner ${n}`, summary: 'Cook it.', sourceUrl: `https://example.test/${n}`, imageUrl: null, time: null });
+const recipe = (n: number) => ({ ingredientList:{lines:[`${n+1} cups rice`],yield:'4 servings'}, category: 'main' as const, title: `Dinner ${n}`, summary: 'Cook it.', sourceUrl: `https://example.test/${n}`, imageUrl: null, time: null });
 test('family-bound approval/suggestion resolution invalidates approvals, rejects stale concurrent edits and freezes final history', async () => {
  const fixture = await testDatabase(); const db = await fixture.open();
  try {
@@ -30,7 +30,7 @@ test('family-bound approval/suggestion resolution invalidates approvals, rejects
   const suggestionId=view.suggestions[0].id;
   const outcomes=await Promise.allSettled([1,2].map(() => actOnPlan(db, identity, allowed, id, {action:'accept',revision:1,suggestionId},now)));
   assert.equal(outcomes.filter(value=>value.status==='fulfilled').length,1);
-  view=await readPlans(db,identity,allowed,{},now); assert.equal(view.plan?.revision,2); assert.equal(view.approvals,0); assert.equal(view.plan?.meals[0].sourceUrl,replacement.recipe.sourceUrl);
+  view=await readPlans(db,identity,allowed,{},now); assert.equal(view.plan?.revision,2); assert.equal(view.approvals,0); assert.equal(view.plan?.meals[0].sourceUrl,replacement.recipe.sourceUrl);assert.deepEqual(view.plan?.meals[0].ingredientList,replacement.recipe.ingredientList);
   await assert.rejects(actOnPlan(db,identity,allowed,id,{action:'approve',revision:1},now),{status:409});
   await actOnPlan(db,identity,allowed,id,{action:'approve',revision:2},now);
   await actOnPlan(db,identity,allowed,id,{action:'finalize',revision:2},now);
@@ -212,4 +212,23 @@ test('classified swaps reject wrong category and recheck corrections without par
   await actOnPlan(db,identity,allowed,id,{action:'accept',revision:1,suggestionId:view.suggestions[0].id},now);
   assert.equal((await readPlans(db,identity,allowed,{},now)).plan!.meals[0].category,'veggie');
  } finally {await db.close();await fixture.cleanup();}
+});
+
+test('retained week choices include all own-family plans independently of recent final history', async () => {
+ const fixture=await testDatabase();const db=await fixture.open();
+ try {
+  await provisionFamily(db,identity,allowed,false);await provisionFamily(db,other,allowed,false);
+  const family=await db.one<{id:string}>('SELECT family_id AS id FROM app_users WHERE google_subject=$1',[identity.googleSubject]);
+  const foreign=await db.one<{id:string}>('SELECT family_id AS id FROM app_users WHERE google_subject=$1',[other.googleSubject]);assert.ok(family);assert.ok(foreign);
+  const weeks=Array.from({length:16},(_,n)=>new Date(Date.UTC(2026,7,2+n*7)).toISOString().slice(0,10));
+  weeks.push('2026-11-22','2026-11-29','2026-12-06');
+  for(const [index,week] of weeks.entries())await db.execute('INSERT INTO meal_plan_weeks (id,family_id,week_start,revision,status,meals,created_at,finalized_at) VALUES ($1,$2,$3,1,$4,$5,1,$6)',[randomUUID(),family.id,week,index===0||index>=16?'draft':'final',JSON.stringify([recipe(index)]),index===0||index>=16?null:2]);
+  const foreignWeek='2027-01-03';await db.execute('INSERT INTO meal_plan_weeks (id,family_id,week_start,revision,status,meals,created_at) VALUES ($1,$2,$3,1,\'draft\',$4,1)',[randomUUID(),foreign.id,foreignWeek,JSON.stringify([recipe(30)])]);
+  const view=await readPlans(db,identity,allowed,{},now);
+  assert.deepEqual(view.availableWeeks,[...weeks].sort().reverse());assert.equal(view.availableWeeks.includes(foreignWeek),false);
+  assert.deepEqual(view.history,weeks.slice(1,16).reverse().slice(0,12));
+  const missing=await readPlans(db,identity,allowed,{week:'2027-02-07'},now);assert.equal(missing.plan,null);assert.deepEqual(missing.availableWeeks,view.availableWeeks);
+  await db.execute('DELETE FROM meal_plan_weeks WHERE family_id=$1',[family.id]);
+  const empty=await readPlans(db,identity,allowed,{},now);assert.deepEqual(empty.availableWeeks,[]);assert.equal(empty.plan,null);
+ }finally{await db.close();await fixture.cleanup();}
 });
