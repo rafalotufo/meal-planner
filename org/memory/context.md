@@ -9,8 +9,8 @@ intent/t-rex-challenge/intent.md
 ## Loop
 
 - status: in_progress
-- turn: 4
-- phase: security
+- turn: 5
+- phase: review
 - stop_reason: None
 
 ## Agents
@@ -19,9 +19,9 @@ intent/t-rex-challenge/intent.md
 - memory-keeper: idle (unassigned)
 - orchestrator: busy (intent/t-rex-challenge/intent.md)
 - product-manager: idle (unassigned)
-- reviewer: idle (unassigned)
-- security-researcher: busy (t-rex-challenge-implementation)
-- senior-developer: idle (unassigned)
+- reviewer: busy (t-rex-challenge-implementation)
+- security-researcher: idle (unassigned)
+- senior-developer: busy (t-rex-challenge-implementation)
 
 ## Open messages
 
@@ -126,7 +126,7 @@ intent/t-rex-challenge/intent.md
 - orchestrator-0179 orchestrator -> ceo handoff: Corrected hostname release ready after safe rollback and both-origin validation
 - orchestrator-0187 orchestrator -> ceo handoff: Plan recipe thumbnails ready for human merge review
 - orchestrator-0220 orchestrator -> senior-developer handoff: Integrate approved discovery branch with fixed current main
-- orchestrator-0232 orchestrator -> security-researcher handoff: Security review verified T-Rex challenge source
+- orchestrator-0233 orchestrator -> reviewer handoff: Final independent T-Rex challenge code review
 - product-manager-0002 product-manager -> orchestrator decision: Accepted pnpm migration intent
 - product-manager-0003 product-manager -> orchestrator decision: Accepted authenticated-access intent with Google sign-in
 - product-manager-0004 product-manager -> orchestrator decision: Accepted server-side Gmail allowlist amendment
@@ -172,10 +172,11 @@ intent/t-rex-challenge/intent.md
 - intent/t-rex-challenge/plan.md (fab4a9943b646165e3ca05e9422749d435052bf717cc4c305d03059cd7bb5ab0)
 - org/reviews/design-t-rex-challenge-001.md (dfeead45978b598423dcb855d4b06d9575692f7bab8759958a0b8d016a9fa492)
 - intent/t-rex-challenge/verification.md (c1b4a2a19a69cbbc44c3c772cdb2e3939264338ba64cd75a72caa9408963ff3b)
+- org/reviews/security-t-rex-challenge-001.md (663c369aa3724604b58ea592ed5f3d9d5f1aa403df096faba399a6932e6594a1)
 
 ## Next action
 
-senior-developer:implement_and_verify
+security-researcher:security_review
 
 ## Last digest source
 
