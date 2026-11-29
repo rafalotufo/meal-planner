@@ -161,11 +161,11 @@ intent/t-rex-challenge/intent.md
 
 ## Recent decisions
 
-- mem-0236 reviewer: Operational main-integration plan1d1c406 peer-approved. Preserve main exact audit prefixes, fixed and operational feature exports, current aliases and private dirt; prove combined ingredient-save gate plus discovery in a new isolated build before independent final review and expected-tip main fast-forward. No new org turn or release authority. (org/reviews/design-recipe-discovery-main-integration-001.md)
 - mem-0237 reviewer: Operational expected-main amendment1b31b2c approved:9d20309 retains reviewed dropdown and exact prior210-record ledger prefix; actual original private patches/status/files metadata unchanged. New combined build and retained-week Chrome required before final reviews/expected-tip FF. No loop extension or release authority. (org/reviews/design-recipe-discovery-main-integration-001.md)
 - mem-0238 security-researcher: Combined integration securitya7f87db clear after final evidence;46Node13Python independent proofs, private/audit preservation. Owner expected-tip/main gate separate. (org/reviews/security-recipe-discovery-main-integration-001.md)
 - mem-0239 reviewer: Approved combined source 523113a after exact 22-file runtime union, Git-backed archives, 13 preservation tests, 4 discovery/store tests and prefix mutation; consumed final 497 Node/20 Python/4 Chrome evidence. Main update still requires fresh expected-tip/private-state checks; no loop turn added. (org/reviews/code-recipe-discovery-main-integration-001.md)
 - mem-0241 orchestrator: Owner requested all five T-Rex challenge changes using org workflow. Prior solved diversity state/history/config/graph/status archived; new six-turn loop, human merge/release gates preserved. (intent/t-rex-challenge/intent.md)
+- mem-0242 orchestrator: Independent design review found loop archive file-set mismatch. Preserved graph/status snapshots in separate sibling context archive and added byte-identical README; loop archive now exactly matches all four immutable completed-loop files. (org/loop/archive/recipe-discovery-diversity-before-t-rex-challenge/README.md)
 
 ## Constraints
 
@@ -182,7 +182,7 @@ architect:design_and_plan
 
 ## Last digest source
 
-- mem-0241 from intent/t-rex-challenge/intent.md
+- mem-0242 from org/loop/archive/recipe-discovery-diversity-before-t-rex-challenge/README.md
 
 <!-- machine:end -->
 
