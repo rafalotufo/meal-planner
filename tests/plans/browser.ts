@@ -253,6 +253,7 @@ try{
   await browser.waitFor(`location.search==='?week=${oldest}' && document.querySelector('#history-week')?.value==='${oldest}' && document.querySelectorAll('article').length===1`,'keyboard GET opens retained plan');
   assert.equal(await browser.evaluate(`!document.querySelector('nav[aria-label="Recent planned weeks"] a[href="/plans?week=${oldest}"]')`),true,'old draft independent of limited final-history links');
   await browser.evaluate("document.querySelector('#history-week').focus()");
+  await browser.waitFor("(()=>{const el=document.querySelector('#history-week'),r=el.getBoundingClientRect();return document.activeElement===el && getComputedStyle(el).outlineStyle!=='none' && r.height>=44 && r.left>=0 && r.right<=innerWidth && document.documentElement.scrollWidth<=innerWidth;})()",'retained week focus and layout settle after navigation');
   assert.equal(await browser.evaluate("(()=>{const el=document.querySelector('#history-week'),r=el.getBoundingClientRect();return document.activeElement===el && getComputedStyle(el).outlineStyle!=='none' && r.height>=44 && r.left>=0 && r.right<=innerWidth && document.documentElement.scrollWidth<=innerWidth;})()"),true,'visible focus and44px bounded control');
   await browser.screenshot(`org/reviews/retained-plan-week-dropdown-populated-${width}.png`);
  }
