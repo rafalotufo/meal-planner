@@ -144,6 +144,10 @@ No debug controls, auto-play or new persistent/config UI enters the product.
 ## Verification and boundaries
 
 Baseline from orchestrator: `pnpm test`157 passed,0 failed,0 skipped before edits.
+After activating this new loop, Python workflow regression ran20 tests with2
+errors: the historical discovery merge test still compares active loop files
+with its completed operational snapshot. Treat this as an explicit workflow
+compatibility change, not an application failure or permission to drop tests.
 Use existing strict TypeScript Node runner and real owned Chrome fixture; no fake
 production identity. Extend `tests/auth/browser.ts` runner flow for actual hold,
 release, cancellation and fresh retry on mobile320 and desktop1440; retain its
@@ -163,3 +167,23 @@ to dependencies, backend/auth/database/hosting or excluded product features need
 new scope. Never log/persist game queries, use paid QA or deploy/merge/push under
 this intent. Independent design gate precedes code; security/code review precede
 human merge. No unresolved owner question blocks this V1.
+
+## Historical workflow regression compatibility
+
+The completed discovery integration verifier deliberately pins its historical
+loop byte-for-byte. Preserve that immutable verifier and its original archives.
+Only `tests/test_recipe_discovery_main_merge.py` adapts its temporary historical
+fixture: before invoking the old verifier, validate every captured loop file in
+`org/loop/archive/recipe-discovery-diversity-before-t-rex-challenge/` against the
+corresponding immutable `operational-feature/org/loop/` snapshot bytes. Require
+the complete expected file set and reject missing, extra or changed files.
+Then copy those validated historical loop bytes into the test's temporary active
+loop location. The live checkout's new loop is never rewritten. This test proves
+the completed integration's preservation; `org_loop.py check` independently
+validates the current new workflow.
+
+Add negative tests for a missing archive, missing captured loop file and tampered
+captured loop bytes, plus a positive proof that a different current feature loop
+does not invalidate preserved history. Keep every existing mutation/import/alias/
+prefix rejection. No blanket exception, skipped test, new trusted mutable hash,
+change to the historical verifier or historical snapshot rewrite is permitted.

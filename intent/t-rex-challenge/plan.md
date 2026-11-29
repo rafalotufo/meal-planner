@@ -13,6 +13,7 @@
 - `tests/recipe-t-rex-session.test.ts`
 - `tests/recipe-t-rex-assets.test.ts`
 - `tests/auth/browser.ts`
+- `tests/test_recipe_discovery_main_merge.py`
 - `README.md`
 - `intent/t-rex-challenge/spec.md`
 - `intent/t-rex-challenge/plan.md`
@@ -30,7 +31,18 @@ departure. No other source/config/dependency/schema files change.
 
 ## Ordered thin slices
 
-1. **Red tests first.** Add focused failing behavior tests before engine edits:
+1. **Red tests first.** Before game edits, fix the narrowly identified historical
+   regression fixture compatibility described in sibling spec: root Python
+   baseline20 tests/2 errors after new-loop activation because the completed
+   discovery verifier pins historical active-loop bytes. Validate the full prior
+   archived loop against immutable operational-feature bytes before reconstructing
+   only the temporary historical test fixture. Add missing archive/file and
+   tampered-byte negative tests plus later-active-loop positive proof. Preserve
+   all old mutation tests and historical verifier/evidence unchanged; run Python
+   suite to green. This is an explicit workflow compatibility slice, not a test
+   suppression.
+
+   **Application red tests.** Add focused failing behavior tests before engine edits:
    cap18s, new type/width geometry, tap/full/intermediate release, guaranteed new
    first variant/replay after crash. Record command/assertions, not just a later
    green result. Preserve every unrelated assertion; update fixed old speed/
