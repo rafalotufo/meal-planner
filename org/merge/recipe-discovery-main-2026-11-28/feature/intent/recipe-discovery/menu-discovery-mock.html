@@ -1,0 +1,122 @@
+<style>
+  #menu-discovery-mock { --page:light-dark(#fafaf9,#1c1917); --surface:light-dark(#ffffff,#292524); --ink:light-dark(#1c1917,#fafaf9); --muted:light-dark(#57534e,#d6d3d1); --line:light-dark(#e7e5e4,#57534e); --green:light-dark(#064e3b,#a7f3d0); --on-green:light-dark(#ffffff,#022c22); --soft:light-dark(#ecfdf5,#14352b); --photo:light-dark(#f5f5f4,#36302c); font:14px/1.55 system-ui,sans-serif; color:var(--ink); background:var(--page); padding:0 28px 28px; }
+  #menu-discovery-mock * { box-sizing:border-box; }
+  #menu-discovery-mock [hidden] { display:none !important; }
+  #menu-discovery-mock header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:18px 0; border-bottom:1px solid var(--line); }
+  #menu-discovery-mock .brand { font:600 25px Georgia,serif; color:var(--green); }
+  #menu-discovery-mock nav { display:flex; flex-wrap:wrap; gap:20px; color:var(--muted); }
+  #menu-discovery-mock nav strong { color:var(--green); font-weight:600; }
+  #menu-discovery-mock .heading { margin:32px 0 24px; }
+  #menu-discovery-mock .eyebrow { color:var(--green); font-size:11px; font-weight:650; letter-spacing:.14em; text-transform:uppercase; }
+  #menu-discovery-mock h1 { font:400 44px/1.15 Georgia,serif; margin:8px 0 12px; }
+  #menu-discovery-mock p { margin:0; }
+  #menu-discovery-mock .muted { color:var(--muted); }
+  #menu-discovery-mock button,#menu-discovery-mock input { font:inherit; }
+  #menu-discovery-mock button { min-height:44px; padding:10px 16px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); cursor:pointer; font-weight:600; }
+  #menu-discovery-mock button.primary { background:var(--green); border-color:var(--green); color:var(--on-green); }
+  #menu-discovery-mock button:disabled { opacity:.45; cursor:default; }
+  #menu-discovery-mock button:focus-visible,#menu-discovery-mock input:focus-visible,#menu-discovery-mock a:focus-visible { outline:2px solid var(--green); outline-offset:4px; }
+  #menu-discovery-mock .add { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  #menu-discovery-mock .add label { display:block; font-weight:600; margin-bottom:6px; }
+  #menu-discovery-mock .add p { margin-bottom:14px; }
+  #menu-discovery-mock .input-row { display:flex; gap:12px; }
+  #menu-discovery-mock input[type=url] { min-width:0; flex:1; min-height:44px; border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--surface); color:var(--ink); }
+  #menu-discovery-mock .toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin:24px 0 18px; }
+  #menu-discovery-mock .instructions { background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:20px; margin-bottom:20px; }
+  #menu-discovery-mock .instructions h2 { font-size:18px; margin:0 0 6px; }
+  #menu-discovery-mock .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+  #menu-discovery-mock article { min-width:0; display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  #menu-discovery-mock article.selected { outline:2px solid var(--green); outline-offset:1px; }
+  #menu-discovery-mock .photo { aspect-ratio:4/3; display:grid; place-content:center; justify-items:center; gap:8px; background:var(--photo); color:var(--muted); }
+  #menu-discovery-mock .photo i { width:24px; height:24px; }
+  #menu-discovery-mock .content { padding:18px; display:flex; flex:1; flex-direction:column; }
+  #menu-discovery-mock .source { color:var(--muted); font-size:12px; overflow-wrap:anywhere; }
+  #menu-discovery-mock h3 { font-size:18px; line-height:1.35; margin:8px 0; }
+  #menu-discovery-mock .description { color:var(--muted); margin-bottom:16px; }
+  #menu-discovery-mock .card-bottom { margin-top:auto; }
+  #menu-discovery-mock a { color:var(--green); text-underline-offset:4px; }
+  #menu-discovery-mock .recipe-link { display:inline-flex; align-items:center; min-height:44px; font-weight:600; }
+  #menu-discovery-mock .manage { border-top:1px solid var(--line); padding-top:12px; }
+  #menu-discovery-mock .manage button { width:100%; margin-top:10px; }
+  #menu-discovery-mock .choice { display:flex; align-items:center; gap:10px; min-height:48px; padding:8px 14px; border-bottom:1px solid var(--line); color:var(--green); font-weight:600; cursor:pointer; }
+  #menu-discovery-mock input[type=checkbox] { width:20px; height:20px; accent-color:var(--green); flex-shrink:0; }
+  #menu-discovery-mock .selection-bar { margin:0 0 20px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  #menu-discovery-mock .selection-actions { display:flex; gap:10px; flex-wrap:wrap; }
+  #menu-discovery-mock .recommendations { margin-top:24px; }
+  #menu-discovery-mock .recommendations h2 { font:400 30px Georgia,serif; margin:0 0 8px; }
+  #menu-discovery-mock .recommendations ul { padding-left:20px; }
+  #menu-discovery-mock .recommendations li { padding:8px 0; }
+  @media(max-width:700px) { #menu-discovery-mock { padding:0 16px 20px; } #menu-discovery-mock .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } #menu-discovery-mock h1 { font-size:36px; } }
+  @media(max-width:460px) { #menu-discovery-mock .grid { grid-template-columns:1fr; } #menu-discovery-mock .input-row { flex-direction:column; } #menu-discovery-mock nav { gap:16px; } #menu-discovery-mock .selection-actions { width:100%; } #menu-discovery-mock .selection-actions .primary { flex:1; } }
+</style>
+<div id="menu-discovery-mock">
+  <header><span class="brand">Meal Planner</span><nav aria-label="Primary"><span>Recipes</span><strong>Menu</strong><span>Plan</span><span>Family</span></nav></header>
+  <main>
+    <div class="heading"><p class="eyebrow">Saved for later</p><h1>Your menu</h1><p class="muted">Recipes saved by your family, ready when you are. Everyone in your family can add or remove recipes.</p></div>
+    <form class="add"><label for="mock-recipe-url">Recipe URL</label><p class="muted">Have a recipe link? Save it now, and we’ll prepare its details.</p><div class="input-row"><input id="mock-recipe-url" type="url" placeholder="https://example.com/recipes/soup" required><button class="primary" type="submit">Add recipe</button></div><p class="add-message" role="status" hidden></p></form>
+    <div class="toolbar"><p class="muted">3 recipes on this page</p><button class="primary" id="mock-start" type="button" aria-expanded="false" aria-controls="mock-instructions">Find recipes I’ll enjoy</button></div>
+    <section class="instructions" id="mock-instructions" hidden aria-labelledby="mock-selection-heading"><h2 id="mock-selection-heading">Which recipes have you enjoyed?</h2><p>Choose one or more recipes below. They don’t need to be similar—we’ll explore the different things you enjoy.</p></section>
+    <div class="selection-bar" hidden><p role="status" aria-live="polite" class="count">0 recipes selected</p><div class="selection-actions"><button type="button" id="mock-cancel">Cancel</button><button type="button" class="primary" id="mock-find" disabled>Find recipes</button></div></div>
+    <div class="grid" id="mock-cards"></div>
+    <section class="recommendations" hidden aria-labelledby="mock-results-heading"><h2 id="mock-results-heading">Recipes you might enjoy</h2><p class="muted" id="mock-result-context"></p><ul id="mock-result-list"></ul><button id="mock-edit" type="button">Change selected recipes</button></section>
+  </main>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('menu-discovery-mock');
+  const recipes = [
+    {id:'wings',title:'Fried Chicken Wings',source:'delish.com',url:'https://www.delish.com/cooking/recipe-ideas/a23941739/fried-chicken-wings-recipe/',description:'Crisp, seasoned chicken wings with a juicy centre, ready for your favourite dipping sauce.',time:'1 hr 30 mins',category:'Main',recommendation:'Chicken karaage',reason:'Crisp, savoury chicken bites with garlic and ginger.',link:'https://www.justonecookbook.com/karaage/'},
+    {id:'risotto',title:'Mushroom Risotto',source:'Saved recipe',description:'Creamy rice with browned mushrooms, Parmesan and fresh herbs.',time:'45 mins',category:'Main',recommendation:'Creamy mushroom polenta',reason:'A different grain with the same comforting creaminess and savoury mushrooms.'},
+    {id:'lentils',title:'Lemony Lentil Salad',source:'Saved recipe',description:'Lentils, crunchy vegetables and herbs in a bright lemon dressing.',time:'30 mins',category:'Side',recommendation:'Chickpea and herb salad',reason:'Hearty legumes, fresh herbs and a bright citrus dressing.'}
+  ];
+  const start = root.querySelector('#mock-start');
+  const panel = root.querySelector('#mock-instructions');
+  const bar = root.querySelector('.selection-bar');
+  const find = root.querySelector('#mock-find');
+  const results = root.querySelector('.recommendations');
+  const cards = root.querySelector('#mock-cards');
+  let selecting = false;
+  let chosen = new Set();
+  cards.innerHTML = recipes.map(recipe => `<article data-id="${recipe.id}"><label class="choice" hidden><input type="checkbox" value="${recipe.id}" aria-label="Select ${recipe.title}"><span>Select recipe</span></label><div class="photo"><i data-lucide="image" aria-hidden="true"></i><span>Photo unavailable</span></div><div class="content"><p class="source">${recipe.source}</p><h3>${recipe.title}</h3><p class="description">${recipe.description}</p><div class="card-bottom"><p>Total time: ${recipe.time}</p>${recipe.url ? `<a class="recipe-link" href="${recipe.url}" target="_blank" rel="noopener noreferrer">View recipe ↗</a>` : '<p class="recipe-link">View recipe ↗</p>'}<div class="manage"><p class="muted">Category: ${recipe.category}</p><button type="button" class="remove">Remove from menu</button></div></div></div></article>`).join('');
+  function render() {
+    start.hidden = selecting;
+    start.setAttribute('aria-expanded', String(selecting));
+    panel.hidden = !selecting;
+    bar.hidden = !selecting;
+    root.querySelector('.add').hidden = selecting;
+    root.querySelectorAll('article').forEach(article => {
+      const selected = chosen.has(article.dataset.id);
+      article.classList.toggle('selected', selected && selecting);
+      article.querySelector('.choice').hidden = !selecting;
+      article.querySelector('input').checked = selected;
+      article.querySelector('.choice span').textContent = selected ? 'Selected' : 'Select recipe';
+      article.querySelector('.manage').hidden = selecting;
+    });
+    root.querySelector('.count').textContent = `${chosen.size} ${chosen.size === 1 ? 'recipe' : 'recipes'} selected`;
+    find.disabled = chosen.size === 0;
+  }
+  function remember() {
+    if (window.openai?.setWidgetState) window.openai.setWidgetState({modelContent:{selectedRecipes:recipes.filter(r=>chosen.has(r.id)).map(r=>r.title)},privateContent:{selecting,chosen:[...chosen]}}).catch(()=>{});
+  }
+  function restore(state) {
+    const saved = state?.privateContent;
+    if (saved && Array.isArray(saved.chosen)) { chosen = new Set(saved.chosen.filter(id=>recipes.some(r=>r.id===id))); selecting = saved.selecting === true; }
+    render();
+  }
+  start.addEventListener('click',()=>{ selecting=true; results.hidden=true; render(); cards.querySelector('input').focus(); remember(); });
+  cards.addEventListener('change',event=>{ const input=event.target; if (input.type !== 'checkbox') return; if(input.checked) chosen.add(input.value); else chosen.delete(input.value); render(); remember(); });
+  root.querySelector('#mock-cancel').addEventListener('click',()=>{ selecting=false; chosen.clear(); render(); start.focus(); remember(); });
+  find.addEventListener('click',()=>{
+    const selected=recipes.filter(recipe=>chosen.has(recipe.id));
+    root.querySelector('#mock-result-context').textContent = `Inspired by ${selected.map(recipe=>recipe.title).join(' and ')}.`;
+    const list=root.querySelector('#mock-result-list'); list.replaceChildren();
+    selected.forEach(recipe=>{ const li=document.createElement('li'); const title=document.createElement(recipe.link?'a':'strong'); title.textContent=recipe.recommendation; if(recipe.link){title.href=recipe.link;title.target='_blank';title.rel='noopener noreferrer';} li.append(title); const reason=document.createElement('p');reason.textContent=recipe.reason;li.append(reason);list.append(li); });
+    results.hidden=false; results.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  root.querySelector('#mock-edit').addEventListener('click',()=>{results.hidden=true;cards.querySelector('input').focus();});
+  root.querySelector('.add').addEventListener('submit',event=>{event.preventDefault();const message=root.querySelector('.add-message');message.hidden=false;message.textContent='This preview demonstrates recipe selection; links are not saved.';});
+  root.querySelectorAll('.remove').forEach(button=>button.addEventListener('click',()=>{const message=root.querySelector('.add-message');message.hidden=false;message.textContent='Your saved menu stays unchanged in this preview.';}));
+  restore(window.openai?.widgetState);
+  window.addEventListener('openai:set_globals',event=>{if(event.detail?.globals?.widgetState)restore(event.detail.globals.widgetState);});
+})();
+</script>

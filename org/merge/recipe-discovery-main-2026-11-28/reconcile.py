@@ -27,6 +27,23 @@ def git(root, *args):
     return subprocess.check_output(['git', '-C', str(root), *args])
 
 
+
+def blobs(root, refs):
+    """Read exact Git blobs in one bounded local process, preserving binary bytes."""
+    data = subprocess.check_output(['git', '-C', str(root), 'cat-file', '--batch'], input=('\n'.join(refs) + '\n').encode())
+    position, result = 0, []
+    for _ in refs:
+        end = data.index(b'\n', position)
+        header = data[position:end].split()
+        fail(len(header) == 3 and header[1] == b'blob', 'missing source blob')
+        size = int(header[2])
+        position = end + 1
+        result.append(data[position:position + size])
+        position += size + 1
+    fail(position == len(data), 'unexpected batch source bytes')
+    return result
+
+
 def dump(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\n')
@@ -57,7 +74,7 @@ def chain(data):
 def selected(path):
     return (path in ['AGENTS.md', 'org/protocol.md', 'workflow-graph.yaml', 'gates/ledger.jsonl', 'org/status.yaml']
             or path.startswith(('org/messages/', 'org/memory/', 'org/loop/'))
-            or (path.startswith('org/reviews/') and 'recipe-discovery' in path)
+            or (path.startswith('org/reviews/') and any(name in path for name in ['recipe-discovery', 'recipe-search-ingredient-gate', 'retained-plan-week-dropdown']))
             or any(path.startswith(prefix + feature) for prefix in ['intent/', 'org/reviews/']
                    for feature in ['recipe-discovery', 'recipe-search-ingredient-gate', 'retained-plan-week-dropdown', 'design-recipe-discovery', 'code-recipe-discovery', 'security-recipe-discovery']))
 
@@ -98,7 +115,8 @@ def verify_archives(root, check_git):
     fail(manifest['sources']['main'] == MAIN and manifest['sources']['feature'] == FEATURE
          and manifest['sources']['initial-main'] == INITIAL_MAIN and manifest['ancestor'] == ANCESTOR, 'fixed origins changed')
     seen = set()
-    for entry in manifest['files']:
+    git_blobs = blobs(root, [f"{entry['source']}:{entry['path']}" for entry in manifest['files']]) if check_git else []
+    for index, entry in enumerate(manifest['files']):
         side, path = entry['side'], entry['path']
         fail((side, path) not in seen, 'duplicate archive entry')
         seen.add((side, path))
@@ -106,8 +124,11 @@ def verify_archives(root, check_git):
         data = (base / side / path).read_bytes()
         fail(len(data) == entry['size'] and sha(data) == entry['sha256'], 'archive bytes changed')
         if check_git:
-            fail(data == git(root, 'show', f"{entry['source']}:{path}"), 'archive differs from Git source')
-    for side in manifest['sources']:
+            fail(data == git_blobs[index], 'archive differs from Git source')
+    for side, source in manifest['sources'].items():
+        if check_git:
+            expected_paths = {p for p in git(root, 'ls-tree', '-r', '--name-only', source).decode().splitlines() if selected(p)}
+            fail({path for entry_side, path in seen if entry_side == side} == expected_paths, 'incomplete source archive inventory')
         chain((base / side / 'gates/ledger.jsonl').read_bytes())
     for path, digest in load(base / 'old-archives.json').items():
         fail(sha((root / path).read_bytes()) == digest, 'older immutable archive changed')
