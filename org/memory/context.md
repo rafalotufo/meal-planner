@@ -19,7 +19,7 @@ intent/recipe-discovery-diversity/intent.md
 - memory-keeper: idle (unassigned)
 - orchestrator: busy (recipe-discovery-main-integration)
 - product-manager: idle (unassigned)
-- reviewer: idle (unassigned)
+- reviewer: busy (recipe-discovery-main-integration)
 - security-researcher: idle (unassigned)
 - senior-developer: busy (recipe-discovery-main-integration)
 
