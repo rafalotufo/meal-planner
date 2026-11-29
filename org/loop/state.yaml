@@ -1,13 +1,13 @@
 version: 1
 work_item: intent/recipe-card-links/intent.md
 base_commit: c53314cd9560e98570e4c6e160dab09626a7cff0
-turn: 1
+turn: 3
 no_progress: 0
-phase: design
+phase: implement
 status: in_progress
-last_input_hash: 0e5e5b482971f93a02e939a8eb61dc1bec85cf17a647eb48ab27a57379689495
+last_input_hash: 5151d5efbc2e60fc3988bb7dd8bb6921b16772a8d92203a3219aad5f48c9538e
 stop_reason: null
-last_action: "product-manager:accept_intent"
-artifacts: [{"path": "intent/recipe-card-links/intent.md", "sha256": "2ea654b6209b0edc208eec29464877e20a3bbfe866b1253d92b029315f258424"}]
+last_action: "reviewer:review_design"
+artifacts: [{"path": "intent/recipe-card-links/intent.md", "sha256": "2ea654b6209b0edc208eec29464877e20a3bbfe866b1253d92b029315f258424"}, {"path": "intent/recipe-card-links/plan.md", "sha256": "21c5282699e6579fad8f739ff7019ef123a901e34c76fd5b746297e9a663915f"}, {"path": "org/reviews/design-recipe-card-links-001.md", "sha256": "5f248f4da7943f2b3d4cc832499ab7e17b36cea63240de803c4904af0c4c01ee"}]
 acceptance: [{"command": "git diff --check", "exit": 0, "pass": true}]
-updated_at: "2026-11-29T17:35:36Z"
+updated_at: "2026-11-29T17:37:21Z"

@@ -9,3 +9,4 @@ agents:
   memory-keeper: { status: idle, assignment: null, last_report: null }
 review_queue:
   - { id: application-documentation-design, artifact: intent/application-documentation/plan.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
+  - { id: design-recipe-card-links-001, artifact: intent/recipe-card-links/plan.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
