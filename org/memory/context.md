@@ -9,22 +9,24 @@ intent/t-rex-challenge/intent.md
 ## Loop
 
 - status: in_progress
-- turn: 1
-- phase: design
+- turn: 2
+- phase: design_review
 - stop_reason: None
 
 ## Agents
 
-- architect: idle (unassigned)
+- architect: busy (intent/t-rex-challenge/plan.md)
 - memory-keeper: idle (unassigned)
 - orchestrator: busy (recipe-discovery-main-integration)
 - product-manager: idle (unassigned)
-- reviewer: idle (unassigned)
+- reviewer: busy (intent/t-rex-challenge/plan.md)
 - security-researcher: idle (unassigned)
 - senior-developer: idle (unassigned)
 
 ## Open messages
 
+- architect-0024 architect -> orchestrator handoff: T-Rex challenge design and plan ready for independent review
+- architect-0025 architect -> orchestrator decision: Include narrow historical loop regression fixture compatibility
 - ceo-0001 ceo -> product-manager answer: Re: Feature scope needed for intake
 - ceo-0007 ceo -> orchestrator decision: Approve Vercel merge and free project configuration
 - ceo-0008 ceo -> orchestrator decision: Authorize Vercel production release and bounded verification
@@ -127,6 +129,8 @@ intent/t-rex-challenge/intent.md
 - orchestrator-0187 orchestrator -> ceo handoff: Plan recipe thumbnails ready for human merge review
 - orchestrator-0220 orchestrator -> senior-developer handoff: Integrate approved discovery branch with fixed current main
 - orchestrator-0228 orchestrator -> product-manager handoff: Capture and accept harder T-Rex intent
+- orchestrator-0229 orchestrator -> architect handoff: Design and plan harder T-Rex gameplay
+- orchestrator-0230 orchestrator -> reviewer handoff: Independently review T-Rex challenge design and plan
 - product-manager-0002 product-manager -> orchestrator decision: Accepted pnpm migration intent
 - product-manager-0003 product-manager -> orchestrator decision: Accepted authenticated-access intent with Google sign-in
 - product-manager-0004 product-manager -> orchestrator decision: Accepted server-side Gmail allowlist amendment
@@ -170,10 +174,11 @@ intent/t-rex-challenge/intent.md
 ## Artifacts
 
 - intent/t-rex-challenge/intent.md (759fd138f86f7021e4244f5e59f41be311ba7561f892e5d344ed92db487a3128)
+- intent/t-rex-challenge/plan.md (fab4a9943b646165e3ca05e9422749d435052bf717cc4c305d03059cd7bb5ab0)
 
 ## Next action
 
-product-manager:accept_intent
+architect:design_and_plan
 
 ## Last digest source
 
