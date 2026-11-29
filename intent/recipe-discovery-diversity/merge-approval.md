@@ -47,3 +47,23 @@ existence/type/mode/content metadata found them unchanged. A separate owner-only
 `main-revision.json` records this revision; the original private snapshots remain
 intact. The owner's local merge instruction covers this routine main integration;
 no new deployment or hosted authority is inferred.
+
+## Final reviewed local integration approval
+
+The owner's instruction above authorizes the concrete combined integration now
+reviewed at `76ac84c728b1cf52caada4cdd11f9c64752e044d`. Its application and final
+test-helper source is `523113a05cc568304b7d3e36e5c6c5f725b83fd5`; later commits
+contain verification and genuine review/audit records only. Verification
+`5e42c2e` records497 passing Node tests,20 Python tests and4 real-Chrome flows.
+Independent security report `a7f87db` and code approval `76ac84c`
+(`peer_review-043`) have no blocking findings. Both corroborated exact source
+identity and preservation; all main/feature audit origins remain archived.
+
+Record a fresh local-main owner gate for this reviewed combined candidate, then
+delegate the expected-tip fast-forward from fixed main `9d20309` to the committed
+approval metadata descendant. Recheck exact original private state immediately
+before and after. After the actual update, record its outcome and advance only
+the implementation node to merged using this committed owner gate; a second
+expected-tip fast-forward may carry that audit-only outcome. Preserve the solved
+six-turn loop and all unrelated local edits. This operational authorization is
+local only and supplies no release approval.

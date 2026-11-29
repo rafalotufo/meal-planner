@@ -145,7 +145,6 @@ intent/recipe-discovery-diversity/intent.md
 - reviewer-0059 reviewer -> orchestrator review: Request one source-parser correction in Brave implementation
 - reviewer-0061 reviewer -> orchestrator review: Final Brave source e14feec approved after both corrections
 - reviewer-0075 reviewer -> orchestrator review: Recipe discovery design approved after byte reservation correction
-- reviewer-0079 reviewer -> orchestrator review: Combined discovery main code review approved
 - security-researcher-0031 security-researcher -> orchestrator review: Login session expiration local security approval
 - security-researcher-0033 security-researcher -> orchestrator status: Provider error-body cleanup checkpoint resolved
 - security-researcher-0034 security-researcher -> orchestrator status: Brave core implementation consultation complete
