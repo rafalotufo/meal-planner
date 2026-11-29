@@ -10,3 +10,4 @@ agents:
 review_queue:
   - { id: application-documentation-design, artifact: intent/application-documentation/plan.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
   - { id: design-recipe-card-links-001, artifact: intent/recipe-card-links/plan.md, writer: architect, reviewer: reviewer, rounds: 0, verdict: approved, status: approved }
+  - { id: code-recipe-card-links-001, artifact: recipe-card-links-implementation, writer: senior-developer, reviewer: reviewer, rounds: 0, verdict: null, status: assigned }

@@ -1,13 +1,13 @@
 version: 1
 work_item: intent/recipe-card-links/intent.md
 base_commit: c53314cd9560e98570e4c6e160dab09626a7cff0
-turn: 3
+turn: 4
 no_progress: 0
-phase: implement
+phase: security
 status: in_progress
-last_input_hash: 5151d5efbc2e60fc3988bb7dd8bb6921b16772a8d92203a3219aad5f48c9538e
+last_input_hash: 0f9abd2ef02c47d6c97c47a5cbd9d14d53069d0842057360db1c8d86051e5137
 stop_reason: null
-last_action: "reviewer:review_design"
-artifacts: [{"path": "intent/recipe-card-links/intent.md", "sha256": "2ea654b6209b0edc208eec29464877e20a3bbfe866b1253d92b029315f258424"}, {"path": "intent/recipe-card-links/plan.md", "sha256": "21c5282699e6579fad8f739ff7019ef123a901e34c76fd5b746297e9a663915f"}, {"path": "org/reviews/design-recipe-card-links-001.md", "sha256": "5f248f4da7943f2b3d4cc832499ab7e17b36cea63240de803c4904af0c4c01ee"}]
+last_action: "senior-developer:implement_and_verify"
+artifacts: [{"path": "intent/recipe-card-links/intent.md", "sha256": "2ea654b6209b0edc208eec29464877e20a3bbfe866b1253d92b029315f258424"}, {"path": "intent/recipe-card-links/plan.md", "sha256": "21c5282699e6579fad8f739ff7019ef123a901e34c76fd5b746297e9a663915f"}, {"path": "org/reviews/design-recipe-card-links-001.md", "sha256": "5f248f4da7943f2b3d4cc832499ab7e17b36cea63240de803c4904af0c4c01ee"}, {"path": "intent/recipe-card-links/verification.md", "sha256": "34a46b93db22ddf2d1580748cd2b9ab7dd4bd87e81575d86af63c3cc3440cb91"}]
 acceptance: [{"command": "git diff --check", "exit": 0, "pass": true}]
-updated_at: "2026-11-29T17:37:21Z"
+updated_at: "2026-11-29T17:45:07Z"
