@@ -9,7 +9,7 @@ let browser:Awaited<ReturnType<typeof openChrome>>|undefined;
 let server:Awaited<ReturnType<typeof startServer>>|undefined;
 try{
  browser=await openChrome();server=await startServer({DATABASE_URL:fixture.runtimeUrl},true);
- const recipes:Recipe[]=Array.from({length:12},(_,i)=>({title:`Family chicken ${i+1}`,sourceUrl:`https://recipes.example.com/meal-${i+1}`,imageUrl:'https://images.recipe-fixture.test/photo.svg',summary:'Coat the chicken and bake until cooked through.',time:{kind:'total',text:`${20+i} minutes`}}));
+ const recipes:Recipe[]=Array.from({length:12},(_,i)=>({ingredientList: { lines: ['2 cups rice', 'salt to taste'], yield: null }, title:`Family chicken ${i+1}`,sourceUrl:`https://recipes.example.com/meal-${i+1}`,imageUrl:'https://images.recipe-fixture.test/photo.svg',summary:'Coat the chicken and bake until cooked through.',time:{kind:'total',text:`${20+i} minutes`}}));
  await browser.google(server.origin,'test-code');await browser.recipes(server.origin,recipes);
  await browser.navigate(`${server.origin}/sign-in`);await browser.click('button');
  await browser.waitFor("location.pathname==='/' && Boolean(document.querySelector('#recipe-query'))",'member home');

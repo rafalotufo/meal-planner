@@ -1,18 +1,18 @@
 ---
 id: orchestrator-0207
 from: orchestrator
-to: product-manager
+to: architect
 kind: handoff
-subject: Capture and review recipe discovery intent
-artifact: intent/recipe-discovery/menu-discovery-mock.html
+subject: Design recipe search ingredient save gate
+artifact: intent/recipe-search-ingredient-gate/intent.md
 requires_response: false
 in_reply_to: null
 status: closed
 severity: null
 blocking: false
-created_at: "2026-11-28T19:12:47Z"
+created_at: "2026-11-28T18:47:10Z"
 closed_by: orchestrator
-closed_evidence: PM bc55011; accepted gate/handoff3cfa64f
+closed_evidence: intent/recipe-search-ingredient-gate/spec.md
 ---
 
-Owner requests implementation using the org workflow. Capture the conversation scope and independently accept intent before design. Mock remains illustrative; final results reuse search cards. No hosted or release authority.
+PM accepted fa07fb2. Author source-grounded sibling spec and plan for independent peer review before code. Require valid complete existing ingredientList for new snapshot saves; preserve historical reads, URL curation and all auth/family boundaries. No hosted operations or release authority.

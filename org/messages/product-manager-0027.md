@@ -2,17 +2,17 @@
 id: product-manager-0027
 from: product-manager
 to: orchestrator
-kind: decision
-subject: Accept recipe discovery variety correction for Design
-artifact: intent/recipe-discovery-diversity/intent.md
+kind: handoff
+subject: Accepted retained plan week dropdown for Design
+artifact: intent/retained-plan-week-dropdown/intent.md
 requires_response: false
 in_reply_to: null
 status: closed
 severity: null
 blocking: false
-created_at: "2026-11-28T22:07:47Z"
+created_at: "2026-11-28T23:03:43Z"
 closed_by: orchestrator
-closed_evidence: PMf6bb32f/gate009 received and design completed approvedaa80665
+closed_evidence: org/reviews/design-retained-plan-week-dropdown-001.md
 ---
 
-Accepted reported duplicate-meal defect. Seek a varied bounded pool and one useful representative per equivalent dish across sources while preserving genuinely distinct meals and unrelated seed tastes. Customer examples and duplicate-heavy actual provider fixtures must fail before fix. Preserve current resource/auth/UI/source contracts; architect may redistribute existing total model budget under independent review. No live paid QA, dev server restart, schema/config/deps, hosted or merge/release authority.
+PM accepts the explicit calendar-to-dropdown request. Include all family-owned stored draft/final weeks newest first using separate available-week data; recent history remains past-final LIMIT12. Preserve GET navigation and truthful missing/empty states. Proceed to architect and independent design review; local scope only.

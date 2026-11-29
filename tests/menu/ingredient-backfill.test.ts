@@ -20,7 +20,8 @@ test('dry-run, bounded resume and retry enrich ingredients only and skip existin
  const fixture=await restrictedMenuDatabase();const db=await fixture.open();const runtime=await openDatabase(fixture.runtimeUrl);
  try{
   const member=await provisionFamily(db,identity,allowed,false);const familyId=member.familyId!;
-  for(let n=0;n<3;n++)await saveMenuRecipe(db,identity,allowed,recipe(n));
+  for(let n=0;n<3;n++)await saveMenuRecipe(db,identity,allowed,{...recipe(n),ingredientList: { lines: ['2 cups rice', 'salt to taste'], yield: null }});
+  await db.execute('UPDATE menu_recipes SET ingredient_list=NULL');
   const fingerprint=databaseFingerprint(fixture.url);let calls=0;
   const run=(extra:Record<string,unknown>={})=>backfillIngredients(runtime,allowed,{familyId,limit:2,apply:false,databaseFingerprint:fingerprint,...extra},{loadHtml:async source=>{calls++;return html(source);}});
   const before=await db.all('SELECT * FROM menu_recipes ORDER BY id');
@@ -38,12 +39,14 @@ test('failed/unavailable rows remain retryable; concurrent removal and admission
  const fixture=await testDatabase();const db=await fixture.open();
  try{
   const member=await provisionFamily(db,identity,allowed,false);const familyId=member.familyId!,fingerprint=databaseFingerprint(fixture.url);
-  const saved=await saveMenuRecipe(db,identity,allowed,recipe(1));
+  const saved=await saveMenuRecipe(db,identity,allowed,{...recipe(1),ingredientList: { lines: ['2 cups rice', 'salt to taste'], yield: null }});
+  await db.execute('UPDATE menu_recipes SET ingredient_list=NULL');
   const options={familyId,limit:10,apply:true,databaseFingerprint:fingerprint,expectedDatabase:fingerprint};
   const fail=await backfillIngredients(db,allowed,options,{loadHtml:async()=>null});assert.equal(fail.failed,1);
   const absent=await backfillIngredients(db,allowed,options,{loadHtml:async()=>'<html></html>'});assert.equal(absent.unavailable,1);
   const raced=await backfillIngredients(db,allowed,options,{loadHtml:async source=>{await db.execute('DELETE FROM menu_recipes WHERE id=$1',[saved.entry.id]);return html(source);}});assert.equal(raced.skipped,1);
-  const saved2=await saveMenuRecipe(db,identity,allowed,recipe(2));
+  const saved2=await saveMenuRecipe(db,identity,allowed,{...recipe(2),ingredientList: { lines: ['2 cups rice', 'salt to taste'], yield: null }});
+  await db.execute('UPDATE menu_recipes SET ingredient_list=NULL WHERE id=$1',[saved2.entry.id]);
   const revoked=await backfillIngredients(db,allowed,options,{loadHtml:async source=>{await db.execute('UPDATE app_users SET verified_email=$1 WHERE google_subject=$2',['revoked@gmail.com',identity.googleSubject]);return html(source);}});assert.equal(revoked.skipped,1);
   assert.equal((await db.one<{value:unknown}>('SELECT ingredient_list AS value FROM menu_recipes WHERE id=$1',[saved2.entry.id]))?.value,null);
   await assert.rejects(backfillIngredients(db,[],options));await assert.rejects(backfillIngredients(db,['malformed'],options));
@@ -52,7 +55,8 @@ test('failed/unavailable rows remain retryable; concurrent removal and admission
 test('parent abort settles an ignoring source, stops new work and reports only the completed cursor',async()=>{
  const fixture=await testDatabase();const db=await fixture.open();
  try{
-  const member=await provisionFamily(db,identity,allowed,false);for(let n=0;n<2;n++)await saveMenuRecipe(db,identity,allowed,recipe(n));
+  const member=await provisionFamily(db,identity,allowed,false);for(let n=0;n<2;n++)await saveMenuRecipe(db,identity,allowed,{...recipe(n),ingredientList: { lines: ['2 cups rice', 'salt to taste'], yield: null }});
+  await db.execute('UPDATE menu_recipes SET ingredient_list=NULL');
   const parent=new AbortController();let calls=0,settled=false;const fingerprint=databaseFingerprint(fixture.url);
   await assert.rejects(backfillIngredients(db,allowed,{familyId:member.familyId!,limit:2,apply:true,databaseFingerprint:fingerprint,expectedDatabase:fingerprint,signal:parent.signal},{loadHtml:async source=>{calls++;parent.abort(new Error('test stop'));await new Promise(resolve=>setTimeout(resolve,30));settled=true;return html(source);}}),error=>error instanceof IngredientBackfillAborted&&error.report.nextAfter===null&&error.report.attempted===0);
   assert.equal(calls,1);assert.equal(settled,true);assert.equal((await db.one<{n:number}>('SELECT count(*) AS n FROM menu_recipes WHERE ingredient_list IS NOT NULL'))?.n,0);
@@ -62,7 +66,8 @@ test('parent abort settles an ignoring source, stops new work and reports only t
 test('source mutation or concurrent enrichment cannot overwrite existing data, and an expired batch never fetches',async()=>{
  const fixture=await testDatabase();const db=await fixture.open();
  try{
-  const member=await provisionFamily(db,identity,allowed,false);const saved=await saveMenuRecipe(db,identity,allowed,recipe(8));const fingerprint=databaseFingerprint(fixture.url);
+  const member=await provisionFamily(db,identity,allowed,false);const saved=await saveMenuRecipe(db,identity,allowed,{...recipe(8),ingredientList: { lines: ['2 cups rice', 'salt to taste'], yield: null }});const fingerprint=databaseFingerprint(fixture.url);
+  await db.execute('UPDATE menu_recipes SET ingredient_list=NULL WHERE id=$1',[saved.entry.id]);
   const options={familyId:member.familyId!,limit:1,apply:true,databaseFingerprint:fingerprint,expectedDatabase:fingerprint};
   const changed=await backfillIngredients(db,allowed,options,{loadHtml:async source=>{await db.execute('UPDATE menu_recipes SET source_url=$2 WHERE id=$1',[saved.entry.id,'https://example.test/new-source']);return html(source);}});assert.equal(changed.skipped,1);
   const existing={lines:['Existing list'],yield:null};

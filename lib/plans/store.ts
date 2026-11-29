@@ -27,10 +27,11 @@ export async function readPlans(db: FamilyDatabase, identity: Principal, allowed
     const row = await tx.one<MealPlanWeekRow>(`SELECT ${columns} FROM meal_plan_weeks WHERE family_id=$1 AND ${query.week ? 'week_start=$2::date' : 'week_start >= $2::date'} ORDER BY week_start DESC LIMIT 1`, [user.familyId, query.week ?? currentWeek(now)]);
     const plan = row ? planFromRow(row) : null;
     const history = await tx.all<{ week: string }>("SELECT week_start::text AS week FROM meal_plan_weeks WHERE family_id=$1 AND status='final' AND week_start<$2::date ORDER BY week_start DESC LIMIT 12", [user.familyId, currentWeek(now)]);
+    const availableWeeks = await tx.all<{ week: string }>('SELECT week_start::text AS week FROM meal_plan_weeks WHERE family_id=$1 ORDER BY week_start DESC', [user.familyId]);
     const approvals = plan ? await tx.all<{ userId: string }>('SELECT a.user_id AS "userId" FROM meal_plan_approvals a JOIN app_users u ON u.id=a.user_id WHERE a.plan_id=$1 AND a.revision=$2 AND u.family_id=$3', [plan.id, plan.revision, user.familyId]) : [];
     const rows = plan ? await tx.all<MealPlanSuggestionRow>(`SELECT id,day_index AS day,recipe FROM meal_plan_suggestions WHERE plan_id=$1 AND base_revision=$2 AND status='pending' ORDER BY created_at,id LIMIT 100`, [plan.id, plan.revision]) : [];
     const suggestions = rows.map(row => { const recipe = parseMenuRecipe(row.recipe); if (!recipe || !parseMenuId(row.id) || !Number.isInteger(row.day) || row.day < 0 || row.day >= plan!.meals.length) throw new Error('Storage unavailable'); return { id: row.id, day: row.day, recipe }; });
-    return { plan, history: history.map(row => row.week), approvals: approvals.length, approved: approvals.some(row => row.userId === user.id), suggestions, menu: await listMenuRecipes(tx, identity, allowed, query.menuAfter), editable: Boolean(plan && plan.status === 'draft' && plan.weekStart >= currentWeek(now)) };
+    return { plan, history: history.map(row => row.week), availableWeeks: availableWeeks.map(row => row.week), approvals: approvals.length, approved: approvals.some(row => row.userId === user.id), suggestions, menu: await listMenuRecipes(tx, identity, allowed, query.menuAfter), editable: Boolean(plan && plan.status === 'draft' && plan.weekStart >= currentWeek(now)) };
   });
 }
 export async function actOnPlan(db: FamilyDatabase, identity: Principal, allowed: unknown, idValue: unknown, actionValue: unknown, now = new Date()) {

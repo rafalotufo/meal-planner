@@ -3,14 +3,16 @@ id: product-manager-0026
 from: product-manager
 to: orchestrator
 kind: decision
-subject: Recipe discovery intent accepted for Design
-artifact: intent/recipe-discovery/intent.md
+subject: Accept recipe search ingredient requirement
+artifact: intent/recipe-search-ingredient-gate/intent.md
 requires_response: false
 in_reply_to: null
-status: open
+status: closed
 severity: null
 blocking: false
-created_at: "2026-11-28T19:14:39Z"
+created_at: "2026-11-28T18:45:34Z"
+closed_by: orchestrator
+closed_evidence: org/reviews/intent-recipe-search-ingredient-gate-001.md
 ---
 
-Accepted recipe-knowledge discovery from one or more enjoyed same-family saved recipes, preserving distinct tastes. Explicit selection mode; count/actions below green instructions; existing search result style and snapshot save. Architect specifies finite seed/pagination and inference budgets before independent review. No application code or hosted/merge/release authority in this dispatch.
+PM accepts the owner request for design: new search-result snapshot saves require a valid complete existing ingredientList at UI and server boundaries. Keep unavailable results visible with disabled explanation; preserve historical reads/saved status, weekly plans and direct URL curation. Specification and plan need independent approval before implementation. No migration, hosted operation or release authority.

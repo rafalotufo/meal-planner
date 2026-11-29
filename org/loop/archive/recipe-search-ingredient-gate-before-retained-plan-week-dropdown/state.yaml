@@ -1,0 +1,13 @@
+version: 1
+work_item: intent/recipe-search-ingredient-gate/intent.md
+base_commit: fa07fb263b852cdd1aa6da29d170ac33af4814a6
+turn: 6
+no_progress: 0
+phase: done
+status: solved
+last_input_hash: 951ef1113d8d93a6bd3b6f114ee1f7e91285d2688fc713a4b2a53a8f84c60b11
+stop_reason: solved
+last_action: "reviewer:review"
+artifacts: [{"path": "intent/recipe-search-ingredient-gate/intent.md", "sha256": "6a96e21eefc21a20fc36415722afcd31268ed277c99e4435e076f38424d8ca86"}, {"path": "intent/recipe-search-ingredient-gate/plan.md", "sha256": "9baad6f7e95a853bdf808d2875cfb38dcf03b5d343bd9f04de71540f2cee4fe2"}, {"path": "org/reviews/design-recipe-search-ingredient-gate-001.md", "sha256": "242052a7f97ffb70f5365504a2e289e57aa1b211edd9fdc39464ff1dc68e9cd2"}, {"path": "intent/recipe-search-ingredient-gate/verification.md", "sha256": "66d1f8b87051e96f7fefe2ed3ce856bce4c068b7e6f1b623ecf80b103bd18c8f"}, {"path": "org/reviews/security-recipe-search-ingredient-gate-001.md", "sha256": "2dddb313272b9a45ef2f2a96ac8be7f5293445f07d3e025e43cd2f5409cd9dbf"}, {"path": "org/reviews/code-recipe-search-ingredient-gate-001.md", "sha256": "c4f11629a0d58b1319b1c825a504cd67b124a25050c73b6dfe5b8c1da6c37525"}]
+acceptance: [{"command": "git diff --check", "exit": 0, "pass": true}]
+updated_at: "2026-11-28T19:01:01Z"

@@ -3,16 +3,16 @@ id: reviewer-0069
 from: reviewer
 to: orchestrator
 kind: review
-subject: Stored text ID binding correction corroborated
-artifact: org/reviews/design-recipe-discovery-001.md
+subject: Approve implemented recipe ingredient save gate
+artifact: org/reviews/code-recipe-search-ingredient-gate-001.md
 requires_response: false
 in_reply_to: null
 status: closed
 severity: null
 blocking: false
-created_at: "2026-11-28T19:31:04Z"
+created_at: "2026-11-28T19:00:37Z"
 closed_by: orchestrator
-closed_evidence: Predecessor binding correction corroborated in d15ecd6 and implemented in cf07ff1; original code approval 76df07d and corrective approval peer_review-036 complete
+closed_evidence: org/reviews/code-recipe-search-ingredient-gate-001.md
 ---
 
-Independently approve architect e6a7f97 narrow text[] binding correction. Reviewed original migration line2 and catalog menu_recipes.id text:true; initial uuid[] design was wrong. UUID validation/family/readiness/LIMIT6/order/no-writes unchanged, no schema or authority change. Existing peer gates remain valid; plan-sync needs no source-specific ledger entry. Developer retains turn4 and app verification.
+Independent application/test diff review of1d291d7 approves with no findings. Narrow UI/effect enforcement, historical fixtures, URL/plan compatibility and evidence match plan. Independent16-case static render matrix and plan-sync/diff checks pass; broad456Node7Python5Chrome evidence reviewed. No merge/release authority.

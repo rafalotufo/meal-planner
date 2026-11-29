@@ -11,7 +11,7 @@ import { testDatabase } from '../family/database.ts';
 const first = { googleSubject: 'menu-first', email: 'menu.test.first@gmail.com', emailVerified: true as const };
 const second = { googleSubject: 'menu-second', email: 'menu.test.second@gmail.com', emailVerified: true as const };
 const allowed = [first.email, second.email];
-const recipe = { title: 'Private family recipe', sourceUrl: 'https://example.test/private', imageUrl: null, summary: 'Private family choice.', time: null };
+const recipe = { ingredientList: { lines: ['2 cups rice', 'salt to taste'], yield: null }, title: 'Private family recipe', sourceUrl: 'https://example.test/private', imageUrl: null, summary: 'Private family choice.', time: null };
 
 test('current family owners scope all reads/writes and foreign guessed IDs/cursors reveal no other entries', async () => {
   const fixture = await testDatabase(); const db = await fixture.open();

@@ -43,7 +43,7 @@ async function insertRecipe(db: FamilyDatabase, familyId: string, recipe: MenuRe
 }
 export async function saveMenuRecipe(db: FamilyDatabase, identity: Principal, allowedEmails: unknown, value: unknown) {
   const recipe = parseMenuRecipe(value);
-  if (!recipe) throw invalid();
+  if (!recipe?.ingredientList) throw invalid();
   return db.transaction(async tx => {
     const user = await requireMember(tx, identity, allowedEmails);
     const existing = await existingEntry(tx, user.familyId, recipe.sourceUrl);

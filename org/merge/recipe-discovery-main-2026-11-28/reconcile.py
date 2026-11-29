@@ -204,10 +204,11 @@ def reconcile(root):
             aliases[original] = canonical
         messages.append({'original_id': original, 'canonical_id': canonical, 'original_sha256': sha(path.read_bytes())})
     # A post-capture record may not be overwritten by canonicalization.
+    unmerged = set(git(root, 'diff', '--name-only', '--diff-filter=U').decode().splitlines())
     for path in main_messages.glob('*.md'):
         live = root / 'org/messages' / path.name
         captured = feature_messages / path.name
-        fail(not live.exists() or live.read_bytes() == path.read_bytes()
+        fail(str(live.relative_to(root)) in unmerged or not live.exists() or live.read_bytes() == path.read_bytes()
              or (captured.exists() and live.read_bytes() == captured.read_bytes()),
              'unexpected post-capture canonical message change')
     for path in main_messages.glob('*.md'):

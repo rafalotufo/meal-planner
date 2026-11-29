@@ -1,0 +1,574 @@
+[
+  {
+    "canonical_id": "spec-home-page-001",
+    "original_id": "spec-home-page-001"
+  },
+  {
+    "canonical_id": "plan-home-page-001",
+    "original_id": "plan-home-page-001"
+  },
+  {
+    "canonical_id": "plan-home-page-002",
+    "original_id": "plan-home-page-002"
+  },
+  {
+    "canonical_id": "code-home-page-001",
+    "original_id": "code-home-page-001"
+  },
+  {
+    "canonical_id": "spec-recipe-search-001",
+    "original_id": "spec-recipe-search-001"
+  },
+  {
+    "canonical_id": "spec-recipe-search-002",
+    "original_id": "spec-recipe-search-002"
+  },
+  {
+    "canonical_id": "plan-recipe-search-001",
+    "original_id": "plan-recipe-search-001"
+  },
+  {
+    "canonical_id": "plan-recipe-search-002",
+    "original_id": "plan-recipe-search-002"
+  },
+  {
+    "canonical_id": "code-recipe-search-001",
+    "original_id": "code-recipe-search-001"
+  },
+  {
+    "canonical_id": "code-recipe-search-002",
+    "original_id": "code-recipe-search-002"
+  },
+  {
+    "canonical_id": "spec-recipe-photos-001",
+    "original_id": "spec-recipe-photos-001"
+  },
+  {
+    "canonical_id": "plan-recipe-photos-001",
+    "original_id": "plan-recipe-photos-001"
+  },
+  {
+    "canonical_id": "code-recipe-photos-001",
+    "original_id": "code-recipe-photos-001"
+  },
+  {
+    "canonical_id": "code-recipe-photos-002",
+    "original_id": "code-recipe-photos-002"
+  },
+  {
+    "canonical_id": "spec-pnpm-migration-001",
+    "original_id": "spec-pnpm-migration-001"
+  },
+  {
+    "canonical_id": "plan-pnpm-migration-001",
+    "original_id": "plan-pnpm-migration-001"
+  },
+  {
+    "canonical_id": "code-pnpm-migration-001",
+    "original_id": "code-pnpm-migration-001"
+  },
+  {
+    "canonical_id": "spec-authenticated-access-001",
+    "original_id": "spec-authenticated-access-001"
+  },
+  {
+    "canonical_id": "plan-authenticated-access-001",
+    "original_id": "plan-authenticated-access-001"
+  },
+  {
+    "canonical_id": "code-authenticated-access-001",
+    "original_id": "code-authenticated-access-001"
+  },
+  {
+    "canonical_id": "code-recipe-merge-001",
+    "original_id": "code-recipe-merge-001"
+  },
+  {
+    "canonical_id": "spec-vercel-deployment-001",
+    "original_id": "spec-vercel-deployment-001"
+  },
+  {
+    "canonical_id": "spec-vercel-deployment-002",
+    "original_id": "spec-vercel-deployment-002"
+  },
+  {
+    "canonical_id": "plan-vercel-deployment-001",
+    "original_id": "plan-vercel-deployment-001"
+  },
+  {
+    "canonical_id": "code-vercel-deployment-001",
+    "original_id": "code-vercel-deployment-001"
+  },
+  {
+    "canonical_id": "code-vercel-deployment-002",
+    "original_id": "code-vercel-deployment-002"
+  },
+  {
+    "canonical_id": "design-recipe-search-notebook-001",
+    "original_id": "design-recipe-search-notebook-001"
+  },
+  {
+    "canonical_id": "code-recipe-search-notebook-001",
+    "original_id": "code-recipe-search-notebook-001"
+  },
+  {
+    "canonical_id": "spec-recipe-waiting-game-001",
+    "original_id": "spec-recipe-waiting-game-001"
+  },
+  {
+    "canonical_id": "spec-recipe-waiting-game-002",
+    "original_id": "spec-recipe-waiting-game-002"
+  },
+  {
+    "canonical_id": "plan-recipe-waiting-game-001",
+    "original_id": "plan-recipe-waiting-game-001"
+  },
+  {
+    "canonical_id": "catalogue-recipe-waiting-game-001",
+    "original_id": "catalogue-recipe-waiting-game-001"
+  },
+  {
+    "canonical_id": "code-recipe-waiting-game-001",
+    "original_id": "code-recipe-waiting-game-001"
+  },
+  {
+    "canonical_id": "spec-t-rex-runner-001",
+    "original_id": "spec-t-rex-runner-001"
+  },
+  {
+    "canonical_id": "spec-t-rex-runner-002",
+    "original_id": "spec-t-rex-runner-002"
+  },
+  {
+    "canonical_id": "plan-t-rex-runner-001",
+    "original_id": "plan-t-rex-runner-001"
+  },
+  {
+    "canonical_id": "code-t-rex-runner-001",
+    "original_id": "code-t-rex-runner-001"
+  },
+  {
+    "canonical_id": "postgresql-proxy-packaging-001",
+    "original_id": "postgresql-proxy-packaging-001"
+  },
+  {
+    "canonical_id": "postgresql-proxy-security-001",
+    "original_id": "postgresql-proxy-security-001"
+  },
+  {
+    "canonical_id": "postgresql-production-code-001",
+    "original_id": "postgresql-production-code-001"
+  },
+  {
+    "canonical_id": "postgresql-production-security-001",
+    "original_id": "postgresql-production-security-001"
+  },
+  {
+    "canonical_id": "postgresql-production-release-001",
+    "original_id": "postgresql-production-release-001"
+  },
+  {
+    "canonical_id": "code-family-membership-001",
+    "original_id": "code-family-membership-001"
+  },
+  {
+    "canonical_id": "code-postgresql-001",
+    "original_id": "code-postgresql-001"
+  },
+  {
+    "canonical_id": "plan-postgresql-hosted-001",
+    "original_id": "plan-postgresql-hosted-001"
+  },
+  {
+    "canonical_id": "helper-postgresql-hosted-001",
+    "original_id": "helper-postgresql-hosted-001"
+  },
+  {
+    "canonical_id": "final-postgresql-hosted-001",
+    "original_id": "final-postgresql-hosted-001"
+  },
+  {
+    "canonical_id": "spec-single-call-recipe-search-001",
+    "original_id": "spec-single-call-recipe-search-001"
+  },
+  {
+    "canonical_id": "plan-single-call-recipe-search-001",
+    "original_id": "plan-single-call-recipe-search-001"
+  },
+  {
+    "canonical_id": "code-single-call-recipe-search-001",
+    "original_id": "code-single-call-recipe-search-001"
+  },
+  {
+    "canonical_id": "single-call-main-integration-001",
+    "original_id": "single-call-main-integration-001"
+  },
+  {
+    "canonical_id": "single-call-main-refresh-integration-001",
+    "original_id": "single-call-main-refresh-integration-001"
+  },
+  {
+    "canonical_id": "spec-app-icon-001",
+    "original_id": "spec-app-icon-001"
+  },
+  {
+    "canonical_id": "plan-app-icon-001",
+    "original_id": "plan-app-icon-001"
+  },
+  {
+    "canonical_id": "code-app-icon-001",
+    "original_id": "code-app-icon-001"
+  },
+  {
+    "canonical_id": "options-vercel-candidate-validation-001",
+    "original_id": "options-vercel-candidate-validation-001"
+  },
+  {
+    "canonical_id": "spec-vercel-candidate-validation-001",
+    "original_id": "spec-vercel-candidate-validation-001"
+  },
+  {
+    "canonical_id": "plan-vercel-candidate-validation-001",
+    "original_id": "plan-vercel-candidate-validation-001"
+  },
+  {
+    "canonical_id": "code-vercel-candidate-validation-001",
+    "original_id": "code-vercel-candidate-validation-001"
+  },
+  {
+    "canonical_id": "code-vercel-candidate-validation-002",
+    "original_id": "code-vercel-candidate-validation-002"
+  },
+  {
+    "canonical_id": "hosted-vercel-candidate-validation-001",
+    "original_id": "hosted-vercel-candidate-validation-001"
+  },
+  {
+    "canonical_id": "hosted-vercel-candidate-validation-packaging-001",
+    "original_id": "hosted-vercel-candidate-validation-packaging-001"
+  },
+  {
+    "canonical_id": "hosted-vercel-candidate-validation-final-001",
+    "original_id": "hosted-vercel-candidate-validation-final-001"
+  },
+  {
+    "canonical_id": "vercel-candidate-validation-main-integration-001",
+    "original_id": "vercel-candidate-validation-main-integration-001"
+  },
+  {
+    "canonical_id": "vercel-candidate-validation-main-refresh-001",
+    "original_id": "vercel-candidate-validation-main-refresh-001"
+  },
+  {
+    "canonical_id": "staging-first-release-plan-001",
+    "original_id": "staging-first-release-plan-001"
+  },
+  {
+    "canonical_id": "staging-first-release-final-001",
+    "original_id": "staging-first-release-final-001"
+  },
+  {
+    "canonical_id": "shared-site-layout-plan-001",
+    "original_id": "shared-site-layout-plan-001"
+  },
+  {
+    "canonical_id": "shared-site-layout-browser-amendment-001",
+    "original_id": "shared-site-layout-browser-amendment-001"
+  },
+  {
+    "canonical_id": "shared-site-layout-code-001",
+    "original_id": "shared-site-layout-code-001"
+  },
+  {
+    "canonical_id": "weekly-meal-planning-plan-001",
+    "original_id": "weekly-meal-planning-plan-001"
+  },
+  {
+    "canonical_id": "weekly-meal-planning-code-001",
+    "original_id": "weekly-meal-planning-code-001"
+  },
+  {
+    "canonical_id": "weekly-meal-planning-header-plan-001",
+    "original_id": "weekly-meal-planning-header-plan-001"
+  },
+  {
+    "canonical_id": "weekly-meal-planning-header-code-001",
+    "original_id": "weekly-meal-planning-header-code-001"
+  },
+  {
+    "canonical_id": "weekly-meal-planning-swap-plan-001",
+    "original_id": "weekly-meal-planning-swap-plan-001"
+  },
+  {
+    "canonical_id": "weekly-meal-planning-swap-code-001",
+    "original_id": "weekly-meal-planning-swap-code-001"
+  },
+  {
+    "canonical_id": "weekly-meal-planning-unique-plan-001",
+    "original_id": "weekly-meal-planning-unique-plan-001"
+  },
+  {
+    "canonical_id": "weekly-meal-planning-unique-code-001",
+    "original_id": "weekly-meal-planning-unique-code-001"
+  },
+  {
+    "canonical_id": "searchable-swap-picker-plan-001",
+    "original_id": "searchable-swap-picker-plan-001"
+  },
+  {
+    "canonical_id": "searchable-swap-picker-code-001",
+    "original_id": "searchable-swap-picker-code-001"
+  },
+  {
+    "canonical_id": "searchable-swap-picker-stable-frame-plan-001",
+    "original_id": "searchable-swap-picker-stable-frame-plan-001"
+  },
+  {
+    "canonical_id": "searchable-swap-picker-stable-frame-code-001",
+    "original_id": "searchable-swap-picker-stable-frame-code-001"
+  },
+  {
+    "canonical_id": "searchable-swap-picker-retained-results-plan-001",
+    "original_id": "searchable-swap-picker-retained-results-plan-001"
+  },
+  {
+    "canonical_id": "searchable-swap-picker-retained-results-code-001",
+    "original_id": "searchable-swap-picker-retained-results-code-001"
+  },
+  {
+    "canonical_id": "searchable-swap-picker-main-integration-code-001",
+    "original_id": "searchable-swap-picker-main-integration-code-001"
+  },
+  {
+    "canonical_id": "spec-recipe-url-menu-001",
+    "original_id": "spec-recipe-url-menu-001"
+  },
+  {
+    "canonical_id": "spec-recipe-url-menu-002",
+    "original_id": "spec-recipe-url-menu-002"
+  },
+  {
+    "canonical_id": "plan-recipe-url-menu-001",
+    "original_id": "plan-recipe-url-menu-001"
+  },
+  {
+    "canonical_id": "recipe-url-menu-copy-scope-001",
+    "original_id": "recipe-url-menu-copy-scope-001"
+  },
+  {
+    "canonical_id": "code-recipe-url-menu-001",
+    "original_id": "code-recipe-url-menu-001"
+  },
+  {
+    "canonical_id": "code-recipe-url-menu-002",
+    "original_id": "code-recipe-url-menu-002"
+  },
+  {
+    "canonical_id": "recipe-url-menu-main-integration-code-001",
+    "original_id": "recipe-url-menu-main-integration-code-001"
+  },
+  {
+    "canonical_id": "recipe-url-menu-main-local-recovery-001",
+    "original_id": "recipe-url-menu-main-local-recovery-001"
+  },
+  {
+    "canonical_id": "dependency-aware-migrations-design-001",
+    "original_id": "dependency-aware-migrations-design-001"
+  },
+  {
+    "canonical_id": "dependency-aware-migrations-code-001",
+    "original_id": "dependency-aware-migrations-code-001"
+  },
+  {
+    "canonical_id": "dependency-aware-migrations-main-plan-001",
+    "original_id": "dependency-aware-migrations-main-plan-001"
+  },
+  {
+    "canonical_id": "dependency-aware-migrations-main-source-001",
+    "original_id": "dependency-aware-migrations-main-source-001"
+  },
+  {
+    "canonical_id": "dependency-aware-migrations-main-final-001",
+    "original_id": "dependency-aware-migrations-main-final-001"
+  },
+  {
+    "canonical_id": "dependency-aware-migrations-hosted-plan-001",
+    "original_id": "dependency-aware-migrations-hosted-plan-001"
+  },
+  {
+    "canonical_id": "dependency-aware-migrations-attribute-plan-001",
+    "original_id": "dependency-aware-migrations-attribute-plan-001"
+  },
+  {
+    "canonical_id": "dependency-aware-migrations-production-source-readiness-001",
+    "original_id": "dependency-aware-migrations-production-source-readiness-001"
+  },
+  {
+    "canonical_id": "dependency-aware-migrations-staging-evidence-001",
+    "original_id": "dependency-aware-migrations-staging-evidence-001"
+  },
+  {
+    "canonical_id": "agent-deployment-verification-intent-001",
+    "original_id": "agent-deployment-verification-intent-001"
+  },
+  {
+    "canonical_id": "agent-deployment-verification-spec-001",
+    "original_id": "agent-deployment-verification-spec-001"
+  },
+  {
+    "canonical_id": "agent-deployment-verification-plan-001",
+    "original_id": "agent-deployment-verification-plan-001"
+  },
+  {
+    "canonical_id": "agent-deployment-verification-code-001",
+    "original_id": "agent-deployment-verification-code-001"
+  },
+  {
+    "canonical_id": "agent-verification-main-integration-001",
+    "original_id": "agent-verification-main-integration-001"
+  },
+  {
+    "canonical_id": "agent-verification-hosted-helper-003",
+    "original_id": "agent-verification-hosted-helper-003"
+  },
+  {
+    "canonical_id": "agent-verification-hosted-staging-evidence-001",
+    "original_id": "agent-verification-hosted-staging-evidence-001"
+  },
+  {
+    "canonical_id": "agent-verification-production-release-001",
+    "original_id": "agent-verification-production-release-001"
+  },
+  {
+    "canonical_id": "agent-verification-production-release-002",
+    "original_id": "agent-verification-production-release-002"
+  },
+  {
+    "canonical_id": "login-session-expiration-design-001",
+    "original_id": "login-session-expiration-design-001"
+  },
+  {
+    "canonical_id": "login-session-expiration-code-001",
+    "original_id": "login-session-expiration-code-001"
+  },
+  {
+    "canonical_id": "design-brave-parallel-001",
+    "original_id": "design-brave-parallel-001"
+  },
+  {
+    "canonical_id": "design-brave-parallel-amend-001",
+    "original_id": "design-brave-parallel-amend-001"
+  },
+  {
+    "canonical_id": "code-brave-parallel-001",
+    "original_id": "code-brave-parallel-001"
+  },
+  {
+    "canonical_id": "design-brave-parallel-timeout-001",
+    "original_id": "design-brave-parallel-timeout-001"
+  },
+  {
+    "canonical_id": "code-brave-parallel-002",
+    "original_id": "code-brave-parallel-002"
+  },
+  {
+    "canonical_id": "design-weekly-plan-scheduler-001",
+    "original_id": "design-weekly-plan-scheduler-001"
+  },
+  {
+    "canonical_id": "code-weekly-plan-scheduler-001",
+    "original_id": "code-weekly-plan-scheduler-001"
+  },
+  {
+    "canonical_id": "weekly-plan-scheduler-release-readiness-001",
+    "original_id": "weekly-plan-scheduler-release-readiness-001"
+  },
+  {
+    "canonical_id": "weekly-scheduler-production-completion-001",
+    "original_id": "weekly-scheduler-production-completion-001"
+  },
+  {
+    "canonical_id": "code-weekly-plan-scheduler-hosted-correction-001",
+    "original_id": "code-weekly-plan-scheduler-hosted-correction-001"
+  },
+  {
+    "canonical_id": "weekly-plan-scheduler-hosted-correction-readiness-001",
+    "original_id": "weekly-plan-scheduler-hosted-correction-readiness-001"
+  },
+  {
+    "canonical_id": "weekly-scheduler-hosted-correction-production-completion-001",
+    "original_id": "weekly-scheduler-hosted-correction-production-completion-001"
+  },
+  {
+    "canonical_id": "design-plan-recipe-thumbnails-001",
+    "original_id": "design-plan-recipe-thumbnails-001"
+  },
+  {
+    "canonical_id": "code-plan-recipe-thumbnails-001",
+    "original_id": "code-plan-recipe-thumbnails-001"
+  },
+  {
+    "canonical_id": "design-recipe-classification-001",
+    "original_id": "design-recipe-classification-001"
+  },
+  {
+    "canonical_id": "design-recipe-classification-002",
+    "original_id": "design-recipe-classification-002"
+  },
+  {
+    "canonical_id": "design-recipe-classification-003",
+    "original_id": "design-recipe-classification-003"
+  },
+  {
+    "canonical_id": "code-recipe-classification-001",
+    "original_id": "code-recipe-classification-001"
+  },
+  {
+    "canonical_id": "design-recipe-classification-dropdown-only-001",
+    "original_id": "design-recipe-classification-dropdown-only-001"
+  },
+  {
+    "canonical_id": "code-recipe-classification-dropdown-only-001",
+    "original_id": "code-recipe-classification-dropdown-only-001"
+  },
+  {
+    "canonical_id": "design-classified-weekly-planning-001",
+    "original_id": "design-classified-weekly-planning-001"
+  },
+  {
+    "canonical_id": "code-classified-weekly-planning-001",
+    "original_id": "code-classified-weekly-planning-001"
+  },
+  {
+    "canonical_id": "design-weekly-plan-ingredients-001",
+    "original_id": "design-weekly-plan-ingredients-001"
+  },
+  {
+    "canonical_id": "design-weekly-plan-ingredients-grants-001",
+    "original_id": "design-weekly-plan-ingredients-grants-001"
+  },
+  {
+    "canonical_id": "code-weekly-plan-ingredients-001",
+    "original_id": "code-weekly-plan-ingredients-001"
+  },
+  {
+    "canonical_id": "design-recipe-discovery-001",
+    "original_id": "design-recipe-discovery-001"
+  },
+  {
+    "canonical_id": "code-recipe-discovery-001",
+    "original_id": "code-recipe-discovery-001"
+  },
+  {
+    "canonical_id": "design-recipe-discovery-diversity-001",
+    "original_id": "design-recipe-discovery-diversity-001"
+  },
+  {
+    "canonical_id": "code-recipe-discovery-diversity-001",
+    "original_id": "code-recipe-discovery-diversity-001"
+  },
+  {
+    "canonical_id": "design-recipe-discovery-main-integration-001",
+    "original_id": "design-recipe-discovery-main-integration-001"
+  }
+]

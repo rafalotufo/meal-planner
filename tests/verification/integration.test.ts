@@ -10,7 +10,7 @@ import { readPlans, actOnPlan } from '../../lib/plans/store.ts';
 import { generateDuePlans } from '../../lib/plans/generate.ts';
 import { currentWeek } from '../../lib/plans/calendar.ts';
 import { resolveDiscoverySeeds, createDiscoveryHandler } from '../../lib/menu/discovery.ts';
-const recipe=(n:number)=>({title:`Dinner ${n}`,summary:'Cook dinner.',sourceUrl:`https://example.test/dinner-${n}`,imageUrl:null,time:null});
+const recipe=(n:number)=>({ingredientList: { lines: ['2 cups rice', 'salt to taste'], yield: null }, title:`Dinner ${n}`,summary:'Cook dinner.',sourceUrl:`https://example.test/dinner-${n}`,imageUrl:null,time:null});
 test('synthetic member uses real family/menu/plan stores while Google-only effects and global generation remain denied',async()=>{
  const f=await verificationFixture();try{
   const {token}=await exchangeVerification(f.db,f.runId,f.capability,f.target,[]);const session=await readVerificationSession(f.db,token,f.target,[]);assert.ok(session);const identity=session.identity;

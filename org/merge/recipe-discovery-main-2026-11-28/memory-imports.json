@@ -1,0 +1,2045 @@
+[
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0001",
+    "original_content_hash": "27fa1cc82a8e143e50fc009116b438dd6842d5d72029d2af4c9c56a7d8c9c223",
+    "original_hash": "27fa1cc82a8e143e50fc009116b438dd6842d5d72029d2af4c9c56a7d8c9c223",
+    "original_id": "mem-0001",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0002",
+    "original_content_hash": "741fc78a44817cc561e21d389ec0b7ddd16a535f025ed262aca9d21f3a8a72b2",
+    "original_hash": "741fc78a44817cc561e21d389ec0b7ddd16a535f025ed262aca9d21f3a8a72b2",
+    "original_id": "mem-0002",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0003",
+    "original_content_hash": "bef8d6b0738ad7a19e947676b5280a8e259d520ca7c153a19ee4bfe3168be782",
+    "original_hash": "bef8d6b0738ad7a19e947676b5280a8e259d520ca7c153a19ee4bfe3168be782",
+    "original_id": "mem-0003",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0004",
+    "original_content_hash": "7d175c876b2928b4b9bad9ae5f6f009daa91ed047d44f3c988e857a1febc225e",
+    "original_hash": "7d175c876b2928b4b9bad9ae5f6f009daa91ed047d44f3c988e857a1febc225e",
+    "original_id": "mem-0004",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0005",
+    "original_content_hash": "d8706a6fa36fd6da2616b314e3865782479ec069b9763a243feb9b695f8acb62",
+    "original_hash": "d8706a6fa36fd6da2616b314e3865782479ec069b9763a243feb9b695f8acb62",
+    "original_id": "mem-0005",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0006",
+    "original_content_hash": "a4393ecc28aa7571af6350f40250734147c2260e932a8d862982fec4d79e5964",
+    "original_hash": "a4393ecc28aa7571af6350f40250734147c2260e932a8d862982fec4d79e5964",
+    "original_id": "mem-0006",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0007",
+    "original_content_hash": "22dce1ca0b3fbafda76bdcb9cb8fb3188232eef1f9f66e9cb1f667adaabe2600",
+    "original_hash": "22dce1ca0b3fbafda76bdcb9cb8fb3188232eef1f9f66e9cb1f667adaabe2600",
+    "original_id": "mem-0007",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0008",
+    "original_content_hash": "049499d05b50d9826a00a1771f3d7594b73ce1df1cc45e542227cbc3d254711d",
+    "original_hash": "049499d05b50d9826a00a1771f3d7594b73ce1df1cc45e542227cbc3d254711d",
+    "original_id": "mem-0008",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0009",
+    "original_content_hash": "77c853f77bb8a07ce9371adeb81b3f544da6cb06d1f21767e02469de374da51e",
+    "original_hash": "77c853f77bb8a07ce9371adeb81b3f544da6cb06d1f21767e02469de374da51e",
+    "original_id": "mem-0009",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0010",
+    "original_content_hash": "ee74bacd1e43342dca967d29112661b8d25352228c143c8e3cc9728006099e20",
+    "original_hash": "ee74bacd1e43342dca967d29112661b8d25352228c143c8e3cc9728006099e20",
+    "original_id": "mem-0010",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0011",
+    "original_content_hash": "dff2ed7f455bd93a64f6a34a1a3ea3f87b77847f894657e6f888e868b1387151",
+    "original_hash": "dff2ed7f455bd93a64f6a34a1a3ea3f87b77847f894657e6f888e868b1387151",
+    "original_id": "mem-0011",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0012",
+    "original_content_hash": "03d52c0d0d1ccf38f35f5f252a8ba8b51cfc493b1a95bea1a06aa8bc33b64467",
+    "original_hash": "03d52c0d0d1ccf38f35f5f252a8ba8b51cfc493b1a95bea1a06aa8bc33b64467",
+    "original_id": "mem-0012",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0013",
+    "original_content_hash": "161217e53aacbd40122193b5bc6c4d62f6cbbc15e2387d0300bb6a890b581ab8",
+    "original_hash": "161217e53aacbd40122193b5bc6c4d62f6cbbc15e2387d0300bb6a890b581ab8",
+    "original_id": "mem-0013",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0014",
+    "original_content_hash": "db35d059f348a944b5c11156164ccdd455e8b8614b6b2636dd766004ad279f00",
+    "original_hash": "db35d059f348a944b5c11156164ccdd455e8b8614b6b2636dd766004ad279f00",
+    "original_id": "mem-0014",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0015",
+    "original_content_hash": "adec46e792398826c9d5e3cd323a1608a1510ad16088de810d30ce7ff76c6519",
+    "original_hash": "adec46e792398826c9d5e3cd323a1608a1510ad16088de810d30ce7ff76c6519",
+    "original_id": "mem-0015",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0016",
+    "original_content_hash": "6423347b4e40d61cb8f3862239ea32b84607053f6b3f8b72dbaf1f24a7cf4436",
+    "original_hash": "6423347b4e40d61cb8f3862239ea32b84607053f6b3f8b72dbaf1f24a7cf4436",
+    "original_id": "mem-0016",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0017",
+    "original_content_hash": "125198827beb081543b388989e9dd0abd4180290e42a04d79abd097cdfc65f98",
+    "original_hash": "125198827beb081543b388989e9dd0abd4180290e42a04d79abd097cdfc65f98",
+    "original_id": "mem-0017",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0018",
+    "original_content_hash": "301d9dd2344c40d7d640151f6a861102c837197d798413fe411185cd68014514",
+    "original_hash": "301d9dd2344c40d7d640151f6a861102c837197d798413fe411185cd68014514",
+    "original_id": "mem-0018",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0019",
+    "original_content_hash": "53336cfe84fc7bfe8c7ac457d95cf5bfee48ecbdf85be1cda5d3551203121a77",
+    "original_hash": "53336cfe84fc7bfe8c7ac457d95cf5bfee48ecbdf85be1cda5d3551203121a77",
+    "original_id": "mem-0019",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0020",
+    "original_content_hash": "6109729948cc90555d1e5fb6b7581fa130b79334fbd3da6a710689d3c742b508",
+    "original_hash": "6109729948cc90555d1e5fb6b7581fa130b79334fbd3da6a710689d3c742b508",
+    "original_id": "mem-0020",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0021",
+    "original_content_hash": "008a706d96a187ca4b24cb79adf3b903076eb922ce18806764e19f86fa400be5",
+    "original_hash": "008a706d96a187ca4b24cb79adf3b903076eb922ce18806764e19f86fa400be5",
+    "original_id": "mem-0021",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0022",
+    "original_content_hash": "33629be38515e6f2412e19a89687eb7bee32a79a553a7493111f99347ba2ef52",
+    "original_hash": "33629be38515e6f2412e19a89687eb7bee32a79a553a7493111f99347ba2ef52",
+    "original_id": "mem-0022",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0023",
+    "original_content_hash": "b7dbad304b0e95f8b4b390297f2c7eb1b185d2e8772c335488557a1dca785b26",
+    "original_hash": "b7dbad304b0e95f8b4b390297f2c7eb1b185d2e8772c335488557a1dca785b26",
+    "original_id": "mem-0023",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0024",
+    "original_content_hash": "764828a8935b30d140340b336a19e2744bcaa89d7bde1ef6f972f904b6454b24",
+    "original_hash": "764828a8935b30d140340b336a19e2744bcaa89d7bde1ef6f972f904b6454b24",
+    "original_id": "mem-0024",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0025",
+    "original_content_hash": "936259438e47eff1dd98f8e297b57cdf7f88eab5c7851ca472d0ef8b8d118646",
+    "original_hash": "936259438e47eff1dd98f8e297b57cdf7f88eab5c7851ca472d0ef8b8d118646",
+    "original_id": "mem-0025",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0026",
+    "original_content_hash": "9db4c708b1d35b6179aad8c3c821892fa4b33f828c75089985b42ecc654dd8eb",
+    "original_hash": "9db4c708b1d35b6179aad8c3c821892fa4b33f828c75089985b42ecc654dd8eb",
+    "original_id": "mem-0026",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0027",
+    "original_content_hash": "df3136511eccc0fc168dbb5d32ea52db5facc6933f8fb9cd93a418374f941d51",
+    "original_hash": "df3136511eccc0fc168dbb5d32ea52db5facc6933f8fb9cd93a418374f941d51",
+    "original_id": "mem-0027",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0028",
+    "original_content_hash": "027765fa156f3d61d8c5453413df87cbb41233522ab422cb834a2137d178fd0a",
+    "original_hash": "027765fa156f3d61d8c5453413df87cbb41233522ab422cb834a2137d178fd0a",
+    "original_id": "mem-0028",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0029",
+    "original_content_hash": "b358f80f91f1b7bec966d2babf19ffdeba3f60e0d28707cd33d7f25c4cdaa01a",
+    "original_hash": "b358f80f91f1b7bec966d2babf19ffdeba3f60e0d28707cd33d7f25c4cdaa01a",
+    "original_id": "mem-0029",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0030",
+    "original_content_hash": "f40e27e2b75aea1307676b0db0d001581601c25ee27428f4154fc5387d1a6b3f",
+    "original_hash": "f40e27e2b75aea1307676b0db0d001581601c25ee27428f4154fc5387d1a6b3f",
+    "original_id": "mem-0030",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0031",
+    "original_content_hash": "6455f75c24b3008384004aed2bf3540827d4e25d4bf1f11f4055e3a1042ed84c",
+    "original_hash": "6455f75c24b3008384004aed2bf3540827d4e25d4bf1f11f4055e3a1042ed84c",
+    "original_id": "mem-0031",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0032",
+    "original_content_hash": "27fb64ea1b4b04f036b1fe21c7b9eebca679dac0d324b501fd69bc60818eee63",
+    "original_hash": "27fb64ea1b4b04f036b1fe21c7b9eebca679dac0d324b501fd69bc60818eee63",
+    "original_id": "mem-0032",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0033",
+    "original_content_hash": "4d7eec09726a43a599a571de6576e73baf2bff3472e83eb808de595dc6271447",
+    "original_hash": "4d7eec09726a43a599a571de6576e73baf2bff3472e83eb808de595dc6271447",
+    "original_id": "mem-0033",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0034",
+    "original_content_hash": "6ab2f53a32e9f2f93ebaa213fcb65ddfe45eea825bd86b955434be33c2617d72",
+    "original_hash": "6ab2f53a32e9f2f93ebaa213fcb65ddfe45eea825bd86b955434be33c2617d72",
+    "original_id": "mem-0034",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0035",
+    "original_content_hash": "25ddb896801549d6ab26c933021ce8dfb7ae15432d73094b40f2670b445bf0ae",
+    "original_hash": "25ddb896801549d6ab26c933021ce8dfb7ae15432d73094b40f2670b445bf0ae",
+    "original_id": "mem-0035",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0036",
+    "original_content_hash": "857517b55dd709ef241a9aae028edf26b21495a0737bd218c63f5371a6989950",
+    "original_hash": "857517b55dd709ef241a9aae028edf26b21495a0737bd218c63f5371a6989950",
+    "original_id": "mem-0036",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0037",
+    "original_content_hash": "c66c0d6c2b0e533b6422c0606a46a53337de58f30c0f08cc29103c4de25582e9",
+    "original_hash": "c66c0d6c2b0e533b6422c0606a46a53337de58f30c0f08cc29103c4de25582e9",
+    "original_id": "mem-0037",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0038",
+    "original_content_hash": "a873c219a2fcfeaeaa2f60e67848d6c773104c768f4412613ac622ee402091b1",
+    "original_hash": "a873c219a2fcfeaeaa2f60e67848d6c773104c768f4412613ac622ee402091b1",
+    "original_id": "mem-0038",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0039",
+    "original_content_hash": "66f99d2e09101377c2c11a8cc1b393fab1b90f6b33c21e9a87bcb1e88c94b18c",
+    "original_hash": "66f99d2e09101377c2c11a8cc1b393fab1b90f6b33c21e9a87bcb1e88c94b18c",
+    "original_id": "mem-0039",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0040",
+    "original_content_hash": "fa9a706d4deabbd757d011490e4c9e2b9d1122af20098eccb5f96b8bb2149af9",
+    "original_hash": "fa9a706d4deabbd757d011490e4c9e2b9d1122af20098eccb5f96b8bb2149af9",
+    "original_id": "mem-0040",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0041",
+    "original_content_hash": "35b6c0eac9e0f1435ff341b9a356c25378045db21f48ba024ba6773d8f7a362d",
+    "original_hash": "35b6c0eac9e0f1435ff341b9a356c25378045db21f48ba024ba6773d8f7a362d",
+    "original_id": "mem-0041",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0042",
+    "original_content_hash": "f1858c04bd9ef07bbad311e863ef2c567be5e55c9b9c0285fa96568afc401268",
+    "original_hash": "f1858c04bd9ef07bbad311e863ef2c567be5e55c9b9c0285fa96568afc401268",
+    "original_id": "mem-0042",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0043",
+    "original_content_hash": "3727518e358b5274e8735fe688b3d84dfabc7a37611eeb8b1b9d471a83e7292c",
+    "original_hash": "3727518e358b5274e8735fe688b3d84dfabc7a37611eeb8b1b9d471a83e7292c",
+    "original_id": "mem-0043",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0044",
+    "original_content_hash": "972738c266c164eeab3669bb7595d9bf102c393ef89da2ee5e48e693d387d65b",
+    "original_hash": "972738c266c164eeab3669bb7595d9bf102c393ef89da2ee5e48e693d387d65b",
+    "original_id": "mem-0044",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0045",
+    "original_content_hash": "3d7fab9efac18b189b76b441b2d442ba181f3455d487224836cef77edc82c7eb",
+    "original_hash": "3d7fab9efac18b189b76b441b2d442ba181f3455d487224836cef77edc82c7eb",
+    "original_id": "mem-0045",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0046",
+    "original_content_hash": "1ca8aa9141276268e6db52d3cd80cf47dc48ab24c98761a1f57c7a503bbe0cd0",
+    "original_hash": "1ca8aa9141276268e6db52d3cd80cf47dc48ab24c98761a1f57c7a503bbe0cd0",
+    "original_id": "mem-0046",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0047",
+    "original_content_hash": "3e026572a7e8d5d6c32d5ba08697f76ca19dbb94698b5c152e6db194fa4a24db",
+    "original_hash": "3e026572a7e8d5d6c32d5ba08697f76ca19dbb94698b5c152e6db194fa4a24db",
+    "original_id": "mem-0047",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0048",
+    "original_content_hash": "6433506cc42d8c3922699567a2da09fa163c9f0b39380cb3f9211fb9126c2531",
+    "original_hash": "6433506cc42d8c3922699567a2da09fa163c9f0b39380cb3f9211fb9126c2531",
+    "original_id": "mem-0048",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0049",
+    "original_content_hash": "9b21b3ff1af0ddb95be184cf143ed034f0a8bc413ba3ca72ed762f4ca88ab99f",
+    "original_hash": "9b21b3ff1af0ddb95be184cf143ed034f0a8bc413ba3ca72ed762f4ca88ab99f",
+    "original_id": "mem-0049",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0050",
+    "original_content_hash": "46ff7a27388e510da19396bb3a1883d6fd8229da1024a19102d76deb8a82008c",
+    "original_hash": "46ff7a27388e510da19396bb3a1883d6fd8229da1024a19102d76deb8a82008c",
+    "original_id": "mem-0050",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0051",
+    "original_content_hash": "674cf95be3e536c0d3231793f9a06b0e1db0556ed518fd6b7c1196c15c6d0ede",
+    "original_hash": "674cf95be3e536c0d3231793f9a06b0e1db0556ed518fd6b7c1196c15c6d0ede",
+    "original_id": "mem-0051",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0052",
+    "original_content_hash": "7f5f9a84c30c365ca00e1c8d53ce2e0794b39622ea7620dc59947ffc48fa1f64",
+    "original_hash": "7f5f9a84c30c365ca00e1c8d53ce2e0794b39622ea7620dc59947ffc48fa1f64",
+    "original_id": "mem-0052",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0053",
+    "original_content_hash": "8aaa177563940b39d31d3251c76babe700d24916a6221e21b48d636fee7303b3",
+    "original_hash": "8aaa177563940b39d31d3251c76babe700d24916a6221e21b48d636fee7303b3",
+    "original_id": "mem-0053",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0054",
+    "original_content_hash": "8ca3104d8f8d4948b8d23ef4332122c8bbf4cbc3e9a9deae3503f23bfcc7d56a",
+    "original_hash": "8ca3104d8f8d4948b8d23ef4332122c8bbf4cbc3e9a9deae3503f23bfcc7d56a",
+    "original_id": "mem-0054",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0055",
+    "original_content_hash": "e2a21c1d8f91dc9c8e340c3fd809670a1142f1b112ecb6a3aa705e455d95383e",
+    "original_hash": "e2a21c1d8f91dc9c8e340c3fd809670a1142f1b112ecb6a3aa705e455d95383e",
+    "original_id": "mem-0055",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0056",
+    "original_content_hash": "923d67a3cb4b555f338dc54300379e8c62fc66d754c836f436cfadedacca9266",
+    "original_hash": "923d67a3cb4b555f338dc54300379e8c62fc66d754c836f436cfadedacca9266",
+    "original_id": "mem-0056",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0057",
+    "original_content_hash": "a6542a7ed09dc23c91ddc0aba46aee36dfa92c035aedb93e27c9109216c18dc1",
+    "original_hash": "a6542a7ed09dc23c91ddc0aba46aee36dfa92c035aedb93e27c9109216c18dc1",
+    "original_id": "mem-0057",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0058",
+    "original_content_hash": "3fe1b15088a2fb7704a65a53248256a900e98b41d31ed3e7dced17b9dde55145",
+    "original_hash": "3fe1b15088a2fb7704a65a53248256a900e98b41d31ed3e7dced17b9dde55145",
+    "original_id": "mem-0058",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0059",
+    "original_content_hash": "9cea281732723f35a458f71de28bb382045193bec80687169dd3d1410b5f049c",
+    "original_hash": "9cea281732723f35a458f71de28bb382045193bec80687169dd3d1410b5f049c",
+    "original_id": "mem-0059",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0060",
+    "original_content_hash": "2b6f19e3ebd592a5c166ae05b5bebe97d16ed01df66fb0d59645a3051eb90c6b",
+    "original_hash": "2b6f19e3ebd592a5c166ae05b5bebe97d16ed01df66fb0d59645a3051eb90c6b",
+    "original_id": "mem-0060",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0061",
+    "original_content_hash": "b8fe3326966c5924a28f609e03b168db9b36eef409df16d9994ab9b5715f3dfb",
+    "original_hash": "b8fe3326966c5924a28f609e03b168db9b36eef409df16d9994ab9b5715f3dfb",
+    "original_id": "mem-0061",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0062",
+    "original_content_hash": "b457bed5d1e6346e91898d4aca85381b9b1fea6c6d9e41624ba8e6688540b6c6",
+    "original_hash": "b457bed5d1e6346e91898d4aca85381b9b1fea6c6d9e41624ba8e6688540b6c6",
+    "original_id": "mem-0062",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0063",
+    "original_content_hash": "6cb6e4590b2fc7a986d732a22180eb730a32b511d2f88eada9254b292c828797",
+    "original_hash": "6cb6e4590b2fc7a986d732a22180eb730a32b511d2f88eada9254b292c828797",
+    "original_id": "mem-0063",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0064",
+    "original_content_hash": "7928d631efef79aa3c6c7891276321ed23f055654aa332c7314c0d26ec677627",
+    "original_hash": "7928d631efef79aa3c6c7891276321ed23f055654aa332c7314c0d26ec677627",
+    "original_id": "mem-0064",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0065",
+    "original_content_hash": "8abc08a03fd6a515cbc349d1d02142de08356a2847fc559971f79785ae9750e1",
+    "original_hash": "8abc08a03fd6a515cbc349d1d02142de08356a2847fc559971f79785ae9750e1",
+    "original_id": "mem-0065",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0066",
+    "original_content_hash": "fa16c516d492812c328eb110650e671234e6fc768392a918143cfe31a54aca6d",
+    "original_hash": "fa16c516d492812c328eb110650e671234e6fc768392a918143cfe31a54aca6d",
+    "original_id": "mem-0066",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0067",
+    "original_content_hash": "4a8ffeb7a6261cc7f7f1074565f040b869ae6913a0e1362a35fbf5b98c1cc391",
+    "original_hash": "4a8ffeb7a6261cc7f7f1074565f040b869ae6913a0e1362a35fbf5b98c1cc391",
+    "original_id": "mem-0067",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0068",
+    "original_content_hash": "dd914f656c4dae9c890d3972553531e190832d51b45ebd5a2f6baea3297fbce3",
+    "original_hash": "dd914f656c4dae9c890d3972553531e190832d51b45ebd5a2f6baea3297fbce3",
+    "original_id": "mem-0068",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0069",
+    "original_content_hash": "7ec9339487b09051f0b44aa0a3db6effb00735c9438d85d4c9bf46e478206ff0",
+    "original_hash": "7ec9339487b09051f0b44aa0a3db6effb00735c9438d85d4c9bf46e478206ff0",
+    "original_id": "mem-0069",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0070",
+    "original_content_hash": "6be61060a384e23608c4984f5a404ed24db240029d3675e4d89c739cb91c934e",
+    "original_hash": "6be61060a384e23608c4984f5a404ed24db240029d3675e4d89c739cb91c934e",
+    "original_id": "mem-0070",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0071",
+    "original_content_hash": "9c2085ecb73f6a66951d4cb6f3fb653f7b1835117c42c412fa9af9c482e6502d",
+    "original_hash": "9c2085ecb73f6a66951d4cb6f3fb653f7b1835117c42c412fa9af9c482e6502d",
+    "original_id": "mem-0071",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0072",
+    "original_content_hash": "96be20b3d8667051f1a04265d78276047dd4970362130c06758fffba8c24c270",
+    "original_hash": "96be20b3d8667051f1a04265d78276047dd4970362130c06758fffba8c24c270",
+    "original_id": "mem-0072",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0073",
+    "original_content_hash": "215d82725ef0ac388c3106796aba532277ee7421dcc4a7a0f8b809b53baca727",
+    "original_hash": "215d82725ef0ac388c3106796aba532277ee7421dcc4a7a0f8b809b53baca727",
+    "original_id": "mem-0073",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0074",
+    "original_content_hash": "dd16f5e1a801bb0ce6f6568ca5f2d38dd54492f95059bf27da1a5e9f434aae9d",
+    "original_hash": "dd16f5e1a801bb0ce6f6568ca5f2d38dd54492f95059bf27da1a5e9f434aae9d",
+    "original_id": "mem-0074",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0075",
+    "original_content_hash": "1c8688561effc54630c31d4f4946e42adf0bac6739496ac7c37ce7b4037bbf15",
+    "original_hash": "1c8688561effc54630c31d4f4946e42adf0bac6739496ac7c37ce7b4037bbf15",
+    "original_id": "mem-0075",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0076",
+    "original_content_hash": "78d92bff6a563987a6855dedf74edc2e68cb318eb56d4f5a7c43d36efa40d828",
+    "original_hash": "78d92bff6a563987a6855dedf74edc2e68cb318eb56d4f5a7c43d36efa40d828",
+    "original_id": "mem-0076",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0077",
+    "original_content_hash": "0d4915e15396320d4a6db00c13bf75286ab03dd984ca7928bd9689198af4aeeb",
+    "original_hash": "0d4915e15396320d4a6db00c13bf75286ab03dd984ca7928bd9689198af4aeeb",
+    "original_id": "mem-0077",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0078",
+    "original_content_hash": "7fa11b7092757c983e64720720030b313f62d17521cc68f78aaae4334db111e1",
+    "original_hash": "7fa11b7092757c983e64720720030b313f62d17521cc68f78aaae4334db111e1",
+    "original_id": "mem-0078",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0079",
+    "original_content_hash": "db37722618a9f74c0242e542661c1af0a0668d45e3a163992d81fc559b39a295",
+    "original_hash": "db37722618a9f74c0242e542661c1af0a0668d45e3a163992d81fc559b39a295",
+    "original_id": "mem-0079",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0080",
+    "original_content_hash": "7ff8b65f8c5a7eb4aa02c83391fc52bc65038e71e2b7dc662a8420cad903a9e7",
+    "original_hash": "7ff8b65f8c5a7eb4aa02c83391fc52bc65038e71e2b7dc662a8420cad903a9e7",
+    "original_id": "mem-0080",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0081",
+    "original_content_hash": "eb743534efbae0eee23c81140a99fed5c1670c95685c5cd34b95b83d96484e7e",
+    "original_hash": "eb743534efbae0eee23c81140a99fed5c1670c95685c5cd34b95b83d96484e7e",
+    "original_id": "mem-0081",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0082",
+    "original_content_hash": "936558b9641262fbd56b883437f2706c28c1379515217c37bab5a9a4a63e1229",
+    "original_hash": "936558b9641262fbd56b883437f2706c28c1379515217c37bab5a9a4a63e1229",
+    "original_id": "mem-0082",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0083",
+    "original_content_hash": "c63831389718e71f3e74b698912f2bc60a5a75b77661963f20646223a2e3fd25",
+    "original_hash": "c63831389718e71f3e74b698912f2bc60a5a75b77661963f20646223a2e3fd25",
+    "original_id": "mem-0083",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0084",
+    "original_content_hash": "370dec3b7fcd57536617cb2ad46453143aaa1efa63d84ab9001c62326d2c3dbe",
+    "original_hash": "370dec3b7fcd57536617cb2ad46453143aaa1efa63d84ab9001c62326d2c3dbe",
+    "original_id": "mem-0084",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0085",
+    "original_content_hash": "2511f888df8e348abda88a8715351ecad2fb526bd63e14d763b695e2db9def25",
+    "original_hash": "2511f888df8e348abda88a8715351ecad2fb526bd63e14d763b695e2db9def25",
+    "original_id": "mem-0085",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0086",
+    "original_content_hash": "67883be2a74ebfec1f1a8ff3f3d10db649e18b168c28e9bcb419b391b3c7214d",
+    "original_hash": "67883be2a74ebfec1f1a8ff3f3d10db649e18b168c28e9bcb419b391b3c7214d",
+    "original_id": "mem-0086",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0087",
+    "original_content_hash": "0663fdb07bfc8b8a2163109046e9bdf42c9ca52e00e32d416da83737e8dfc13a",
+    "original_hash": "0663fdb07bfc8b8a2163109046e9bdf42c9ca52e00e32d416da83737e8dfc13a",
+    "original_id": "mem-0087",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0088",
+    "original_content_hash": "7b1c4be6aaf0109a17fe444101775792e972633a25dc5bd49464a118aaa817e6",
+    "original_hash": "7b1c4be6aaf0109a17fe444101775792e972633a25dc5bd49464a118aaa817e6",
+    "original_id": "mem-0088",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0089",
+    "original_content_hash": "c0b4a50f2b2efbbd5cdc5208b8c1667d7b04018b0b5fff51bc6ae42b9ec387f5",
+    "original_hash": "c0b4a50f2b2efbbd5cdc5208b8c1667d7b04018b0b5fff51bc6ae42b9ec387f5",
+    "original_id": "mem-0089",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0090",
+    "original_content_hash": "b6cdd2a04326a94941c3a26d7732258dc05caa172b11cd78acfa6e8ec26223fb",
+    "original_hash": "b6cdd2a04326a94941c3a26d7732258dc05caa172b11cd78acfa6e8ec26223fb",
+    "original_id": "mem-0090",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0091",
+    "original_content_hash": "2ef0e96502b2b8cd8b8a29afbf9935ed1d8d64a53aa6e15f63f11f12be83086c",
+    "original_hash": "2ef0e96502b2b8cd8b8a29afbf9935ed1d8d64a53aa6e15f63f11f12be83086c",
+    "original_id": "mem-0091",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0092",
+    "original_content_hash": "8d6fb0f7830838c613f4e23764961e7eafda1903569fd5b18b09b4ea445234af",
+    "original_hash": "8d6fb0f7830838c613f4e23764961e7eafda1903569fd5b18b09b4ea445234af",
+    "original_id": "mem-0092",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0093",
+    "original_content_hash": "cae756c2cced36374b14f2238de209b25577b670d66c16324b18d3a2d86e14db",
+    "original_hash": "cae756c2cced36374b14f2238de209b25577b670d66c16324b18d3a2d86e14db",
+    "original_id": "mem-0093",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0094",
+    "original_content_hash": "c993de3802fcca8cfddb0aa9b3d99978a933fc0f1cb09cb6f27f09b3d47fcea1",
+    "original_hash": "c993de3802fcca8cfddb0aa9b3d99978a933fc0f1cb09cb6f27f09b3d47fcea1",
+    "original_id": "mem-0094",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0095",
+    "original_content_hash": "f491a6fff5893401c09ac50e65391402ca4d34b7dac419b8513d08847f17af00",
+    "original_hash": "f491a6fff5893401c09ac50e65391402ca4d34b7dac419b8513d08847f17af00",
+    "original_id": "mem-0095",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0096",
+    "original_content_hash": "56858ded4788bd2bd630f59399b056a4e3c0116fa5d213737a9a94edab337157",
+    "original_hash": "56858ded4788bd2bd630f59399b056a4e3c0116fa5d213737a9a94edab337157",
+    "original_id": "mem-0096",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0097",
+    "original_content_hash": "cac14545314e769592edd27f0f8a8e14bd353560e76e154e3141059bcba96b73",
+    "original_hash": "cac14545314e769592edd27f0f8a8e14bd353560e76e154e3141059bcba96b73",
+    "original_id": "mem-0097",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0098",
+    "original_content_hash": "0ed36a968ed845618eac59faa4ddd76511eb2232876f15d655c96b78a348777e",
+    "original_hash": "0ed36a968ed845618eac59faa4ddd76511eb2232876f15d655c96b78a348777e",
+    "original_id": "mem-0098",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0099",
+    "original_content_hash": "53d6ff7921380e649fc872082d0e0e24033994369dde202961a90ebbd73e85d3",
+    "original_hash": "53d6ff7921380e649fc872082d0e0e24033994369dde202961a90ebbd73e85d3",
+    "original_id": "mem-0099",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0100",
+    "original_content_hash": "845c41c05f6918a1507ddf963447b448eaa32436d19187124c67d7fe7ec67aa4",
+    "original_hash": "845c41c05f6918a1507ddf963447b448eaa32436d19187124c67d7fe7ec67aa4",
+    "original_id": "mem-0100",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0101",
+    "original_content_hash": "1a22978b210a129097e9e22169175ebbd008f02eeb12a1e7c3109c0ebede4fed",
+    "original_hash": "1a22978b210a129097e9e22169175ebbd008f02eeb12a1e7c3109c0ebede4fed",
+    "original_id": "mem-0101",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0102",
+    "original_content_hash": "adaee1d13d82298fab4f5b241c98096391920b89be9b1cd5677c9d1b98f8661d",
+    "original_hash": "adaee1d13d82298fab4f5b241c98096391920b89be9b1cd5677c9d1b98f8661d",
+    "original_id": "mem-0102",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0103",
+    "original_content_hash": "b50c73edcdbbe19967604d34a5a7b02ccf9aee1748634d7f9b57bcee82323906",
+    "original_hash": "b50c73edcdbbe19967604d34a5a7b02ccf9aee1748634d7f9b57bcee82323906",
+    "original_id": "mem-0103",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0104",
+    "original_content_hash": "2d640f3fb2ef85885b58464b7b959488b21d2708f58e4bbcbcbf0cebdf556022",
+    "original_hash": "2d640f3fb2ef85885b58464b7b959488b21d2708f58e4bbcbcbf0cebdf556022",
+    "original_id": "mem-0104",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0105",
+    "original_content_hash": "da02944fda0b6ed3bcd9e9b001781745edd69f086ae9f556a07790af3d0582f7",
+    "original_hash": "da02944fda0b6ed3bcd9e9b001781745edd69f086ae9f556a07790af3d0582f7",
+    "original_id": "mem-0105",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0106",
+    "original_content_hash": "17d5ee27d3647c9250e182bf5650ecefb5e5ca64c34e5821040e5f6c6ed182c3",
+    "original_hash": "17d5ee27d3647c9250e182bf5650ecefb5e5ca64c34e5821040e5f6c6ed182c3",
+    "original_id": "mem-0106",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0107",
+    "original_content_hash": "9948be82b63b0458d4e25b204b690dbeab642e703477ae07246929973f26d60d",
+    "original_hash": "9948be82b63b0458d4e25b204b690dbeab642e703477ae07246929973f26d60d",
+    "original_id": "mem-0107",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0108",
+    "original_content_hash": "8b96acaf086512253cd4cf2cd7936a007302dc621d6bb8ec93092ab644954c2d",
+    "original_hash": "8b96acaf086512253cd4cf2cd7936a007302dc621d6bb8ec93092ab644954c2d",
+    "original_id": "mem-0108",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0109",
+    "original_content_hash": "7111e1d12e9b3afda4053e82492203e4f239f4b34fce0b8d3704b6d3a0d6155f",
+    "original_hash": "7111e1d12e9b3afda4053e82492203e4f239f4b34fce0b8d3704b6d3a0d6155f",
+    "original_id": "mem-0109",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0110",
+    "original_content_hash": "c95b829698d95529929d529636c5d3cdc175dc576179161587251e5b9f2413ca",
+    "original_hash": "c95b829698d95529929d529636c5d3cdc175dc576179161587251e5b9f2413ca",
+    "original_id": "mem-0110",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0111",
+    "original_content_hash": "505aa837f1657ddf850ed0fcb40f9708220879d2206d89dbb5022fa17274e07f",
+    "original_hash": "505aa837f1657ddf850ed0fcb40f9708220879d2206d89dbb5022fa17274e07f",
+    "original_id": "mem-0111",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0112",
+    "original_content_hash": "e02bd4098dc30783079e65828b8cd17d0860bee1954203277352c046a3f7f92d",
+    "original_hash": "e02bd4098dc30783079e65828b8cd17d0860bee1954203277352c046a3f7f92d",
+    "original_id": "mem-0112",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0113",
+    "original_content_hash": "8066f550a2d37be4b0c2e2060c8b3c60a2668de1fc783041cea6b8a976b72fba",
+    "original_hash": "8066f550a2d37be4b0c2e2060c8b3c60a2668de1fc783041cea6b8a976b72fba",
+    "original_id": "mem-0113",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0114",
+    "original_content_hash": "7423667b456c695300be59d52a62ff53ff08111e141c039522c9922480646c99",
+    "original_hash": "7423667b456c695300be59d52a62ff53ff08111e141c039522c9922480646c99",
+    "original_id": "mem-0114",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0115",
+    "original_content_hash": "194901076aa94070b2add79df2e9cf32ff4a741b27550a35ecada1dafea129c5",
+    "original_hash": "194901076aa94070b2add79df2e9cf32ff4a741b27550a35ecada1dafea129c5",
+    "original_id": "mem-0115",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0116",
+    "original_content_hash": "f2173a9cef5cb2a44eb7f1eed3eed1fc4a37be3fc5948b9bca8ba36dfdebd6b6",
+    "original_hash": "f2173a9cef5cb2a44eb7f1eed3eed1fc4a37be3fc5948b9bca8ba36dfdebd6b6",
+    "original_id": "mem-0116",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0117",
+    "original_content_hash": "8aab74219e5c8e060e6c481f9e0ea9c1e4ea1d6c8b4dc31ac0b78c38a255957f",
+    "original_hash": "8aab74219e5c8e060e6c481f9e0ea9c1e4ea1d6c8b4dc31ac0b78c38a255957f",
+    "original_id": "mem-0117",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0118",
+    "original_content_hash": "65f1099b9b753a9250825345af0cfcecb8e982b7f7bc446574c8ac987daba408",
+    "original_hash": "65f1099b9b753a9250825345af0cfcecb8e982b7f7bc446574c8ac987daba408",
+    "original_id": "mem-0118",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0119",
+    "original_content_hash": "bc38961271d501f60f7a3691f42f256e43c07fa4199e4dd944bab3c05960e936",
+    "original_hash": "bc38961271d501f60f7a3691f42f256e43c07fa4199e4dd944bab3c05960e936",
+    "original_id": "mem-0119",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0120",
+    "original_content_hash": "fdbdbe0533975143e55c1aafd2b949673184f9cfc6e7c5fdd4e77b3ffdcd6d15",
+    "original_hash": "fdbdbe0533975143e55c1aafd2b949673184f9cfc6e7c5fdd4e77b3ffdcd6d15",
+    "original_id": "mem-0120",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0121",
+    "original_content_hash": "1e3c6ac5c7310caf51a00ac4da0a57f0173f5b995b4507b34e806c44c6da7ee4",
+    "original_hash": "1e3c6ac5c7310caf51a00ac4da0a57f0173f5b995b4507b34e806c44c6da7ee4",
+    "original_id": "mem-0121",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0122",
+    "original_content_hash": "02151bab322bd15b7147d99f52becb90116110245688f5535b422151caf48ba4",
+    "original_hash": "02151bab322bd15b7147d99f52becb90116110245688f5535b422151caf48ba4",
+    "original_id": "mem-0122",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0123",
+    "original_content_hash": "e2fbb7ec33b6f714e465bbb57fe2bdef6b39a569274292692d11aa1b78b41db0",
+    "original_hash": "e2fbb7ec33b6f714e465bbb57fe2bdef6b39a569274292692d11aa1b78b41db0",
+    "original_id": "mem-0123",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0124",
+    "original_content_hash": "be96236e78d7286bf5bd0b62c3f03e57a162da935a31ae57ba00739cfe0a9a7d",
+    "original_hash": "be96236e78d7286bf5bd0b62c3f03e57a162da935a31ae57ba00739cfe0a9a7d",
+    "original_id": "mem-0124",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0125",
+    "original_content_hash": "9b5f7fceb048ba5b08b2c8de5dc8e4f45c8de19aca585e022ee4cc15e1c2bb3b",
+    "original_hash": "9b5f7fceb048ba5b08b2c8de5dc8e4f45c8de19aca585e022ee4cc15e1c2bb3b",
+    "original_id": "mem-0125",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0126",
+    "original_content_hash": "f6ae73a571323e2a46b0179c980a29ad96b915583f35249623d35f58ad92db79",
+    "original_hash": "f6ae73a571323e2a46b0179c980a29ad96b915583f35249623d35f58ad92db79",
+    "original_id": "mem-0126",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0127",
+    "original_content_hash": "a208632574bfbf7e73421c7c9407c45693c5c7c44cdc91f18ce5ff7e0638e1e4",
+    "original_hash": "a208632574bfbf7e73421c7c9407c45693c5c7c44cdc91f18ce5ff7e0638e1e4",
+    "original_id": "mem-0127",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0128",
+    "original_content_hash": "91147932a0da8be0035b4104177f92c7f0effc6e41667f8fce4507163b3b3bec",
+    "original_hash": "91147932a0da8be0035b4104177f92c7f0effc6e41667f8fce4507163b3b3bec",
+    "original_id": "mem-0128",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0129",
+    "original_content_hash": "3c813e9bcda779eab2d363901c142b70eebc8c1244042b04c10293471fd071de",
+    "original_hash": "3c813e9bcda779eab2d363901c142b70eebc8c1244042b04c10293471fd071de",
+    "original_id": "mem-0129",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0130",
+    "original_content_hash": "9c893f9d35a1ee63c4f4530e49b37f1df4e5b77f32c12dc6fd2bbeb2ae43e63f",
+    "original_hash": "9c893f9d35a1ee63c4f4530e49b37f1df4e5b77f32c12dc6fd2bbeb2ae43e63f",
+    "original_id": "mem-0130",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0131",
+    "original_content_hash": "1bbc48e6b5dfcefca4fa0ceb9480bce52e8de01318afc6c2f9e864eb4932bd6a",
+    "original_hash": "1bbc48e6b5dfcefca4fa0ceb9480bce52e8de01318afc6c2f9e864eb4932bd6a",
+    "original_id": "mem-0131",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0132",
+    "original_content_hash": "0471fdb77298920bdaa98e95fea7da83f973114f250e8aa552380960f5bb31ac",
+    "original_hash": "0471fdb77298920bdaa98e95fea7da83f973114f250e8aa552380960f5bb31ac",
+    "original_id": "mem-0132",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0133",
+    "original_content_hash": "24ebd0d4c48ea94da55a1c74c004e3b4351588ac6fb77f1bb9da30ac2920ca0d",
+    "original_hash": "24ebd0d4c48ea94da55a1c74c004e3b4351588ac6fb77f1bb9da30ac2920ca0d",
+    "original_id": "mem-0133",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0134",
+    "original_content_hash": "0eb496d9bb4236127b2da16b37f70c5ab68470d9fadf3d77e5b52e060b027f8e",
+    "original_hash": "0eb496d9bb4236127b2da16b37f70c5ab68470d9fadf3d77e5b52e060b027f8e",
+    "original_id": "mem-0134",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0135",
+    "original_content_hash": "6553aff19fa6080c75a61d7642acfc89b467aedd1e06af3dd226624eea401529",
+    "original_hash": "6553aff19fa6080c75a61d7642acfc89b467aedd1e06af3dd226624eea401529",
+    "original_id": "mem-0135",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0136",
+    "original_content_hash": "4ebe1cdb1107bd6cba2783b236812ef3c84b437be10b6f10bb76b6e8ce5abb1f",
+    "original_hash": "4ebe1cdb1107bd6cba2783b236812ef3c84b437be10b6f10bb76b6e8ce5abb1f",
+    "original_id": "mem-0136",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0137",
+    "original_content_hash": "1d7b77821d699671f1f9e0bb55cd149233ad608ac45868fab3f35566736abe30",
+    "original_hash": "1d7b77821d699671f1f9e0bb55cd149233ad608ac45868fab3f35566736abe30",
+    "original_id": "mem-0137",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0138",
+    "original_content_hash": "cd9ce3f1ac04739875f5c843e0c7a8676b0ee02385ad325d332359ff87baef75",
+    "original_hash": "cd9ce3f1ac04739875f5c843e0c7a8676b0ee02385ad325d332359ff87baef75",
+    "original_id": "mem-0138",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0139",
+    "original_content_hash": "fa7e6afa35b418b4a12e853aa299650cb0a3fb030ba5a284b1df3f2df5571b6e",
+    "original_hash": "fa7e6afa35b418b4a12e853aa299650cb0a3fb030ba5a284b1df3f2df5571b6e",
+    "original_id": "mem-0139",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0140",
+    "original_content_hash": "91563ce58ee57e1d1cb611b2e31d54fbc9e7ecd0770512c12ae776c74d502222",
+    "original_hash": "91563ce58ee57e1d1cb611b2e31d54fbc9e7ecd0770512c12ae776c74d502222",
+    "original_id": "mem-0140",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0141",
+    "original_content_hash": "543ebb8579622c41ded492b804b486f73805d18f27b8ebb456dac2828e924ad0",
+    "original_hash": "543ebb8579622c41ded492b804b486f73805d18f27b8ebb456dac2828e924ad0",
+    "original_id": "mem-0141",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0142",
+    "original_content_hash": "322666721fed03c2fd7a533f07c99e0403ddff6cbec209e7d33302c41e6c02e0",
+    "original_hash": "322666721fed03c2fd7a533f07c99e0403ddff6cbec209e7d33302c41e6c02e0",
+    "original_id": "mem-0142",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0143",
+    "original_content_hash": "5b46af044b3b86d63d290efa9e48cbd682e3001ff222c37a5d29334d0b8dad0e",
+    "original_hash": "5b46af044b3b86d63d290efa9e48cbd682e3001ff222c37a5d29334d0b8dad0e",
+    "original_id": "mem-0143",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0144",
+    "original_content_hash": "f6a5f3c2d46d43d68934e1add7044c8093c92267003ff3e93ba4d8a5ac7c76e1",
+    "original_hash": "f6a5f3c2d46d43d68934e1add7044c8093c92267003ff3e93ba4d8a5ac7c76e1",
+    "original_id": "mem-0144",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0145",
+    "original_content_hash": "3818f5f13d012bb17e6f5d30b8b57e388d06d11b889d0d03910c1e6adaee10c5",
+    "original_hash": "3818f5f13d012bb17e6f5d30b8b57e388d06d11b889d0d03910c1e6adaee10c5",
+    "original_id": "mem-0145",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0146",
+    "original_content_hash": "2e76212db8007d7189c45acf09e099e071e08c31f68ef4f32cd5dd43cb9ae2b0",
+    "original_hash": "2e76212db8007d7189c45acf09e099e071e08c31f68ef4f32cd5dd43cb9ae2b0",
+    "original_id": "mem-0146",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0147",
+    "original_content_hash": "5df2bb23eb804b83a167369dc5ff5544949064cb3d931085166e766389d34feb",
+    "original_hash": "5df2bb23eb804b83a167369dc5ff5544949064cb3d931085166e766389d34feb",
+    "original_id": "mem-0147",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0148",
+    "original_content_hash": "18026cae03409bf389c298ef6f2e8002157e78a55bbeca2868809f61da258bb7",
+    "original_hash": "18026cae03409bf389c298ef6f2e8002157e78a55bbeca2868809f61da258bb7",
+    "original_id": "mem-0148",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0149",
+    "original_content_hash": "68f186ec815c0ce68b11decd2bfafb785e7fdfa2e908e486759e8763d8889eae",
+    "original_hash": "68f186ec815c0ce68b11decd2bfafb785e7fdfa2e908e486759e8763d8889eae",
+    "original_id": "mem-0149",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0150",
+    "original_content_hash": "ff47e87645ee4f81a2b63d490a21432191d884b342ba734f2047fbdf687e631e",
+    "original_hash": "ff47e87645ee4f81a2b63d490a21432191d884b342ba734f2047fbdf687e631e",
+    "original_id": "mem-0150",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0151",
+    "original_content_hash": "43d0e0a9daf9c6772bf655c25ad3e5d84e2af5b65463b8adf0a877d278cb731a",
+    "original_hash": "43d0e0a9daf9c6772bf655c25ad3e5d84e2af5b65463b8adf0a877d278cb731a",
+    "original_id": "mem-0151",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0152",
+    "original_content_hash": "49337250023db374e43fd01940fe964a2643f647408afc5871393367d62a7425",
+    "original_hash": "49337250023db374e43fd01940fe964a2643f647408afc5871393367d62a7425",
+    "original_id": "mem-0152",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0153",
+    "original_content_hash": "824cfbe0628611b50358719b055af06b270e030496986e8ef4bd05b388c57c46",
+    "original_hash": "824cfbe0628611b50358719b055af06b270e030496986e8ef4bd05b388c57c46",
+    "original_id": "mem-0153",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0154",
+    "original_content_hash": "b0c99dbc1a0bec7749282c64360ffd60d38bd57e742e0e5fba2d6dd5be4c5e0c",
+    "original_hash": "b0c99dbc1a0bec7749282c64360ffd60d38bd57e742e0e5fba2d6dd5be4c5e0c",
+    "original_id": "mem-0154",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0155",
+    "original_content_hash": "0c8b558c24dfee5f87c0d7a25c2cc910d513b48505c9d554478eb2f13cce6212",
+    "original_hash": "0c8b558c24dfee5f87c0d7a25c2cc910d513b48505c9d554478eb2f13cce6212",
+    "original_id": "mem-0155",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0156",
+    "original_content_hash": "c96c4d4c26ab7af9f6cb45666e4c235f58b2bb8c8416bf15a28244e5be676826",
+    "original_hash": "c96c4d4c26ab7af9f6cb45666e4c235f58b2bb8c8416bf15a28244e5be676826",
+    "original_id": "mem-0156",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0157",
+    "original_content_hash": "5d07e64faa54ccf0548df3908fa43982b973c6dcda43eb468eea694c85498fff",
+    "original_hash": "5d07e64faa54ccf0548df3908fa43982b973c6dcda43eb468eea694c85498fff",
+    "original_id": "mem-0157",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0158",
+    "original_content_hash": "e5173df3f6867c46be96a34f5b2c14578728113fd4a7f1db2dffbf6c967d0788",
+    "original_hash": "e5173df3f6867c46be96a34f5b2c14578728113fd4a7f1db2dffbf6c967d0788",
+    "original_id": "mem-0158",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0159",
+    "original_content_hash": "ded827c85f4eea3b15631275cfebd8f26de864ac1ba811d622af37d3365f31b4",
+    "original_hash": "ded827c85f4eea3b15631275cfebd8f26de864ac1ba811d622af37d3365f31b4",
+    "original_id": "mem-0159",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0160",
+    "original_content_hash": "6484752cf74a2c03dfee74273d4b014096e02fa9962cfede7c0dfc8fe0470905",
+    "original_hash": "6484752cf74a2c03dfee74273d4b014096e02fa9962cfede7c0dfc8fe0470905",
+    "original_id": "mem-0160",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0161",
+    "original_content_hash": "5dcff4642f42eb480bcbe611897b46637cd013375ff8d10be85abe81bbe74554",
+    "original_hash": "5dcff4642f42eb480bcbe611897b46637cd013375ff8d10be85abe81bbe74554",
+    "original_id": "mem-0161",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0162",
+    "original_content_hash": "a0a273ffe7719609f064e7401eec9e430e0da5d6e27c7b61be52b1b621b6f02e",
+    "original_hash": "a0a273ffe7719609f064e7401eec9e430e0da5d6e27c7b61be52b1b621b6f02e",
+    "original_id": "mem-0162",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0163",
+    "original_content_hash": "309489fd9a492d425b77c27ea11a4d34bbe4e7492a584e69848cf6ce2ae52fa6",
+    "original_hash": "309489fd9a492d425b77c27ea11a4d34bbe4e7492a584e69848cf6ce2ae52fa6",
+    "original_id": "mem-0163",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0164",
+    "original_content_hash": "880c7353257853bcf0f9a4a1b386a7bb97eec95499fbbe1e0bcd98b02afac805",
+    "original_hash": "880c7353257853bcf0f9a4a1b386a7bb97eec95499fbbe1e0bcd98b02afac805",
+    "original_id": "mem-0164",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0165",
+    "original_content_hash": "836760b1fa182756881e90ca0527b7569cff2aaf63b3acd4b1dfda9e71632bf0",
+    "original_hash": "836760b1fa182756881e90ca0527b7569cff2aaf63b3acd4b1dfda9e71632bf0",
+    "original_id": "mem-0165",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0166",
+    "original_content_hash": "e4092e0b5c78561ebb013d7fa554e3fe7dcd016d9d93b140ff6461cdc5010088",
+    "original_hash": "e4092e0b5c78561ebb013d7fa554e3fe7dcd016d9d93b140ff6461cdc5010088",
+    "original_id": "mem-0166",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0167",
+    "original_content_hash": "4be8abb480e27a1201ffc9396a81b237f2951b0001359aff0e5b222a53c252e5",
+    "original_hash": "4be8abb480e27a1201ffc9396a81b237f2951b0001359aff0e5b222a53c252e5",
+    "original_id": "mem-0167",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0168",
+    "original_content_hash": "1f4a8796ccfb3413dd17b25b5effd92e758c18bb7e0444ff64b59e20dd9c2045",
+    "original_hash": "1f4a8796ccfb3413dd17b25b5effd92e758c18bb7e0444ff64b59e20dd9c2045",
+    "original_id": "mem-0168",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0169",
+    "original_content_hash": "35008914a3b74b2d34bf63fc9287dc0966b5b3dfd80ac10103c06dc8562793e5",
+    "original_hash": "35008914a3b74b2d34bf63fc9287dc0966b5b3dfd80ac10103c06dc8562793e5",
+    "original_id": "mem-0169",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0170",
+    "original_content_hash": "6e798d6acb5dac0d92c85e5b681c1e31f3fc1a68b5a585374e1c8986d82e315d",
+    "original_hash": "6e798d6acb5dac0d92c85e5b681c1e31f3fc1a68b5a585374e1c8986d82e315d",
+    "original_id": "mem-0170",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0171",
+    "original_content_hash": "8e51af97a78eeab95ef18d09f52097d93fcbbfd5b55faaf0812ea545c11752af",
+    "original_hash": "8e51af97a78eeab95ef18d09f52097d93fcbbfd5b55faaf0812ea545c11752af",
+    "original_id": "mem-0171",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0172",
+    "original_content_hash": "2bff7dcfca5194f16aabedd089e739a3c5e4f5c0ebd279d238772546a0e17d7c",
+    "original_hash": "2bff7dcfca5194f16aabedd089e739a3c5e4f5c0ebd279d238772546a0e17d7c",
+    "original_id": "mem-0172",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0173",
+    "original_content_hash": "79daabe0b589ae1a564d2ff7c966798fc5ef4098b3bb32b775cb8c215906151e",
+    "original_hash": "79daabe0b589ae1a564d2ff7c966798fc5ef4098b3bb32b775cb8c215906151e",
+    "original_id": "mem-0173",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0174",
+    "original_content_hash": "8ffc2f0296d3be7ccb46e3c416c826d933c99f80b7dd905b32fb13af5a4d192e",
+    "original_hash": "8ffc2f0296d3be7ccb46e3c416c826d933c99f80b7dd905b32fb13af5a4d192e",
+    "original_id": "mem-0174",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0175",
+    "original_content_hash": "d65cb9b785e49cd1c72d7dc719259e553afca3617bda85f5aeba0be282826bd1",
+    "original_hash": "d65cb9b785e49cd1c72d7dc719259e553afca3617bda85f5aeba0be282826bd1",
+    "original_id": "mem-0175",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0176",
+    "original_content_hash": "d2ad281e7e8ef02e714f53b07f114feed8fab4b0cd783e4924a907aeafe5edfe",
+    "original_hash": "d2ad281e7e8ef02e714f53b07f114feed8fab4b0cd783e4924a907aeafe5edfe",
+    "original_id": "mem-0176",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0177",
+    "original_content_hash": "2eb2a9df526c56b0b1db2bb2e3df35142de044b5e080a6a9aa015ba596f52021",
+    "original_hash": "2eb2a9df526c56b0b1db2bb2e3df35142de044b5e080a6a9aa015ba596f52021",
+    "original_id": "mem-0177",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0178",
+    "original_content_hash": "4293de5ef021c50b31e8a95e376b0a8cd5d19ac59926b6f1196b0c396966c70e",
+    "original_hash": "4293de5ef021c50b31e8a95e376b0a8cd5d19ac59926b6f1196b0c396966c70e",
+    "original_id": "mem-0178",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0179",
+    "original_content_hash": "4830ae1e79d9cfcaa06d05bb73fc604895156b4de9cf98681123932d458df3e7",
+    "original_hash": "4830ae1e79d9cfcaa06d05bb73fc604895156b4de9cf98681123932d458df3e7",
+    "original_id": "mem-0179",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0180",
+    "original_content_hash": "eace844a8d46d9b717f1a236eee2032fef531058895e1a4f5b827700c83d926b",
+    "original_hash": "eace844a8d46d9b717f1a236eee2032fef531058895e1a4f5b827700c83d926b",
+    "original_id": "mem-0180",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0181",
+    "original_content_hash": "6e4ca9f7023ec70183b97af3edd5d3c3a9cb7f9dca0b5dfc84dc63be83516fd7",
+    "original_hash": "6e4ca9f7023ec70183b97af3edd5d3c3a9cb7f9dca0b5dfc84dc63be83516fd7",
+    "original_id": "mem-0181",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0182",
+    "original_content_hash": "b5f3fdacc5e533402ba76916462034fb10c8602235398ada805e9eb30a56f3fd",
+    "original_hash": "b5f3fdacc5e533402ba76916462034fb10c8602235398ada805e9eb30a56f3fd",
+    "original_id": "mem-0182",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0183",
+    "original_content_hash": "7b59ddc9433f2add10f98b747d0ae7e26ebc65dc82a5e65d90d0fb91913d114a",
+    "original_hash": "7b59ddc9433f2add10f98b747d0ae7e26ebc65dc82a5e65d90d0fb91913d114a",
+    "original_id": "mem-0183",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0184",
+    "original_content_hash": "3f3e502f874d6882936ed49b24dce22197cfd4f39792a7849fdb9ea766f77c55",
+    "original_hash": "3f3e502f874d6882936ed49b24dce22197cfd4f39792a7849fdb9ea766f77c55",
+    "original_id": "mem-0184",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0185",
+    "original_content_hash": "a1a4750c8927855abc51d05507389d80a8d9d225cb45176d785be52efffcb737",
+    "original_hash": "a1a4750c8927855abc51d05507389d80a8d9d225cb45176d785be52efffcb737",
+    "original_id": "mem-0185",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0186",
+    "original_content_hash": "1d5187ab9b3c1e60cf42a2f2f65bc48bf05131410190ff41613f9965df5b3f41",
+    "original_hash": "1d5187ab9b3c1e60cf42a2f2f65bc48bf05131410190ff41613f9965df5b3f41",
+    "original_id": "mem-0186",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0187",
+    "original_content_hash": "c97894c9e0d6bd8bfdd9267548eaa2e048e18ad8a9f06db56a5679ca34905c4d",
+    "original_hash": "c97894c9e0d6bd8bfdd9267548eaa2e048e18ad8a9f06db56a5679ca34905c4d",
+    "original_id": "mem-0187",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0188",
+    "original_content_hash": "cbfdbcb4916a21f464d74ad013a1e0b0dfd3e4712f420295da0f0ddac673e705",
+    "original_hash": "cbfdbcb4916a21f464d74ad013a1e0b0dfd3e4712f420295da0f0ddac673e705",
+    "original_id": "mem-0188",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0189",
+    "original_content_hash": "e70d48d4b049e41579bde5a3b6176a1e10e1eb15808208268336f1a182f149e0",
+    "original_hash": "e70d48d4b049e41579bde5a3b6176a1e10e1eb15808208268336f1a182f149e0",
+    "original_id": "mem-0189",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0190",
+    "original_content_hash": "1c5f1071dbbba573b951c3ea51747005f21a2936f6957efc827a342dd893154e",
+    "original_hash": "1c5f1071dbbba573b951c3ea51747005f21a2936f6957efc827a342dd893154e",
+    "original_id": "mem-0190",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0191",
+    "original_content_hash": "75757d4737df7d416cb80f64aeaeef0b54499c036148d941ada5e0092c1debfe",
+    "original_hash": "75757d4737df7d416cb80f64aeaeef0b54499c036148d941ada5e0092c1debfe",
+    "original_id": "mem-0191",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0192",
+    "original_content_hash": "3d2c0d0d845aceab64e40ffb52f93724cfe32ed1dc679cc08e77da52c3d510fd",
+    "original_hash": "3d2c0d0d845aceab64e40ffb52f93724cfe32ed1dc679cc08e77da52c3d510fd",
+    "original_id": "mem-0192",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0193",
+    "original_content_hash": "b8c1e273fb4dcb93b46d14080708aac6bec70c35cf7f7db75138fe8270a7a58a",
+    "original_hash": "b8c1e273fb4dcb93b46d14080708aac6bec70c35cf7f7db75138fe8270a7a58a",
+    "original_id": "mem-0193",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0194",
+    "original_content_hash": "f4a8dc9c40a7c74c3ca1e5e806db63986ee489871dcf756b28e8230d954c2bf4",
+    "original_hash": "f4a8dc9c40a7c74c3ca1e5e806db63986ee489871dcf756b28e8230d954c2bf4",
+    "original_id": "mem-0194",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0195",
+    "original_content_hash": "e3a50750434a39bc760e1d69f36f92a9c63fcd1e00d5bbea72ef869d6dab3cda",
+    "original_hash": "e3a50750434a39bc760e1d69f36f92a9c63fcd1e00d5bbea72ef869d6dab3cda",
+    "original_id": "mem-0195",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0196",
+    "original_content_hash": "c30da94e82ad65fbdc1d6cbeda65d9b9a3cd4ba0ae65ad56d5ec09a7bfd66473",
+    "original_hash": "c30da94e82ad65fbdc1d6cbeda65d9b9a3cd4ba0ae65ad56d5ec09a7bfd66473",
+    "original_id": "mem-0196",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0197",
+    "original_content_hash": "2f4d58a11f559558516ed8436c623370106bec33b933c6353b9d0e73cb5d1867",
+    "original_hash": "2f4d58a11f559558516ed8436c623370106bec33b933c6353b9d0e73cb5d1867",
+    "original_id": "mem-0197",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0198",
+    "original_content_hash": "c3f45924e68c4d293b6f85031cd70b9c6954fbba48bbd2f4e660f916bf7f8875",
+    "original_hash": "c3f45924e68c4d293b6f85031cd70b9c6954fbba48bbd2f4e660f916bf7f8875",
+    "original_id": "mem-0198",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0199",
+    "original_content_hash": "38bbd037545a57186b4ab39d23544df3e47db162b8ca0d23dd7fd7c290441948",
+    "original_hash": "38bbd037545a57186b4ab39d23544df3e47db162b8ca0d23dd7fd7c290441948",
+    "original_id": "mem-0199",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0200",
+    "original_content_hash": "3f45068412051b2ad03142ec27a2b266aa98b34362dca832399b97c4d2cf65fc",
+    "original_hash": "3f45068412051b2ad03142ec27a2b266aa98b34362dca832399b97c4d2cf65fc",
+    "original_id": "mem-0200",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0201",
+    "original_content_hash": "40bf79ad7d0ea65969733f0d7054afb45fe08396593d5a690280fbed83a85ebc",
+    "original_hash": "40bf79ad7d0ea65969733f0d7054afb45fe08396593d5a690280fbed83a85ebc",
+    "original_id": "mem-0201",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0202",
+    "original_content_hash": "4e3bdd92b72a17011da63e581696b34e40f1b8425b20ab3df1c56ddcd477df53",
+    "original_hash": "4e3bdd92b72a17011da63e581696b34e40f1b8425b20ab3df1c56ddcd477df53",
+    "original_id": "mem-0202",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0203",
+    "original_content_hash": "591818aa5a744faddf1971ea90b40cedcf1ee4c62850c9c485c7bf94f682813d",
+    "original_hash": "591818aa5a744faddf1971ea90b40cedcf1ee4c62850c9c485c7bf94f682813d",
+    "original_id": "mem-0203",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0204",
+    "original_content_hash": "984971f027568dc7acf5d4b6acac49a5fc7cf4ef240fb1d6b5d40509f4328705",
+    "original_hash": "984971f027568dc7acf5d4b6acac49a5fc7cf4ef240fb1d6b5d40509f4328705",
+    "original_id": "mem-0204",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0205",
+    "original_content_hash": "e18a5e88c9f082becb6ca54a96939025aef85907dbd7d174ad28e9c8513773b7",
+    "original_hash": "e18a5e88c9f082becb6ca54a96939025aef85907dbd7d174ad28e9c8513773b7",
+    "original_id": "mem-0205",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0206",
+    "original_content_hash": "92e1e71ef0f2187901c986432d2a0dd264157ce641dcc8beea14d48df26960cd",
+    "original_hash": "92e1e71ef0f2187901c986432d2a0dd264157ce641dcc8beea14d48df26960cd",
+    "original_id": "mem-0206",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0207",
+    "original_content_hash": "5d6c8664f8082977dc562e2937bc525c3b0715846cb5f00a7b508e1a6c4f3a39",
+    "original_hash": "5d6c8664f8082977dc562e2937bc525c3b0715846cb5f00a7b508e1a6c4f3a39",
+    "original_id": "mem-0207",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0208",
+    "original_content_hash": "fa3acb01c39035bdcb66496627661047fe8e66ae407e4e8d5fb8ddcac45ddd1b",
+    "original_hash": "fa3acb01c39035bdcb66496627661047fe8e66ae407e4e8d5fb8ddcac45ddd1b",
+    "original_id": "mem-0208",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0209",
+    "original_content_hash": "7357baadc704bbb308d593d356ce40f7a77a4a88caae9b7a56a286307d076a50",
+    "original_hash": "7357baadc704bbb308d593d356ce40f7a77a4a88caae9b7a56a286307d076a50",
+    "original_id": "mem-0209",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0210",
+    "original_content_hash": "32d09945fdac23683cc88500e80ef78163cc5dfbcb5f82a9ea55f08c9a5e8bbe",
+    "original_hash": "32d09945fdac23683cc88500e80ef78163cc5dfbcb5f82a9ea55f08c9a5e8bbe",
+    "original_id": "mem-0210",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0211",
+    "original_content_hash": "e9e9013935a3d0941636673a6003dbcd37596fb6a92490690834cb8c11966e94",
+    "original_hash": "e9e9013935a3d0941636673a6003dbcd37596fb6a92490690834cb8c11966e94",
+    "original_id": "mem-0211",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "shared"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0222",
+    "original_content_hash": "0ba6e4dc146ad4e0d2fc9d01ad2b71d5c164ab3b8dae152b4123195e0b520119",
+    "original_hash": "0ba6e4dc146ad4e0d2fc9d01ad2b71d5c164ab3b8dae152b4123195e0b520119",
+    "original_id": "mem-0212",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "imported"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0223",
+    "original_content_hash": "6688dca1ebb74094552089e77528d6878138ebbf6437992fd3881f3674596041",
+    "original_hash": "6688dca1ebb74094552089e77528d6878138ebbf6437992fd3881f3674596041",
+    "original_id": "mem-0213",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "imported"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0224",
+    "original_content_hash": "ea3a4cb14995f147ed0bf5281b7234ee83b4c3629a147ee17b32257582b54a41",
+    "original_hash": "ea3a4cb14995f147ed0bf5281b7234ee83b4c3629a147ee17b32257582b54a41",
+    "original_id": "mem-0214",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "imported"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0225",
+    "original_content_hash": "c29554f1dd4965539a0067cbf41298330b36925a76c575299f2213cb7adb9168",
+    "original_hash": "c29554f1dd4965539a0067cbf41298330b36925a76c575299f2213cb7adb9168",
+    "original_id": "mem-0215",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "imported"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0226",
+    "original_content_hash": "fb7a53c973f79ae6e601dda6e930dd7ca73166a3a141eeda26f59fdbf65f550b",
+    "original_hash": "fb7a53c973f79ae6e601dda6e930dd7ca73166a3a141eeda26f59fdbf65f550b",
+    "original_id": "mem-0216",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "imported"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0227",
+    "original_content_hash": "8958f7d4a6141051f29c6035c7aa677311e09df6197510bc9d36b7456110e6c0",
+    "original_hash": "8958f7d4a6141051f29c6035c7aa677311e09df6197510bc9d36b7456110e6c0",
+    "original_id": "mem-0217",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "imported"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0228",
+    "original_content_hash": "238e0df6c7b20a4b162ff76630ecfbbe360a8813dbb483a691dbb2931b40ded9",
+    "original_hash": "238e0df6c7b20a4b162ff76630ecfbbe360a8813dbb483a691dbb2931b40ded9",
+    "original_id": "mem-0218",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "imported"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0229",
+    "original_content_hash": "574f8a770b4d3e20e9886485c9c4a14a473361bd662a4e3f222537b4295c8dfa",
+    "original_hash": "574f8a770b4d3e20e9886485c9c4a14a473361bd662a4e3f222537b4295c8dfa",
+    "original_id": "mem-0219",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "imported"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0230",
+    "original_content_hash": "36988d4f997ec442ab4049f88a619911989bebec62ef02dd7b3945fc325e143c",
+    "original_hash": "36988d4f997ec442ab4049f88a619911989bebec62ef02dd7b3945fc325e143c",
+    "original_id": "mem-0220",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "imported"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0231",
+    "original_content_hash": "036ed7f0d0da0e4484ea09521d7e60a0bfb2056e64ff22bf6d463982a8b5c800",
+    "original_hash": "036ed7f0d0da0e4484ea09521d7e60a0bfb2056e64ff22bf6d463982a8b5c800",
+    "original_id": "mem-0221",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "imported"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0232",
+    "original_content_hash": "67ca70de719410efccc70b5b7e4620014158017204603419737c582545ee3155",
+    "original_hash": "67ca70de719410efccc70b5b7e4620014158017204603419737c582545ee3155",
+    "original_id": "mem-0222",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "imported"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0233",
+    "original_content_hash": "c13c99a343c9c5da9c2c250548127d9c077201b7daa1756cd4cf8988dd3e501c",
+    "original_hash": "c13c99a343c9c5da9c2c250548127d9c077201b7daa1756cd4cf8988dd3e501c",
+    "original_id": "mem-0223",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "imported"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0234",
+    "original_content_hash": "e6fc55f3348644185ffc63e363ce634a3627c52b4edb6f824a01c10627d837f7",
+    "original_hash": "e6fc55f3348644185ffc63e363ce634a3627c52b4edb6f824a01c10627d837f7",
+    "original_id": "mem-0224",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "imported"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0235",
+    "original_content_hash": "9e10f944f954e3280fe49b21d4cf7255d155e25f5cdc7411580293df87addff5",
+    "original_hash": "9e10f944f954e3280fe49b21d4cf7255d155e25f5cdc7411580293df87addff5",
+    "original_id": "mem-0225",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "imported"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0236",
+    "original_content_hash": "a6406746ba71b0fe02d1343a87ada6fc1d93e73ab77392d58ddd25640c274b32",
+    "original_hash": "a6406746ba71b0fe02d1343a87ada6fc1d93e73ab77392d58ddd25640c274b32",
+    "original_id": "mem-0226",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "imported"
+  },
+  {
+    "archive": "org/merge/recipe-discovery-main-2026-11-28/operational-feature/org/memory/events.jsonl",
+    "canonical_id": "mem-0237",
+    "original_content_hash": "5757186f64b3f1d930373c0d74665f7b83d40d7bdd4a8b1305c96b71ec43a049",
+    "original_hash": "5757186f64b3f1d930373c0d74665f7b83d40d7bdd4a8b1305c96b71ec43a049",
+    "original_id": "mem-0227",
+    "source": "8cee03bcb710257d15cf60edf9b2a085a011420e",
+    "status": "imported"
+  }
+]

@@ -64,7 +64,8 @@ test('weekly generation excludes pending and failed links, then uses ready curat
     const failed = await saveMenuRecipeUrl(db, identity, allowed, recipe('failed').sourceUrl, Date.now() + 60000);
     await db.execute("UPDATE menu_recipe_curations SET state='failed' WHERE entry_id=$1", [failed.entry.id]);
     assert.equal((await generateDuePlans(db, allowed, 'Thursday', now)).empty, 1, 'saved links alone are not curated dinners');
-    const ready = await saveMenuRecipe(db, identity, allowed, {...recipe('legacy'),category:'main'});
+    const ready = await saveMenuRecipe(db, identity, allowed, {...recipe('legacy'),ingredientList: { lines: ['2 cups rice', 'salt to taste'], yield: null }, category:'main'});
+    await db.execute("UPDATE menu_recipes SET ingredient_list=NULL WHERE source_url='https://example.test/legacy'");
     await generateDuePlans(db, allowed, 'Thursday', now);
     const original = (await readPlans(db, identity, allowed, {}, now)).plan!;
     assert.deepEqual(original.meals.map(meal => meal.sourceUrl), [ready.entry.recipe.sourceUrl]);
@@ -83,7 +84,8 @@ test('server suggestion and acceptance boundaries reject pending curation placeh
   const fixture = await testDatabase(), db = await fixture.open();
   try {
     const member = await provisionFamily(db, identity, allowed, false);
-    await saveMenuRecipe(db, identity, allowed, {...recipe('legacy'),category:'main'});
+    await saveMenuRecipe(db, identity, allowed, {...recipe('legacy'),ingredientList: { lines: ['2 cups rice', 'salt to taste'], yield: null }, category:'main'});
+    await db.execute("UPDATE menu_recipes SET ingredient_list=NULL WHERE source_url='https://example.test/legacy'");
     await generateDuePlans(db, allowed, 'Thursday', now);
     const plan = (await readPlans(db, identity, allowed, {}, now)).plan!;
     const pending = await saveMenuRecipeUrl(db, identity, allowed, recipe('pending').sourceUrl, Date.now() + 60000);

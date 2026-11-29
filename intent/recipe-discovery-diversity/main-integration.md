@@ -49,6 +49,7 @@ operational reconciliation and necessary compatibility fixes are limited to:
 - `intent/recipe-discovery-diversity/merge-approval.md`
 - `org/merge/recipe-discovery-main-2026-11-28/**`
 - `tests/test_recipe_discovery_main_merge.py`
+- `org/reviews/recipe-discovery-main-integration-*.png`
 - `tests/menu/discovery.test.ts`
 - `tests/menu/discovery-http.test.ts`
 - `tests/menu/discovery-browser.ts`

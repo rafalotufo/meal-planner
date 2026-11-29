@@ -21,7 +21,8 @@ try {
   const user = await db.one<{ googleSubject: string; email: string }>('SELECT google_subject AS "googleSubject",verified_email AS email FROM app_users LIMIT 1');
   assert.ok(user);
   const identity = { ...user, emailVerified: true as const }, allowed = [user.email];
-  const original = await saveMenuRecipe(db, identity, allowed, { title: 'Existing family dinner', sourceUrl: 'https://example.test/existing-family-dinner', summary: 'A preserved saved dinner.', imageUrl: null, time: null, category: 'main' });
+  const original = await saveMenuRecipe(db, identity, allowed, { ingredientList: { lines: ['2 cups rice', 'salt to taste'], yield: null }, title: 'Existing family dinner', sourceUrl: 'https://example.test/existing-family-dinner', summary: 'A preserved saved dinner.', imageUrl: null, time: null, category: 'main' });
+  await db.execute('UPDATE menu_recipes SET ingredient_list=NULL WHERE id=$1', [original.entry.id]);
   const local = torontoClock(new Date()), due = new Date(local.date + 'T23:00:00Z');
 
   fixture.set('/combined-browser', 'stall');

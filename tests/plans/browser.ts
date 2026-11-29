@@ -1,5 +1,7 @@
 // Owned real Chrome/server/database; only Google transport is a test fixture.
 import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { provisionFamily } from '../../lib/family-store.ts';
 import { openChrome } from '../auth/chrome.ts';
 import { startServer } from '../auth/server.ts';
 import { restrictedMenuDatabase } from '../menu/database.ts';
@@ -27,7 +29,15 @@ try{
  async function menuFixture(mode:string,delay=0){await liveBrowser.evaluate(`(()=>{const original=window.__swapOriginalFetch??window.fetch.bind(window);window.__swapOriginalFetch=original;window.__swapCancelled=false;window.__swapBodyStarted=false;let used=false;window.fetch=async(input,init)=>{const path=new URL(typeof input==='string'?input:input.url,location.href).pathname;if(used||path!=='/api/menu'||(init?.method??'GET')!=='GET')return original(input,init);used=true;const mode=${JSON.stringify(mode)},delay=${delay};if(mode==='status401'||mode==='status403')return new Response('{}',{status:Number(mode.slice(6))});if(mode==='empty')return new Response(JSON.stringify({entries:[],nextCursor:null}),{status:200});if(mode==='malformed')return new Response(JSON.stringify({entries:[{bad:true}],nextCursor:null}),{status:200});if(mode==='oversized'||mode==='utf8')return new Response(new ReadableStream({start(c){c.enqueue(mode==='oversized'?new Uint8Array(1048577):new Uint8Array([255]));},cancel(){window.__swapCancelled=true;}}));const real=await original(input,init);const text=await real.text();if(mode==='lateHeaders'){await new Promise(r=>setTimeout(r,delay));return new Response(text);}return new Response(new ReadableStream({start(c){window.__swapBodyStarted=true;c.enqueue(new TextEncoder().encode(text.slice(0,10)));setTimeout(()=>{try{c.enqueue(new TextEncoder().encode(text.slice(10)));c.close();}catch{}},delay);},cancel(){window.__swapCancelled=true;}}));};})()`);}
  async function restoreFetch(){await liveBrowser.evaluate("if(window.__swapOriginalFetch){window.fetch=window.__swapOriginalFetch;delete window.__swapOriginalFetch;}");}
 
- for(let n=0;n<54;n++)await saveMenuRecipe(db,identity,allowed,{title:n===53?'Long saved dinner '+ 'hearty'.repeat(23):'Family supper '+n,sourceUrl:'https://example.test/weekly/'+n,imageUrl:n===53?'https://images.recipe-fixture.test/photo.svg':n===52?'https://images.recipe-fixture.test/missing.svg':null,summary:'A saved family dinner.',time:null,category:'main'});
+ await browser.navigate(server.origin+'/plans');await browser.waitFor("Boolean(document.querySelector('#history-week'))");
+ for(const width of [320,1440]){
+  await browser.viewport(width);
+  assert.equal(await browser.evaluate("document.querySelector('#history-week').tagName==='SELECT' && document.querySelector('#history-week').disabled && document.querySelector('#history-week').value==='' && document.querySelector('#history-week').form.querySelector('button').disabled && document.body.innerText.includes('No retained plans are available yet.') && !document.querySelector('input[type=date]')"),true,'truthful empty retained-week controls');
+  await browser.evaluate("document.querySelector('#planned-history').scrollIntoView({block:'start'})");await browser.screenshot(`org/reviews/retained-plan-week-dropdown-empty-${width}.png`);
+ }
+
+ for(let n=0;n<54;n++)await saveMenuRecipe(db,identity,allowed,{ingredientList: { lines: ['2 cups rice', 'salt to taste'], yield: null }, title:n===53?'Long saved dinner '+ 'hearty'.repeat(23):'Family supper '+n,sourceUrl:'https://example.test/weekly/'+n,imageUrl:n===53?'https://images.recipe-fixture.test/photo.svg':n===52?'https://images.recipe-fixture.test/missing.svg':null,summary:'A saved family dinner.',time:null,category:'main'});
+ await db.execute('UPDATE menu_recipes SET ingredient_list=NULL'); // Preserve legacy missing-list plan/browser coverage.
  async function recipeCards(expectedWeek: string, count = 7) {
   assert.equal(await browser!.evaluate(`document.querySelectorAll('article').length===${count} && document.querySelectorAll('article h3').length===${count} && !document.querySelector('article time,article [datetime]')`),true,'actual number of recipe-title cards without date elements');
   assert.equal(await browser!.evaluate("Array.from(document.querySelectorAll('article')).every(card=>!(/Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|\\d{4}-\\d{2}-\\d{2}/.test(card.innerText)))"),true,'recipe cards have no weekday/date assignment labels');
@@ -188,7 +198,7 @@ try{
  await browser.click('#history-week');await browser.send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});await browser.send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
  assert.equal(await browser.evaluate("document.activeElement.matches(':focus-visible')"),true,'native keyboard focus remains visible');
  for(const [index,count] of [1,2,6,7].entries()){
-  await db.execute('DELETE FROM menu_recipes');for(let n=0;n<count;n++)await saveMenuRecipe(db,identity,allowed,{title:'Small-menu recipe '+n,sourceUrl:'https://example.test/small/'+n,imageUrl:null,summary:'Distinct saved recipe.',time:null,category:n<4?'main':n<6?'side':'veggie'});
+  await db.execute('DELETE FROM menu_recipes');for(let n=0;n<count;n++)await saveMenuRecipe(db,identity,allowed,{ingredientList: { lines: ['2 cups rice', 'salt to taste'], yield: null }, title:'Small-menu recipe '+n,sourceUrl:'https://example.test/small/'+n,imageUrl:null,summary:'Distinct saved recipe.',time:null,category:n<4?'main':n<6?'side':'veggie'});
   const clock=new Date(addDays(local.date,7*(index+1))+'T23:00:00Z');await generateDuePlans(db,allowed,torontoClock(clock).day,clock);const small=(await readPlans(db,identity,allowed,{},clock)).plan!;
   await browser.navigate(server.origin+'/plans?week='+small.weekStart);await browser.waitFor(`document.querySelectorAll('article').length===${count} && Boolean(document.querySelector('[data-plan-finalize]'))`,'variable-card plan');await recipeCards(small.weekStart,count);await primaryThumbnails(small.meals);
   assert.deepEqual(await browser.evaluate("Array.from(document.querySelectorAll('[data-plan-category]')).map(section=>section.querySelectorAll('article').length)"),[Math.min(count,4),Math.min(Math.max(count-4,0),2),Math.max(count-6,0)],'short category pools retain honest separate counts');
@@ -201,7 +211,7 @@ try{
  // New generated composition, with category reads beyond unrelated saves and an actual eighth-slot swap.
  await db.execute('DELETE FROM menu_recipes');
  const extras=[];
- for(const category of ['side','veggie','main'] as const)for(let n=0;n<(category==='main'?54:3);n++)extras.push(await saveMenuRecipe(db,identity,allowed,{title:`Classified ${category} ${n}`,sourceUrl:`https://example.test/classified/${category}/${n}`,imageUrl:null,summary:'A classified saved recipe.',time:null,category}));
+ for(const category of ['side','veggie','main'] as const)for(let n=0;n<(category==='main'?54:3);n++)extras.push(await saveMenuRecipe(db,identity,allowed,{ingredientList: { lines: ['2 cups rice', 'salt to taste'], yield: null }, title:`Classified ${category} ${n}`,sourceUrl:`https://example.test/classified/${category}/${n}`,imageUrl:null,summary:'A classified saved recipe.',time:null,category}));
  const fullClock=new Date(addDays(local.date,42)+'T23:00:00Z');
  await generateDuePlans(db,allowed,torontoClock(fullClock).day,fullClock);
  const full=(await readPlans(db,identity,allowed,{},fullClock)).plan!;
@@ -221,6 +231,32 @@ try{
  await browser.click('article[data-plan-index="7"] [data-plan-accept]');await browser.waitFor("document.body.innerText.includes('revision 2') && document.querySelector('[data-plan-approve]')?.textContent==='Looks good'",'eighth slot accepted and approval reset');
  const acceptedFull=await readPlans(db,identity,allowed,{week:full.weekStart},fullClock);assert.equal(acceptedFull.plan!.meals[7].sourceUrl,veggieReplacement.recipe.sourceUrl);assert.equal(acceptedFull.approvals,0);assert.deepEqual(acceptedFull.plan!.meals.map(meal=>meal.category),full.meals.map(meal=>meal.category));
  await browser.click('[data-plan-approve]');await browser.waitFor("document.querySelector('[data-plan-approve]')?.textContent==='You approved'",'classified revision reapproved');
+ // All retained weeks, including drafts and weeks beyond the12recent history links.
+ const family=await db.one<{id:string}>('SELECT family_id AS id FROM app_users WHERE google_subject=$1',[identity.googleSubject]);assert.ok(family);
+ const olderWeeks=Array.from({length:15},(_,n)=>addDays(week,-7*(n+20)));
+ for(const [index,oldWeek] of olderWeeks.entries())await db.execute('INSERT INTO meal_plan_weeks (id,family_id,week_start,revision,status,meals,created_at,finalized_at) VALUES ($1,$2,$3,1,$4,$5,1,$6)',[randomUUID(),family.id,oldWeek,index===14?'draft':'final',JSON.stringify([initialMeals[0]]),index===14?null:2]);
+ const otherIdentity={googleSubject:'dropdown-foreign',email:'dropdown.foreign@gmail.com',emailVerified:true as const};
+ const otherMember=await provisionFamily(db,otherIdentity,[otherIdentity.email],false);assert.ok(otherMember);
+ const foreignWeek=addDays(full.weekStart,700),missingWeek=addDays(full.weekStart,707);
+ await db.execute('INSERT INTO meal_plan_weeks (id,family_id,week_start,revision,status,meals,created_at) VALUES ($1,$2,$3,1,\'draft\',$4,1)',[randomUUID(),otherMember.familyId,foreignWeek,JSON.stringify([initialMeals[0]])]);
+ const expectedWeeks=(await readPlans(db,identity,allowed,{},due)).availableWeeks;
+ const oldest=expectedWeeks.at(-1)!;
+ for(const width of [320,1440]){
+  await browser.navigate(server.origin+'/plans?week='+missingWeek);await browser.waitFor("Boolean(document.querySelector('#history-week'))");await browser.viewport(width);
+  assert.equal(await browser.evaluate("document.querySelector('#history-week').value==='' && document.querySelector('#history-week option:checked').textContent==='Choose a retained week' && !document.querySelector('#history-week').disabled"),true,'missing requested week requires real choice');
+  assert.deepEqual(await browser.evaluate("Array.from(document.querySelectorAll('#history-week option')).map(option=>option.value).filter(Boolean)"),expectedWeeks);
+  assert.equal(await browser.evaluate(`!document.querySelector('#history-week option[value="${foreignWeek}"]') && !document.querySelector('#history-week option[value="${missingWeek}"]') && document.querySelector('label[for=history-week]').textContent==='Open a retained week (Sunday)' && document.querySelector('#history-week').form.method==='get'`),true,'labelled family-bound native GET select');
+  await browser.send('Page.bringToFront');await browser.evaluate("document.querySelector('#history-week').focus()");
+  for(const text of `Week of ${oldest}`){await browser.send('Input.dispatchKeyEvent',{type:'keyDown',key:text,text,unmodifiedText:text,windowsVirtualKeyCode:text.toUpperCase().charCodeAt(0)});await browser.send('Input.dispatchKeyEvent',{type:'keyUp',key:text,windowsVirtualKeyCode:text.toUpperCase().charCodeAt(0)});}
+  assert.equal(await browser.evaluate("document.querySelector('#history-week').value"),oldest,'native keyboard reaches oldest retained draft beyond12');
+  await key('Tab','Tab',9);assert.equal(await browser.evaluate("document.activeElement.textContent"),'Open week');await key('Enter','Enter',13);
+  await browser.waitFor(`location.search==='?week=${oldest}' && document.querySelector('#history-week')?.value==='${oldest}' && document.querySelectorAll('article').length===1`,'keyboard GET opens retained plan');
+  assert.equal(await browser.evaluate(`!document.querySelector('nav[aria-label="Recent planned weeks"] a[href="/plans?week=${oldest}"]')`),true,'old draft independent of limited final-history links');
+  await browser.evaluate("document.querySelector('#history-week').focus()");
+  assert.equal(await browser.evaluate("(()=>{const el=document.querySelector('#history-week'),r=el.getBoundingClientRect();return document.activeElement===el && getComputedStyle(el).outlineStyle!=='none' && r.height>=44 && r.left>=0 && r.right<=innerWidth && document.documentElement.scrollWidth<=innerWidth;})()"),true,'visible focus and44px bounded control');
+  await browser.screenshot(`org/reviews/retained-plan-week-dropdown-populated-${width}.png`);
+ }
+ console.log('Retained week dropdown Chrome320/1440: empty/missing states, complete sorted own-family draft/final choices beyond12, native keyboard oldest selection and explicit GET, selected plan, visible focus and no overflow passed.');
  console.log('Classified planning Chrome320/1440: generated4/2/2, separate semantic groups, current-target shortage guidance, legacy Unclassified, filtered source beyond54mains, real slot7 suggest/accept and approval reset passed.');
  assert.deepEqual(browser.errors.filter(error=>!/Failed to load resource: the server responded with a status of (401|403|404|409|503)\b/.test(error)),[]);
  console.log('Primary plan thumbnails: valid/null/404 snapshots,128px frames, lazy/no-referrer/decorative images, accepted broken-to-valid and404 replacements, draft/final/history320/1440 passed.');
