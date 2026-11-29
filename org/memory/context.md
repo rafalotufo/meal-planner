@@ -8,20 +8,20 @@ intent/t-rex-challenge/intent.md
 
 ## Loop
 
-- status: in_progress
-- turn: 5
-- phase: review
-- stop_reason: None
+- status: solved
+- turn: 6
+- phase: done
+- stop_reason: solved
 
 ## Agents
 
-- architect: busy (intent/t-rex-challenge/plan.md)
+- architect: idle (unassigned)
 - memory-keeper: idle (unassigned)
-- orchestrator: busy (intent/t-rex-challenge/intent.md)
+- orchestrator: idle (unassigned)
 - product-manager: idle (unassigned)
-- reviewer: busy (t-rex-challenge-implementation)
+- reviewer: idle (unassigned)
 - security-researcher: idle (unassigned)
-- senior-developer: busy (t-rex-challenge-implementation)
+- senior-developer: idle (unassigned)
 
 ## Open messages
 
@@ -126,7 +126,6 @@ intent/t-rex-challenge/intent.md
 - orchestrator-0179 orchestrator -> ceo handoff: Corrected hostname release ready after safe rollback and both-origin validation
 - orchestrator-0187 orchestrator -> ceo handoff: Plan recipe thumbnails ready for human merge review
 - orchestrator-0220 orchestrator -> senior-developer handoff: Integrate approved discovery branch with fixed current main
-- orchestrator-0233 orchestrator -> reviewer handoff: Final independent T-Rex challenge code review
 - product-manager-0002 product-manager -> orchestrator decision: Accepted pnpm migration intent
 - product-manager-0003 product-manager -> orchestrator decision: Accepted authenticated-access intent with Google sign-in
 - product-manager-0004 product-manager -> orchestrator decision: Accepted server-side Gmail allowlist amendment
@@ -156,11 +155,11 @@ intent/t-rex-challenge/intent.md
 
 ## Recent decisions
 
-- mem-0237 reviewer: Operational expected-main amendment1b31b2c approved:9d20309 retains reviewed dropdown and exact prior210-record ledger prefix; actual original private patches/status/files metadata unchanged. New combined build and retained-week Chrome required before final reviews/expected-tip FF. No loop extension or release authority. (org/reviews/design-recipe-discovery-main-integration-001.md)
 - mem-0238 security-researcher: Combined integration securitya7f87db clear after final evidence;46Node13Python independent proofs, private/audit preservation. Owner expected-tip/main gate separate. (org/reviews/security-recipe-discovery-main-integration-001.md)
 - mem-0239 reviewer: Approved combined source 523113a after exact 22-file runtime union, Git-backed archives, 13 preservation tests, 4 discovery/store tests and prefix mutation; consumed final 497 Node/20 Python/4 Chrome evidence. Main update still requires fresh expected-tip/private-state checks; no loop turn added. (org/reviews/code-recipe-discovery-main-integration-001.md)
 - mem-0241 orchestrator: Owner requested all five T-Rex challenge changes using org workflow. Prior solved diversity state/history/config/graph/status archived; new six-turn loop, human merge/release gates preserved. (intent/t-rex-challenge/intent.md)
 - mem-0242 orchestrator: Independent design review found loop archive file-set mismatch. Preserved graph/status snapshots in separate sibling context archive and added byte-identical README; loop archive now exactly matches all four immutable completed-loop files. (org/loop/archive/recipe-discovery-diversity-before-t-rex-challenge/README.md)
+- mem-0243 orchestrator: T-Rex challenge completed six-turn org loop: fixed verified application7a534ea,362Node25Python and real Chrome5widths pass; securitybd78557/code0a9a537 approved no findings. Human merge pending; no push, merge or release. (org/reviews/code-t-rex-challenge-001.md)
 
 ## Constraints
 
@@ -173,14 +172,15 @@ intent/t-rex-challenge/intent.md
 - org/reviews/design-t-rex-challenge-001.md (dfeead45978b598423dcb855d4b06d9575692f7bab8759958a0b8d016a9fa492)
 - intent/t-rex-challenge/verification.md (c1b4a2a19a69cbbc44c3c772cdb2e3939264338ba64cd75a72caa9408963ff3b)
 - org/reviews/security-t-rex-challenge-001.md (663c369aa3724604b58ea592ed5f3d9d5f1aa403df096faba399a6932e6594a1)
+- org/reviews/code-t-rex-challenge-001.md (1fdc7fcbd9f95e452adf76f32fce6f8e35280b7ec7d5b9870cccd48bdda9f3cc)
 
 ## Next action
 
-security-researcher:security_review
+reviewer:review
 
 ## Last digest source
 
-- mem-0242 from org/loop/archive/recipe-discovery-diversity-before-t-rex-challenge/README.md
+- mem-0243 from org/reviews/code-t-rex-challenge-001.md
 
 <!-- machine:end -->
 

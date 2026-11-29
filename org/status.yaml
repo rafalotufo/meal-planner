@@ -1,9 +1,9 @@
 version: 1
 agents:
-  orchestrator: { status: busy, assignment: intent/t-rex-challenge/intent.md, last_report: Prior solved workflow archived; new T-Rex challenge dispatch active }
+  orchestrator: { status: idle, assignment: null, last_report: T-Rex challenge six-turn loop solved; fixed source7a534ea reviewed; human merge pending }
   product-manager: { status: idle, assignment: null, last_report: Accepted T-Rex challenge intent; five changes; architect next }
-  architect: { status: busy, assignment: intent/t-rex-challenge/plan.md, last_report: T-Rex challenge V1 spec/plan ready for independent peer review; no code }
-  senior-developer: { status: busy, assignment: t-rex-challenge-implementation, last_report: Verified T-Rex source7a534ea;362Node25Python plus5widthChrome and strict checks pass; independent security/code reviews next }
+  architect: { status: idle, assignment: null, last_report: T-Rex challenge design approved; implementation verified and independently reviewed }
+  senior-developer: { status: idle, assignment: null, last_report: Verified source7a534ea approved by security/code;362Node25Python and Chrome5widths pass }
   security-researcher: { status: idle, assignment: null, last_report: Approved fixed T-Rex source7a534ea;26independent tests and2private mutations; unchanged server/dependency boundaries; no blocking findings }
   reviewer: { status: idle, assignment: null, last_report: Approved fixed T-Rex source7a534ea;26focused18historical independentpass; mutation2fail; both images inspected }
   memory-keeper: { status: idle, assignment: null, last_report: null }
