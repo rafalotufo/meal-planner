@@ -17,16 +17,14 @@ intent/t-rex-challenge/intent.md
 
 - architect: busy (intent/t-rex-challenge/plan.md)
 - memory-keeper: idle (unassigned)
-- orchestrator: busy (recipe-discovery-main-integration)
+- orchestrator: busy (intent/t-rex-challenge/intent.md)
 - product-manager: idle (unassigned)
 - reviewer: idle (unassigned)
 - security-researcher: idle (unassigned)
-- senior-developer: idle (unassigned)
+- senior-developer: busy (intent/t-rex-challenge/plan.md)
 
 ## Open messages
 
-- architect-0024 architect -> orchestrator handoff: T-Rex challenge design and plan ready for independent review
-- architect-0025 architect -> orchestrator decision: Include narrow historical loop regression fixture compatibility
 - ceo-0001 ceo -> product-manager answer: Re: Feature scope needed for intake
 - ceo-0007 ceo -> orchestrator decision: Approve Vercel merge and free project configuration
 - ceo-0008 ceo -> orchestrator decision: Authorize Vercel production release and bounded verification
@@ -128,9 +126,7 @@ intent/t-rex-challenge/intent.md
 - orchestrator-0179 orchestrator -> ceo handoff: Corrected hostname release ready after safe rollback and both-origin validation
 - orchestrator-0187 orchestrator -> ceo handoff: Plan recipe thumbnails ready for human merge review
 - orchestrator-0220 orchestrator -> senior-developer handoff: Integrate approved discovery branch with fixed current main
-- orchestrator-0228 orchestrator -> product-manager handoff: Capture and accept harder T-Rex intent
-- orchestrator-0229 orchestrator -> architect handoff: Design and plan harder T-Rex gameplay
-- orchestrator-0230 orchestrator -> reviewer handoff: Independently review T-Rex challenge design and plan
+- orchestrator-0231 orchestrator -> senior-developer handoff: Implement peer-approved T-Rex challenge
 - product-manager-0002 product-manager -> orchestrator decision: Accepted pnpm migration intent
 - product-manager-0003 product-manager -> orchestrator decision: Accepted authenticated-access intent with Google sign-in
 - product-manager-0004 product-manager -> orchestrator decision: Accepted server-side Gmail allowlist amendment
@@ -145,13 +141,11 @@ intent/t-rex-challenge/intent.md
 - product-manager-0018 product-manager -> orchestrator decision: Searchable swap picker intent accepted
 - product-manager-0023 product-manager -> orchestrator decision: Local Brave scope met with disclosed broad recall limitation
 - product-manager-0028 product-manager -> orchestrator decision: Recipe discovery intent accepted for Design
-- product-manager-0030 product-manager -> orchestrator decision: T-Rex challenge intent accepted for Design
 - reviewer-0040 reviewer -> senior-developer answer: Re: Approve scroll-aware browser click helper amendment
 - reviewer-0058 reviewer -> orchestrator review: Approve verified login expiration implementation
 - reviewer-0059 reviewer -> orchestrator review: Request one source-parser correction in Brave implementation
 - reviewer-0061 reviewer -> orchestrator review: Final Brave source e14feec approved after both corrections
 - reviewer-0075 reviewer -> orchestrator review: Recipe discovery design approved after byte reservation correction
-- reviewer-0080 reviewer -> orchestrator review: Approve T-Rex challenge design for test-first implementation
 - security-researcher-0031 security-researcher -> orchestrator review: Login session expiration local security approval
 - security-researcher-0033 security-researcher -> orchestrator status: Provider error-body cleanup checkpoint resolved
 - security-researcher-0034 security-researcher -> orchestrator status: Brave core implementation consultation complete
