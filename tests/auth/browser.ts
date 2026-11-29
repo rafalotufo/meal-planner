@@ -161,9 +161,11 @@ try {
   }
   async function capture(filename: string) {
     const metrics = await send<{ contentSize: { width: number; height: number } }>('Page.getLayoutMetrics');
+    const featureGame = filename.startsWith('org/reviews/t-rex-challenge-');
+    const game = featureGame ? await evaluate('(() => {const r=document.querySelector("[aria-labelledby=t-rex-title]").getBoundingClientRect();return{y:Math.max(0,r.top+scrollY-12),height:r.height+24};})()') as {y:number;height:number} : null;
     const screenshot = await send<{ data: string }>('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true,
-      clip: { x: 0, y: 0, width: metrics.contentSize.width, height: metrics.contentSize.height, scale: 1 } });
-    await writeFile(join(profile, filename.split('/').at(-1)!), Buffer.from(screenshot.data, 'base64'));
+      clip: { x: 0, y: game?.y ?? 0, width: metrics.contentSize.width, height: game?.height ?? metrics.contentSize.height, scale: 1 } });
+    await writeFile(filename.startsWith('org/reviews/t-rex-challenge-') ? filename : join(profile, filename.split('/').at(-1)!), Buffer.from(screenshot.data, 'base64'));
   }
   async function key(key: string, code: string, windowsVirtualKeyCode: number, text?: string) {
     await send('Input.dispatchKeyEvent', { type: 'keyDown', key, code, windowsVirtualKeyCode, ...(text ? { text } : {}) });
@@ -209,6 +211,100 @@ try {
     await send('Emulation.setTouchEmulationEnabled', { enabled: touch, maxTouchPoints: 1 });
     const baseline = await resources();
     assert.equal(baseline.frames, 0);
+    if (width === 320 || width === 1440) {
+      const spaceDown = () => send('Input.dispatchKeyEvent', {type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32,text:' '});
+      const spaceUp = () => send('Input.dispatchKeyEvent', {type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32});
+      let point = {x: 0, y: 0};
+      async function pointerDown() {
+        await evaluate('document.querySelector("#t-rex-jump").scrollIntoView({block:"center"})');
+        point = await evaluate('(() => {const r=document.querySelector("#t-rex-jump").getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};})()') as {x:number;y:number};
+        if (touch) await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...point,radiusX:1,radiusY:1}]});
+        else await send('Input.dispatchMouseEvent',{type:'mousePressed',...point,button:'left',clickCount:1});
+      }
+      async function pointerUp(outside = false) {
+        if (touch) await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+        else await send('Input.dispatchMouseEvent',{type:'mouseReleased',...(outside ? {x: 2,y: 2} : point),button:'left',clickCount:1});
+      }
+      async function arc(label: string, press: () => Promise<unknown>, release: () => Promise<unknown>, held: boolean) {
+        await holdQuery('Challenge '+label);
+        await waitFor('!document.querySelector("#t-rex-jump").disabled && document.querySelector("#t-rex-surface").dataset.mode==="running"');
+        await evaluate(`(() => {window.__runnerProbe.arc={min:93,frames:0,done:false};const sample=()=>{const a=window.__runnerProbe.arc;a.min=Math.min(a.min,Number(document.querySelector('#t-rex-surface').dataset.y));if(++a.frames<45)requestAnimationFrame(sample);else a.done=true;};requestAnimationFrame(sample);})()`);
+        await press();
+        if (held) await waitFor('Number(document.querySelector("#t-rex-surface").dataset.y)<15');
+        await release();
+        await waitFor('window.__runnerProbe.arc.done');
+        const top = Number(await evaluate('window.__runnerProbe.arc.min'));
+        assert.ok(held ? top < 15 : top > 40 && top < 50, `${label} ${held?'held':'short'} arc: ${top}`);
+        await finishQuery();
+        assert.deepEqual(await resources(), baseline);
+      }
+      await arc('keyboard tap', spaceDown, spaceUp, false);
+      await arc('keyboard hold', spaceDown, spaceUp, true);
+      await arc('Jump button Space tap', async()=>{await evaluate('document.querySelector("#t-rex-jump").focus()');await spaceDown();}, spaceUp, false);
+      await arc('Jump button Space hold', async()=>{await evaluate('document.querySelector("#t-rex-jump").focus()');await spaceDown();}, spaceUp, true);
+      await arc('native Enter activation', async()=>{await evaluate('document.querySelector("#t-rex-jump").focus()');await key('Enter','Enter',13,'\r');},async()=>{},false);
+      await arc('assistive click', ()=>evaluate('document.querySelector("#t-rex-jump").click()'),async()=>{},false);
+      await arc(touch?'touch tap':'mouse tap',pointerDown,()=>pointerUp(),false);
+      await arc(touch?'touch hold':'mouse captured outside release',pointerDown,()=>pointerUp(true),true);
+      await arc('competing pointer cannot release keyboard owner',async()=>{
+        await evaluate('document.querySelector("#t-rex-jump").focus()');await spaceDown();await pointerDown();await pointerUp();
+      },spaceUp,true);
+      await arc('pointer cancellation',pointerDown,async()=>{
+        if(touch) await send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});
+        else {await evaluate('document.querySelector("#t-rex-jump").dispatchEvent(new PointerEvent("pointercancel",{bubbles:true,pointerId:1,isPrimary:true}))');await pointerUp();}
+      },false);
+      await arc('lost pointer capture',pointerDown,async()=>{
+        await evaluate('(() => {const b=document.querySelector("#t-rex-jump");for(let id=0;id<32;id++)if(b.hasPointerCapture(id))b.releasePointerCapture(id);})()');
+        await pointerUp();
+      },false);
+      // A held keyboard source rejects competing pointer/airborne/repeat input.
+      await holdQuery('Challenge input ownership and pause cleanup');
+      await waitFor('!document.querySelector("#t-rex-jump").disabled');
+      await spaceDown();
+      await waitFor('Number(document.querySelector("#t-rex-surface").dataset.y)<60');
+      await send('Input.dispatchKeyEvent',{type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32,autoRepeat:true,text:' '});
+      await evaluate('document.querySelector("#t-rex-jump").dispatchEvent(new PointerEvent("pointerdown",{bubbles:true,pointerId:99,isPrimary:false,button:0}))');
+      await activate('#t-rex-pause',touch);
+      await waitFor('document.querySelector("#t-rex-surface").dataset.mode==="paused"');
+      const frozen = await evaluate('document.querySelector("#t-rex-surface").dataset.y');
+      await spaceUp();
+      await new Promise(resolve=>setTimeout(resolve,100));
+      assert.equal(await evaluate('document.querySelector("#t-rex-surface").dataset.y'),frozen);
+      // A fresh native Space on Pause still resumes after stale release was consumed.
+      await evaluate('document.querySelector("#t-rex-pause").focus()');
+      await key(' ','Space',32,' ');
+      await waitFor('document.querySelector("#t-rex-surface").dataset.mode==="running"');
+      await waitFor('Number(document.querySelector("#t-rex-surface").dataset.y)===93');
+      await new Promise(resolve=>setTimeout(resolve,100));
+      assert.equal(Number(await evaluate('document.querySelector("#t-rex-surface").dataset.y')),93,'release/pause cannot queue an automatic hop');
+      await finishQuery();
+      assert.deepEqual(await resources(),baseline);
+      for(const exit of ['blur','hidden','hide']) {
+        await holdQuery('Challenge held-input '+exit);
+        await waitFor('!document.querySelector("#t-rex-jump").disabled');
+        await spaceDown();
+        await waitFor('Number(document.querySelector("#t-rex-surface").dataset.y)<93');
+        if(exit==='blur')await evaluate('window.dispatchEvent(new Event("blur"))');
+        if(exit==='hidden')await evaluate('Object.defineProperty(document,"hidden",{configurable:true,value:true});document.dispatchEvent(new Event("visibilitychange"))');
+        if(exit==='hide'){
+          await activate('#t-rex-hide',touch);
+          await activate('#t-rex-show',touch);
+          await waitFor('!document.querySelector("#t-rex-jump").disabled');
+        }
+        assert.equal(await evaluate('document.querySelector("#t-rex-surface").dataset.mode'),'paused');
+        assert.equal((await resources()).frames,0);
+        if(exit==='hidden')await evaluate('delete document.hidden;document.dispatchEvent(new Event("visibilitychange"))');
+        assert.equal(await evaluate('document.querySelector("#t-rex-surface").dataset.mode'),'paused');
+        await activate('#t-rex-pause',touch);
+        await waitFor('Number(document.querySelector("#t-rex-surface").dataset.y)===93');
+        // The original Space remains physically down: an assistive tap can only
+        // start now if the exit cleared controller ownership, without auto-hop.
+        await evaluate('document.querySelector("#t-rex-jump").focus();document.querySelector("#t-rex-jump").click()');
+        await waitFor('Number(document.querySelector("#t-rex-surface").dataset.y)<93');
+        await spaceUp();await finishQuery();assert.deepEqual(await resources(),baseline);
+      }
+      console.log(`T-Rex challenge ${width}: actual keyboard/button/mouse/touch tap/hold, capture cancellation, native click and ownership passed.`);
+    }
     // Force a genuine focus/pointer interaction after submit queued a round,
     // but before React's first commit. Images are still held when focus returns.
     fixtureRecipes=dinnerRecipes;
@@ -374,9 +470,15 @@ try {
     await finishQuery();
     await send('Network.setCacheDisabled',{cacheDisabled:false});
 
-    // Normal collision stops the frame; one native Space on Jump restarts once.
+    // Original frame crops demonstrate actual visible variant rendering.
     await holdQuery('Collision and restart');
     await waitFor('document.querySelector("#t-rex-surface").dataset.mode==="running"');
+    await waitFor('window.__runnerProbe.cacti?.length>0');
+    const firstOpening = await evaluate('JSON.stringify(window.__runnerProbe.cacti.map(c=>[c.crop,c.width]))');
+    if(width===320||width===1440){
+      await waitFor('window.__runnerProbe.cacti?.some(c=>c.x<310)');
+      await capture(`org/reviews/t-rex-challenge-${width}.png`);
+    }
     await waitFor('document.querySelector("#t-rex-surface").dataset.mode==="crashed"');
     assert.equal((await resources()).frames,0);
     if(width===320||width===1440)await capture(`org/reviews/t-rex-main-crashed-${width}.png`);
@@ -384,6 +486,8 @@ try {
     await key(' ','Space',32,' ');
     await waitFor('Number(document.querySelector("#t-rex-surface").dataset.y)<93');
     assert.ok(Number(await evaluate('document.querySelector("#t-rex-score").textContent'))<5);
+    await waitFor('window.__runnerProbe.cacti?.length>0');
+    assert.notEqual(await evaluate('JSON.stringify(window.__runnerProbe.cacti.map(c=>[c.crop,c.width]))'),firstOpening,'crash restarts show a different opening cactus');
     // Resize / DPR changes redraw backing pixels, not logical physics position.
     await activate('#t-rex-pause');
     const yBefore=await evaluate('document.querySelector("#t-rex-surface").dataset.y');
@@ -491,6 +595,9 @@ try {
     function key(target,type){return target===window&&['blur','resize'].includes(type)?'window:'+type:target===document&&type==='visibilitychange'?'document:'+type:target instanceof MediaQueryList&&type==='change'?target:null;}
     EventTarget.prototype.addEventListener=function(type,listener,options){const k=key(this,type);if(k){if(!listeners.has(k))listeners.set(k,new Set());listeners.get(k).add(listener);}return add.call(this,type,listener,options);};
     EventTarget.prototype.removeEventListener=function(type,listener,options){const k=key(this,type);if(k)listeners.get(k)?.delete(listener);return remove.call(this,type,listener,options);};
+    const clear=CanvasRenderingContext2D.prototype.clearRect,draw=CanvasRenderingContext2D.prototype.drawImage;
+    CanvasRenderingContext2D.prototype.clearRect=function(...args){if(this.canvas.id==='t-rex-surface'&&window.__runnerProbe)window.__runnerProbe.cacti=[];return clear.apply(this,args);};
+    CanvasRenderingContext2D.prototype.drawImage=function(...args){if(this.canvas.id==='t-rex-surface'&&window.__runnerProbe&&[17,25].includes(args[7]))window.__runnerProbe.cacti.push({crop:args[1],x:args[5],width:args[7]});return draw.apply(this,args);};
     const getContext=HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext=function(...args){if(this.id==='t-rex-surface'&&window.__runnerProbe?.failContext)return null;return getContext.apply(this,args);};
     window.__runnerProbe={counts:()=>({frames:frames.size,observers:observers.size,listeners:[...listeners.values()].reduce((n,set)=>n+set.size,0)})};

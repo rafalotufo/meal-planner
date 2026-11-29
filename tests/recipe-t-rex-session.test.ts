@@ -37,3 +37,16 @@ test("every terminal result discards open, hidden, jumping, paused and crashed s
   }
   assert.equal(runnerSessionReducer(null, { type: "show", requestId: 1 }), null);
 });
+
+
+test("Hide and Show preserve the fresh retry sequence and released jump snapshot", () => {
+  const restarted = jumpRunner({ ...createRunner(7), mode: "crashed" });
+  const paused = pauseRunner(restarted, "hidden");
+  const active = runnerSessionReducer(null, { type: "start", requestId: 7, snapshot: restarted });
+  const hidden = runnerSessionReducer(active, { type: "hide", requestId: 7, snapshot: paused });
+  const shown = runnerSessionReducer(hidden, { type: "show", requestId: 7 });
+  assert.equal(shown?.snapshot, paused);
+  assert.equal(shown?.snapshot.round, 1);
+  assert.equal(shown?.snapshot.seed, restarted.seed);
+  assert.equal(shown?.snapshot.jumpReleased, true);
+});

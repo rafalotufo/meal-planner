@@ -19,8 +19,10 @@ with that group and run locally without making another search request.
 History stays in this page's memory and clears on refresh or navigation.
 
 Every valid search automatically opens **T-Rex Runner** while recipes are
-loading. Press Space on the focused game surface or use **Jump** to clear a
-cactus; after a collision, Jump restarts. **Pause / Resume** and **Hide game**
+loading. Tap Space on the focused game surface or **Jump** for a short jump;
+hold for a higher jump over large cacti and clusters. The run accelerates to its
+maximum speed in 18 active seconds, with varied tighter gaps and breathing room.
+After a collision, Jump restarts with a fresh obstacle sequence. **Pause / Resume** and **Hide game**
 keep play optional. Hidden games can be shown again while that search is
 pending, restoring the same paused round. Reduced motion starts paused until
 Resume is selected. Leaving the game, hiding the tab or window blur pauses it;

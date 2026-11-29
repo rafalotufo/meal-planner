@@ -264,7 +264,7 @@ test("every catalog pair clears at every integer speed and band endpoint with ac
       for (const gap of [210, 260, 320, 400]) {
         // Current speed derives from active time; later acceleration stays in the
         // certificate's continuous envelope, including crossing the cap.
-        let state = { ...createRunner(1), elapsedMs: (speed - 240) / 5 * 1000,
+        let state: RunnerState = { ...createRunner(1), elapsedMs: (speed - 240) / 5 * 1000,
           nextObstacleDistance: Infinity, obstacles: [
             { id: 1, x: 200, variant: first },
             { id: 2, x: 200 + OBSTACLE_CATALOG[first].width + gap, variant: second },
@@ -288,5 +288,52 @@ test("quick taps clear small cacti but the wide cluster requires a held jump", (
     state = releaseRunner(jumpRunner(state));
     state = advance(state, 1000);
     assert.equal(state.mode, variant === "small" ? "running" : "crashed");
+  }
+});
+
+test("generated catalog, both gap bands and varied frame sizes retain a fair deterministic stream", () => {
+  const variants = new Set<string>();
+  const gaps = new Set<number>();
+  for (let seed = 1; seed <= 8; seed++) {
+    let state = createRunner(seed);
+    let previous = { id: 0, distance: 0, width: 0 };
+    for (let frame = 0; frame < 5000; frame++) {
+      const next = state.obstacles.find(obstacle => obstacle.x + OBSTACLE_CATALOG[obstacle.variant].width > TREX_X);
+      if (next && next.x - (TREX_X + TREX_WIDTH) < 25) state = jumpRunner(state);
+      state = tickRunner(state, [8, 16, 10, 1000 / 60][frame % 4]);
+      assert.equal(state.mode, "running");
+      const newest = state.obstacles.at(-1);
+      if (newest && newest.id !== previous.id) {
+        variants.add(newest.variant);
+        const distance = state.distance - (WORLD_WIDTH - newest.x);
+        if (previous.id) {
+          const gap = Math.round(distance - previous.distance - previous.width);
+          assert.ok((gap >= 210 && gap <= 260) || (gap >= 320 && gap <= 400));
+          gaps.add(gap);
+        }
+        previous = { id: newest.id, distance, width: OBSTACLE_CATALOG[newest.variant].width };
+      }
+    }
+  }
+  assert.equal(variants.size, 4);
+  assert.ok([...gaps].some(gap => gap <= 260));
+  assert.ok([...gaps].some(gap => gap >= 320));
+  assert.ok(gaps.size > 30);
+});
+
+test("catalog preserves original large geometry and translated small cluster hitboxes", () => {
+  assert.deepEqual(OBSTACLE_VARIANTS.map(type => {
+    const { width, height, y, members } = OBSTACLE_CATALOG[type];
+    return [width, height, y, members];
+  }), [[17,35,105,1],[25,50,90,1],[34,35,105,2],[51,35,105,3]]);
+  assert.deepEqual(OBSTACLE_CATALOG.large.boxes, [
+    { x:0,y:12,width:7,height:38 },{ x:8,y:0,width:7,height:49 },{ x:13,y:10,width:10,height:38 },
+  ]);
+  for (const type of ["double-small", "triple-small"] as const) {
+    const catalog = OBSTACLE_CATALOG[type];
+    for (let member = 0; member < catalog.members; member++) {
+      assert.deepEqual(catalog.boxes.slice(member*3,member*3+3),CACTUS_BOXES.map(box=>({...box,x:box.x+member*17})));
+    }
+    assert.ok(hasCollision(GROUND_Y, TREX_X - catalog.width + 10, type), "trailing cluster member collides");
   }
 });

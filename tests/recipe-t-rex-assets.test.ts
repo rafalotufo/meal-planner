@@ -26,6 +26,9 @@ test("original 1x/2x running, jumping, crash, ground and cactus crops fit their 
     }
     assert.ok(sprite.cactusX + 17 * scale <= sprite.width);
     assert.ok(sprite.cactusY + 35 * scale <= sprite.height);
+    assert.equal(sprite.largeCactusX, scale === 1 ? 332 : 652);
+    assert.ok(sprite.largeCactusX + 25 * scale <= sprite.width);
+    assert.ok(sprite.cactusY + 50 * scale <= sprite.height);
     assert.ok(sprite.groundX + 600 * scale <= sprite.width);
     assert.ok(sprite.groundY + 12 * scale <= sprite.height);
   }
